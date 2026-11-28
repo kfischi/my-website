@@ -1,0 +1,39 @@
+{
+  "name": "multibrawn-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Multibrawn — Engineering-first digital studio portfolio & lead platform",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "sanity:dev": "sanity dev",
+    "sanity:deploy": "sanity deploy"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "1.2.2",
+    "@sanity/client": "8.17.0",
+    "@sanity/preview-url-secret": "^4.1.5",
+    "@sanity/vision": "6.25.0",
+    "framer-motion": "12.43.0",
+    "next": "16.4.6",
+    "next-sanity": "^13.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sanity": "6.25.0",
+    "styled-components": "6.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.5",
+    "@types/react": "19.0.7",
+    "@types/react-dom": "19.0.3",
+    "autoprefixer": "10.4.20",
+    "eslint": "9.18.0",
+    "eslint-config-next": "16.4.6",
+    "postcss": "8.4.49",
+    "tailwindcss": "3.4.19",
+    "typescript": "5.7.3"
+  }
+}

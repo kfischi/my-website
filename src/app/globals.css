@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-heebo: "Heebo", system-ui, sans-serif;
+  --font-frank-ruhl: "Frank Ruhl Libre", Georgia, serif;
+}
+
+@layer base {
+  * {
+    @apply border-white/[0.08];
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-obsidian text-ivory antialiased;
+    font-family: var(--font-heebo);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgba(216, 172, 86, 0.28);
+    color: #f5f7fb;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgba(216, 172, 86, 0.7);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Refined scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #07090e;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1b2130;
+    border-radius: 999px;
+    border: 2px solid #07090e;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2a3346;
+  }
+}
+
+@layer components {
+  .glass-surface {
+    background: linear-gradient(
+      180deg,
+      rgba(20, 25, 38, 0.72) 0%,
+      rgba(14, 18, 27, 0.72) 100%
+    );
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  .hairline {
+    @apply border border-white/[0.08];
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .champagne-gradient-text {
+    background: linear-gradient(120deg, #e6c684 0%, #d8ac56 45%, #b98f3c 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .section-eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-medium tracking-[0.18em] text-champagne uppercase;
+  }
+}
+
+/* Respect reduced-motion preferences globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
