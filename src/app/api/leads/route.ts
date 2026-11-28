@@ -1,0 +1,154 @@
+import { neon } from "@neondatabase/serverless";
+import { NextResponse } from "next/server";
+
+import {
+  BUDGET_VALUES,
+  SERVICE_VALUES,
+  type BudgetTier,
+  type LeadApiResponse,
+  type LeadInput,
+  type ServiceType,
+} from "@/types/lead";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const ISRAELI_PHONE_PATTERN = /^0(5\d|[2-489])-?\d{7}$/;
+
+type FieldErrors = Record<string, string>;
+
+function asString(value: unknown): string {
+  return typeof value === "string" ? value.trim() : "";
+}
+
+function validate(body: Record<string, unknown>): {
+  lead: LeadInput | null;
+  errors: FieldErrors;
+} {
+  const errors: FieldErrors = {};
+
+  const fullName = asString(body.fullName);
+  if (fullName.length < 2) {
+    errors.fullName = "נא להזין שם מלא";
+  }
+
+  const phoneRaw = asString(body.phone).replace(/[\s()]/g, "");
+  if (!ISRAELI_PHONE_PATTERN.test(phoneRaw)) {
+    errors.phone = "נא להזין מספר טלפון ישראלי תקין";
+  }
+
+  const emailRaw = asString(body.email);
+  let email: string | null = null;
+  if (emailRaw.length > 0) {
+    if (EMAIL_PATTERN.test(emailRaw)) {
+      email = emailRaw;
+    } else {
+      errors.email = "כתובת האימייל אינה תקינה";
+    }
+  }
+
+  const serviceRaw = asString(body.serviceType);
+  const serviceType = (SERVICE_VALUES as readonly string[]).includes(serviceRaw)
+    ? (serviceRaw as ServiceType)
+    : null;
+  if (!serviceType) {
+    errors.serviceType = "נא לבחור סוג שירות";
+  }
+
+  const budgetRaw = asString(body.budgetTier);
+  let budgetTier: BudgetTier | null = null;
+  if (budgetRaw.length > 0) {
+    if ((BUDGET_VALUES as readonly string[]).includes(budgetRaw)) {
+      budgetTier = budgetRaw as BudgetTier;
+    } else {
+      errors.budgetTier = "טווח התקציב אינו תקין";
+    }
+  }
+
+  const message = asString(body.message);
+  if (message.length < 10) {
+    errors.message = "נא לפרט מעט יותר על הפרויקט (לפחות 10 תווים)";
+  }
+
+  if (Object.keys(errors).length > 0 || !serviceType) {
+    return { lead: null, errors };
+  }
+
+  const sourcePage = asString(body.sourcePage) || "multibrawn-portfolio";
+
+  return {
+    lead: {
+      fullName,
+      phone: phoneRaw,
+      email,
+      serviceType,
+      budgetTier,
+      message,
+      sourcePage,
+    },
+    errors,
+  };
+}
+
+async function persistLead(lead: LeadInput): Promise<boolean> {
+  const databaseUrl = process.env.DATABASE_URL;
+  if (!databaseUrl) {
+    return false;
+  }
+
+  const sql = neon(databaseUrl);
+  await sql`
+    INSERT INTO leads
+      (full_name, phone, email, service_type, budget_tier, message, source_page)
+    VALUES
+      (${lead.fullName}, ${lead.phone}, ${lead.email}, ${lead.serviceType},
+       ${lead.budgetTier}, ${lead.message}, ${lead.sourcePage})
+  `;
+  return true;
+}
+
+export async function POST(request: Request): Promise<NextResponse<LeadApiResponse>> {
+  let body: Record<string, unknown>;
+  try {
+    const parsed = (await request.json()) as unknown;
+    body = typeof parsed === "object" && parsed !== null ? (parsed as Record<string, unknown>) : {};
+  } catch {
+    return NextResponse.json(
+      { ok: false, errors: {}, message: "בקשה לא תקינה" },
+      { status: 400 },
+    );
+  }
+
+  const { lead, errors } = validate(body);
+
+  if (!lead) {
+    return NextResponse.json(
+      { ok: false, errors, message: "נא לתקן את השדות המסומנים" },
+      { status: 422 },
+    );
+  }
+
+  try {
+    const persisted = await persistLead(lead);
+    return NextResponse.json(
+      {
+        ok: true,
+        persisted,
+        message: persisted
+          ? "הפנייה התקבלה — נחזור אליך בהקדם."
+          : "הפנייה התקבלה. נחזור אליך בהקדם.",
+      },
+      { status: 200 },
+    );
+  } catch {
+    return NextResponse.json(
+      {
+        ok: false,
+        errors: {},
+        message: "אירעה תקלה זמנית בשמירת הפנייה. נסו שוב בעוד רגע.",
+      },
+      { status: 500 },
+    );
+  }
+}

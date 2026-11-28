@@ -1,0 +1,138 @@
+import type { Project, ProjectCategory } from "@/types/project";
+
+const ACCENT_BY_CATEGORY: Readonly<Record<ProjectCategory, string>> = {
+  "brand-portfolio": "from-[#D8AC56]/25 via-transparent",
+  "catalog-commerce": "from-[#6E8BC4]/20 via-transparent",
+  "landing-saas": "from-[#5FB6A6]/20 via-transparent",
+  "ai-automation": "from-[#B088D8]/20 via-transparent",
+};
+
+function MockBrandPortfolio() {
+  return (
+    <div className="flex h-full flex-col gap-3 p-5">
+      <div className="h-2 w-20 rounded-full bg-champagne/70" />
+      <div className="h-6 w-3/4 rounded-md bg-white/[0.12]" />
+      <div className="h-6 w-2/3 rounded-md bg-white/[0.08]" />
+      <div className="mt-auto flex items-center gap-3">
+        <div className="h-9 w-28 rounded-lg bg-champagne/80" />
+        <div className="h-9 w-24 rounded-lg border border-white/15" />
+      </div>
+    </div>
+  );
+}
+
+function MockCatalog() {
+  return (
+    <div className="grid h-full grid-cols-3 gap-2.5 p-4">
+      {Array.from({ length: 6 }).map((_, index) => (
+        <div
+          key={index}
+          className="flex flex-col gap-1.5 rounded-lg border border-white/[0.06] bg-white/[0.03] p-2"
+        >
+          <div className="aspect-square w-full rounded-md bg-white/[0.07]" />
+          <div className="h-1.5 w-3/4 rounded-full bg-white/[0.12]" />
+          <div className="h-1.5 w-1/2 rounded-full bg-champagne/50" />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function MockLanding() {
+  return (
+    <div className="flex h-full flex-col gap-3 p-5">
+      <div className="mx-auto h-2 w-16 rounded-full bg-champagne/70" />
+      <div className="mx-auto h-5 w-2/3 rounded-md bg-white/[0.12]" />
+      <div className="mx-auto h-9 w-32 rounded-lg bg-champagne/80" />
+      <div className="mt-auto grid grid-cols-3 gap-2">
+        {Array.from({ length: 3 }).map((_, index) => (
+          <div
+            key={index}
+            className="h-12 rounded-lg border border-white/[0.06] bg-white/[0.03]"
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function MockAutomation() {
+  return (
+    <div className="flex h-full flex-col justify-center gap-2.5 p-5">
+      {[
+        { me: false, w: "w-3/5" },
+        { me: true, w: "w-2/5" },
+        { me: false, w: "w-1/2" },
+        { me: true, w: "w-3/5" },
+      ].map((bubble, index) => (
+        <div
+          key={index}
+          className={`flex ${bubble.me ? "justify-start" : "justify-end"}`}
+        >
+          <div
+            className={`${bubble.w} rounded-2xl px-3 py-2 ${
+              bubble.me
+                ? "bg-champagne/20 ring-1 ring-champagne/30"
+                : "bg-white/[0.06]"
+            }`}
+          >
+            <div className="h-1.5 w-full rounded-full bg-white/20" />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+const MOCK_BY_CATEGORY: Readonly<Record<ProjectCategory, () => React.ReactElement>> = {
+  "brand-portfolio": MockBrandPortfolio,
+  "catalog-commerce": MockCatalog,
+  "landing-saas": MockLanding,
+  "ai-automation": MockAutomation,
+};
+
+/**
+ * Renders the best available preview for a project:
+ * Cloudinary video → cover image → a refined category-specific UI mock.
+ */
+export function UiPreview({ project }: { readonly project: Project }) {
+  if (project.cloudinaryPreviewUrl) {
+    return (
+      <video
+        className="absolute inset-0 h-full w-full object-cover"
+        src={project.cloudinaryPreviewUrl}
+        muted
+        loop
+        playsInline
+        autoPlay
+        preload="metadata"
+        aria-label={project.coverImage.alt}
+      />
+    );
+  }
+
+  if (project.coverImage.url.length > 0) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        className="absolute inset-0 h-full w-full object-cover"
+        src={project.coverImage.url}
+        alt={project.coverImage.alt}
+        loading="lazy"
+      />
+    );
+  }
+
+  const Mock = MOCK_BY_CATEGORY[project.category];
+  const accent = ACCENT_BY_CATEGORY[project.category];
+
+  return (
+    <div className="absolute inset-0 bg-obsidian-700">
+      <div className={`absolute inset-0 bg-gradient-to-br ${accent} to-transparent`} />
+      <div className="absolute inset-0 bg-grid-faint [background-size:22px_22px] opacity-40" />
+      <div className="relative h-full">
+        <Mock />
+      </div>
+    </div>
+  );
+}

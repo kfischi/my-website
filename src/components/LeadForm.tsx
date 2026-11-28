@@ -1,0 +1,303 @@
+"use client";
+
+import { AnimatePresence, motion } from "framer-motion";
+import { useState, type FormEvent } from "react";
+
+import {
+  BUDGET_OPTIONS,
+  SERVICE_OPTIONS,
+  type BudgetTier,
+  type LeadApiResponse,
+  type ServiceType,
+} from "@/types/lead";
+
+import { Reveal } from "./Reveal";
+
+type Status = "idle" | "submitting" | "success" | "error";
+
+interface FormState {
+  fullName: string;
+  phone: string;
+  email: string;
+  serviceType: ServiceType | "";
+  budgetTier: BudgetTier | "";
+  message: string;
+}
+
+const EMPTY: FormState = {
+  fullName: "",
+  phone: "",
+  email: "",
+  serviceType: "",
+  budgetTier: "",
+  message: "",
+};
+
+const FIELD_CLASS =
+  "w-full rounded-xl border border-white/[0.1] bg-obsidian-700/60 px-4 py-3 text-sm text-ivory placeholder:text-slatecool/60 transition-colors focus:border-champagne/50 focus:outline-none";
+
+export function LeadForm() {
+  const [form, setForm] = useState<FormState>(EMPTY);
+  const [status, setStatus] = useState<Status>("idle");
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [feedback, setFeedback] = useState<string>("");
+
+  function update<K extends keyof FormState>(key: K, value: FormState[K]): void {
+    setForm((prev) => ({ ...prev, [key]: value }));
+    setErrors((prev) => {
+      if (!prev[key]) {
+        return prev;
+      }
+      const next = { ...prev };
+      delete next[key];
+      return next;
+    });
+  }
+
+  function validateClient(): boolean {
+    const next: Record<string, string> = {};
+    if (form.fullName.trim().length < 2) {
+      next.fullName = "נא להזין שם מלא";
+    }
+    if (!/^0(5\d|[2-489])-?\d{7}$/.test(form.phone.replace(/[\s()]/g, ""))) {
+      next.phone = "מספר טלפון ישראלי תקין";
+    }
+    if (form.email.trim().length > 0 && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
+      next.email = "כתובת אימייל תקינה";
+    }
+    if (!form.serviceType) {
+      next.serviceType = "נא לבחור שירות";
+    }
+    if (form.message.trim().length < 10) {
+      next.message = "לפחות 10 תווים";
+    }
+    setErrors(next);
+    return Object.keys(next).length === 0;
+  }
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>): Promise<void> {
+    event.preventDefault();
+    if (status === "submitting") {
+      return;
+    }
+    if (!validateClient()) {
+      setStatus("error");
+      setFeedback("נא לתקן את השדות המסומנים");
+      return;
+    }
+
+    setStatus("submitting");
+    setFeedback("");
+
+    try {
+      const response = await fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fullName: form.fullName,
+          phone: form.phone,
+          email: form.email || null,
+          serviceType: form.serviceType,
+          budgetTier: form.budgetTier || null,
+          message: form.message,
+          sourcePage: "multibrawn-portfolio",
+        }),
+      });
+
+      const data = (await response.json()) as LeadApiResponse;
+
+      if (data.ok) {
+        setStatus("success");
+        setFeedback(data.message);
+        setForm(EMPTY);
+      } else {
+        setStatus("error");
+        setErrors(data.errors);
+        setFeedback(data.message);
+      }
+    } catch {
+      setStatus("error");
+      setFeedback("אירעה תקלה בשליחה. נסו שוב בעוד רגע.");
+    }
+  }
+
+  return (
+    <section id="contact" className="scroll-mt-24 px-4 py-20 sm:py-28">
+      <div className="mx-auto max-w-5xl">
+        <div className="grid gap-10 rounded-3xl border border-white/[0.08] bg-obsidian-800 p-6 shadow-card sm:p-10 lg:grid-cols-[0.9fr_1.1fr]">
+          <Reveal>
+            <span className="section-eyebrow mb-4">התחלת פרויקט</span>
+            <h2 className="text-balance font-serif text-3xl font-bold leading-tight sm:text-4xl">
+              בואו נהנדס
+              <br />
+              <span className="champagne-gradient-text">את הצעד הבא שלכם.</span>
+            </h2>
+            <p className="mt-5 text-base leading-relaxed text-slatecool">
+              ספרו לנו על הפרויקט ונחזור אליכם עם כיוון ברור — בלי התחייבות ובלי
+              שיחת מכירה לוחצת.
+            </p>
+            <ul className="mt-8 space-y-3 text-sm text-slatecool">
+              {["תגובה תוך יום עסקים", "הצעה מותאמת, לא תבנית", "ליווי אישי מההתחלה"].map(
+                (point) => (
+                  <li key={point} className="flex items-center gap-3">
+                    <span className="grid h-5 w-5 place-items-center rounded-full bg-champagne/15 text-champagne">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden>
+                        <path d="m5 13 4 4L19 7" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </span>
+                    {point}
+                  </li>
+                ),
+              )}
+            </ul>
+          </Reveal>
+
+          <Reveal delay={0.1}>
+            <form onSubmit={handleSubmit} noValidate className="space-y-4">
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="fullName" className="mb-1.5 block text-xs font-medium text-slatecool">
+                    שם מלא
+                  </label>
+                  <input
+                    id="fullName"
+                    type="text"
+                    value={form.fullName}
+                    onChange={(e) => update("fullName", e.target.value)}
+                    placeholder="השם שלך"
+                    className={FIELD_CLASS}
+                    aria-invalid={Boolean(errors.fullName)}
+                  />
+                  {errors.fullName && <p className="mt-1 text-xs text-champagne-soft">{errors.fullName}</p>}
+                </div>
+                <div>
+                  <label htmlFor="phone" className="mb-1.5 block text-xs font-medium text-slatecool">
+                    טלפון
+                  </label>
+                  <input
+                    id="phone"
+                    type="tel"
+                    dir="ltr"
+                    value={form.phone}
+                    onChange={(e) => update("phone", e.target.value)}
+                    placeholder="050-0000000"
+                    className={`${FIELD_CLASS} text-end`}
+                    aria-invalid={Boolean(errors.phone)}
+                  />
+                  {errors.phone && <p className="mt-1 text-xs text-champagne-soft">{errors.phone}</p>}
+                </div>
+              </div>
+
+              <div>
+                <label htmlFor="email" className="mb-1.5 block text-xs font-medium text-slatecool">
+                  אימייל <span className="text-slatecool/60">(לא חובה)</span>
+                </label>
+                <input
+                  id="email"
+                  type="email"
+                  dir="ltr"
+                  value={form.email}
+                  onChange={(e) => update("email", e.target.value)}
+                  placeholder="name@example.com"
+                  className={`${FIELD_CLASS} text-end`}
+                  aria-invalid={Boolean(errors.email)}
+                />
+                {errors.email && <p className="mt-1 text-xs text-champagne-soft">{errors.email}</p>}
+              </div>
+
+              <div>
+                <label htmlFor="serviceType" className="mb-1.5 block text-xs font-medium text-slatecool">
+                  סוג השירות
+                </label>
+                <select
+                  id="serviceType"
+                  value={form.serviceType}
+                  onChange={(e) => update("serviceType", e.target.value as ServiceType | "")}
+                  className={FIELD_CLASS}
+                  aria-invalid={Boolean(errors.serviceType)}
+                >
+                  <option value="">בחרו שירות…</option>
+                  {SERVICE_OPTIONS.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+                {errors.serviceType && <p className="mt-1 text-xs text-champagne-soft">{errors.serviceType}</p>}
+              </div>
+
+              <div>
+                <label htmlFor="budgetTier" className="mb-1.5 block text-xs font-medium text-slatecool">
+                  טווח תקציב <span className="text-slatecool/60">(לא חובה)</span>
+                </label>
+                <select
+                  id="budgetTier"
+                  value={form.budgetTier}
+                  onChange={(e) => update("budgetTier", e.target.value as BudgetTier | "")}
+                  className={FIELD_CLASS}
+                >
+                  <option value="">בחרו טווח…</option>
+                  {BUDGET_OPTIONS.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label htmlFor="message" className="mb-1.5 block text-xs font-medium text-slatecool">
+                  על הפרויקט
+                </label>
+                <textarea
+                  id="message"
+                  rows={4}
+                  value={form.message}
+                  onChange={(e) => update("message", e.target.value)}
+                  placeholder="ספרו לנו מה אתם רוצים להשיג…"
+                  className={`${FIELD_CLASS} resize-none`}
+                  aria-invalid={Boolean(errors.message)}
+                />
+                {errors.message && <p className="mt-1 text-xs text-champagne-soft">{errors.message}</p>}
+              </div>
+
+              <button
+                type="submit"
+                disabled={status === "submitting"}
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-champagne px-6 py-3.5 text-sm font-semibold text-obsidian transition-transform hover:scale-[1.01] disabled:cursor-not-allowed disabled:opacity-70"
+              >
+                {status === "submitting" ? (
+                  <>
+                    <span className="h-4 w-4 animate-spin rounded-full border-2 border-obsidian/30 border-t-obsidian" />
+                    שולח…
+                  </>
+                ) : (
+                  "שליחת פנייה"
+                )}
+              </button>
+
+              <AnimatePresence>
+                {feedback && (
+                  <motion.p
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    role="status"
+                    aria-live="polite"
+                    className={`rounded-xl px-4 py-3 text-sm ${
+                      status === "success"
+                        ? "border border-champagne/25 bg-champagne/10 text-champagne-soft"
+                        : "border border-white/[0.1] bg-white/[0.03] text-slatecool"
+                    }`}
+                  >
+                    {feedback}
+                  </motion.p>
+                )}
+              </AnimatePresence>
+            </form>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}
