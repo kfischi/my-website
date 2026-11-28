@@ -122,3 +122,31 @@ export async function getProjects(): Promise<readonly Project[]> {
     return seedProjects;
   }
 }
+
+/** All project slugs — used by generateStaticParams and the sitemap. */
+export async function getProjectSlugs(): Promise<readonly string[]> {
+  const projects = await getProjects();
+  return projects.map((project) => project.slug);
+}
+
+/** A single project by slug, with its previous/next siblings for case-study nav. */
+export async function getProjectBySlug(slug: string): Promise<{
+  project: Project;
+  prev: Project | null;
+  next: Project | null;
+} | null> {
+  const projects = await getProjects();
+  const index = projects.findIndex((project) => project.slug === slug);
+  if (index === -1) {
+    return null;
+  }
+  const project = projects[index];
+  if (!project) {
+    return null;
+  }
+  return {
+    project,
+    prev: index > 0 ? (projects[index - 1] ?? null) : null,
+    next: index < projects.length - 1 ? (projects[index + 1] ?? null) : null,
+  };
+}

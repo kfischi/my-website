@@ -1,0 +1,27 @@
+import type { MetadataRoute } from "next";
+
+import { getProjectSlugs } from "@/lib/projects";
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://multibrawn.co.il";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const slugs = await getProjectSlugs();
+  const now = new Date();
+
+  const projectPages: MetadataRoute.Sitemap = slugs.map((slug) => ({
+    url: `${siteUrl}/work/${slug}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
+
+  return [
+    {
+      url: siteUrl,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 1,
+    },
+    ...projectPages,
+  ];
+}

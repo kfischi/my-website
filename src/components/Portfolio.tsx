@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "framer-motion";
+import Link from "next/link";
 import { useMemo, useState } from "react";
 
 import { prettyHost } from "@/lib/utils";
@@ -58,7 +59,12 @@ function ProjectCard({ project, onOpen }: ProjectCardProps) {
           <span className="rounded-full bg-white/[0.05] px-2 py-0.5">{project.sector}</span>
         </div>
         <h3 className="mt-2.5 font-serif text-lg font-bold leading-snug text-ivory">
-          {project.title}
+          <Link
+            href={`/work/${project.slug}`}
+            className="transition-colors hover:text-champagne-soft"
+          >
+            {project.title}
+          </Link>
         </h3>
         <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-slatecool">
           {project.shortSummary}
