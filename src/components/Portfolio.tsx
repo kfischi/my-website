@@ -121,12 +121,12 @@ export function Portfolio({ projects }: { readonly projects: readonly Project[] 
     <section id="projects" className="scroll-mt-24 px-4 py-20 sm:py-28">
       <div className="mx-auto max-w-6xl">
         <Reveal>
-          <span className="section-eyebrow mb-4">מקרי בוחן</span>
+          <span className="section-eyebrow mb-4">עבודות נבחרות</span>
           <h2 className="max-w-2xl text-balance font-serif text-3xl font-bold leading-tight sm:text-4xl">
-            עבודות שנבנו להמיר, לא רק להרשים.
+            לא רק יפים — גם עובדים.
           </h2>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-slatecool">
-            כל פרויקט כאן הוא מערכת חיה — מהירה, מדידה ועצמאית לניהול. בחרו קטגוריה
+            הצצה לכמה מהעסקים שכבר בנינו להם נוכחות שמביאה תוצאות. בחרו קטגוריה
             כדי למקד.
           </p>
         </Reveal>

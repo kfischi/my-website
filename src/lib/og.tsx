@@ -162,7 +162,7 @@ export async function buildOgImage({
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
             <div style={{ display: "flex", width: 10, height: 10, borderRadius: 999, backgroundColor: "#7C5CFF" }} />
             <div style={{ display: "flex", fontSize: 24, color: "#949EB2" }}>
-              Engineering-first digital studio
+              Digital presence that works for you
             </div>
           </div>
           {footer ? (

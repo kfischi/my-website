@@ -126,15 +126,15 @@ export function LeadForm() {
       <div className="mx-auto max-w-5xl">
         <div className="grid gap-10 rounded-3xl border border-white/[0.08] bg-obsidian-800 p-6 shadow-card sm:p-10 lg:grid-cols-[0.9fr_1.1fr]">
           <Reveal>
-            <span className="section-eyebrow mb-4">התחלת פרויקט</span>
+            <span className="section-eyebrow mb-4">דברו איתנו</span>
             <h2 className="text-balance font-serif text-3xl font-bold leading-tight sm:text-4xl">
-              בואו נהנדס
+              בואו נבנה יחד
               <br />
               <span className="accent-gradient-text">את הצעד הבא שלכם.</span>
             </h2>
             <p className="mt-5 text-base leading-relaxed text-slatecool">
-              ספרו לנו על הפרויקט ונחזור אליכם עם כיוון ברור — בלי התחייבות ובלי
-              שיחת מכירה לוחצת.
+              ספרו לנו על העסק ועל מה שאתם רוצים להשיג, ונחזור אליכם עם כיוון
+              ברור — בלי התחייבות ובלי שיחת מכירה לוחצת.
             </p>
             <ul className="mt-8 space-y-3 text-sm text-slatecool">
               {["תגובה תוך יום עסקים", "הצעה מותאמת, לא תבנית", "ליווי אישי מההתחלה"].map(

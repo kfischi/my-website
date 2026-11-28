@@ -21,9 +21,9 @@ const STATS: readonly {
   suffix?: string;
   label: string;
 }[] = [
-  { to: 1, prefix: "<", suffix: "s", label: "זמן טעינה" },
-  { to: 100, suffix: "%", label: "קוד ייעודי" },
-  { to: 24, suffix: "/7", label: "סוכני AI" },
+  { to: 1, prefix: "<", suffix: "s", label: "נטען מיד" },
+  { to: 100, suffix: "%", label: "מותאם אליך" },
+  { to: 24, suffix: "/7", label: "עובד בשבילך" },
 ];
 
 export function Hero({ project }: { readonly project: Project }) {
@@ -72,27 +72,27 @@ export function Hero({ project }: { readonly project: Project }) {
         <div>
           <motion.div variants={item} className="section-eyebrow mb-5">
             <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse-soft" />
-            סטודיו דיגיטלי הנדסי
+            הנוכחות הדיגיטלית שלך
           </motion.div>
 
           <motion.h1
             variants={item}
             className="text-balance text-5xl font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-6xl lg:text-7xl"
           >
-            אנחנו מהנדסים
+            אתר שלא רק
             <br />
-            נוכחות דיגיטלית
+            נראה מדהים —
             <br />
-            <span className="accent-gradient-text">שעובדת בשבילך.</span>
+            <span className="accent-gradient-text">אלא עובד בשבילך.</span>
           </motion.h1>
 
           <motion.p
             variants={item}
             className="mt-6 max-w-xl text-balance text-lg font-medium leading-relaxed text-slatecool"
           >
-            פלטפורמות Next.js שנטענות במהירות, דפי נחיתה שממירים ואוטומציות AI
-            ווואטסאפ שעובדות לבד — נבנה עבורך מערכת שמייצרת חשיפה, לידים וחיבורים
-            עסקיים לאורך זמן, לא רק אתר יפה.
+            אנחנו בונים לעסק שלך נוכחות דיגיטלית שמושכת את האנשים הנכונים, בונה
+            אמון, והופכת מבקרים לפניות. אתרים, דפי נחיתה ואוטומציות חכמות — שעושים
+            את העבודה גם כשאתם ישנים.
           </motion.p>
 
           <motion.div variants={item} className="mt-8 flex flex-wrap items-center gap-3">
@@ -101,14 +101,14 @@ export function Hero({ project }: { readonly project: Project }) {
                 href="#contact"
                 className="inline-flex rounded-xl bg-accent-button px-6 py-3.5 text-sm font-semibold text-white shadow-glow transition-transform hover:scale-[1.02]"
               >
-                התחלת פרויקט
+                בואו נתחיל
               </a>
             </Magnetic>
             <a
               href="#projects"
               className="rounded-xl border border-white/[0.1] px-6 py-3.5 text-sm font-medium text-ivory transition-colors hover:bg-white/[0.04]"
             >
-              לצפייה בעבודות
+              לעבודות שלנו
             </a>
           </motion.div>
 

@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Multibrawn — סטודיו דיגיטלי הנדסי",
+    name: "Multibrawn — נוכחות דיגיטלית שעובדת בשבילך",
     short_name: "Multibrawn",
     description:
-      "פלטפורמות Next.js מהירות, דפי נחיתה שממירים ואוטומציות AI ווואטסאפ אוטונומיות.",
+      "אתרים, דפי נחיתה, אוטומציות חכמות ושיווק שמביאים לעסק שלך יותר פניות.",
     start_url: "/",
     display: "standalone",
     background_color: "#07070F",

@@ -16,8 +16,8 @@ const ICON_PROPS = {
 
 const PROOF: readonly ProofItem[] = [
   {
-    title: "טעינה מתחת לשנייה",
-    body: "ביצועים שמתרגמים לדירוג, להמרה ולחוויה — לא רק למספרים ב-Lighthouse.",
+    title: "מהיר כמו שצריך",
+    body: "האתר נטען מיד — כי לאף אחד אין סבלנות לחכות. מהירות זה יותר אנשים שנשארים ויותר פניות.",
     icon: (
       <svg {...ICON_PROPS}>
         <path d="M13 2 4.5 13.5H11l-1 8.5L19.5 10H13l0-8Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
@@ -25,8 +25,8 @@ const PROOF: readonly ProofItem[] = [
     ),
   },
   {
-    title: "ארכיטקטורת Next.js ייעודית",
-    body: "בלי תבניות WordPress מנופחות. כל שורת קוד נכתבת למטרה שלך.",
+    title: "בנוי בדיוק בשבילך",
+    body: "לא תבנית מוכנה שכולם משתמשים בה. כל פרט נבנה סביב העסק, הקהל והמטרות שלך.",
     icon: (
       <svg {...ICON_PROPS}>
         <path d="m8 9-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
@@ -34,8 +34,8 @@ const PROOF: readonly ProofItem[] = [
     ),
   },
   {
-    title: "שליטת תוכן עצמאית",
-    body: "Sanity Studio נותן לך שליטה מלאה בתוכן — עדכון בלי לחכות למפתח.",
+    title: "אתם בשליטה",
+    body: "מעדכנים תוכן, תמונות ומחירים לבד — בקלות, מתי שבא לכם, בלי לחכות לאף אחד ובלי עלויות נסתרות.",
     icon: (
       <svg {...ICON_PROPS}>
         <path d="M4 7a8 3 0 0 0 16 0 8 3 0 0 0-16 0Zm0 0v10a8 3 0 0 0 16 0V7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
@@ -43,8 +43,8 @@ const PROOF: readonly ProofItem[] = [
     ),
   },
   {
-    title: "אוטומציית AI ווואטסאפ",
-    body: "סוכנים שמגיבים, מסננים ומעבירים כל פנייה לשיחה חמה — מסביב לשעון.",
+    title: "עובד גם כשאתם ישנים",
+    body: "סוכן חכם עונה לכל פנייה, מסנן ומעביר אליכם רק את מה שחשוב — בוואטסאפ, מסביב לשעון.",
     icon: (
       <svg {...ICON_PROPS}>
         <path d="M12 3a8 8 0 0 0-8 8c0 1.5.4 2.9 1.1 4.1L4 21l6-1.1A8 8 0 1 0 12 3Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />

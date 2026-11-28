@@ -27,11 +27,11 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://multibrawn.co.il";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Multibrawn — סטודיו דיגיטלי הנדסי",
+    default: "Multibrawn — נוכחות דיגיטלית שעובדת בשבילך",
     template: "%s · Multibrawn",
   },
   description:
-    "Multibrawn בונה פלטפורמות Next.js מהירות, דפי נחיתה שממירים ואוטומציות AI ווואטסאפ אוטונומיות. סטודיו דיגיטלי שמהנדס נוכחות, לידים וחיבורים עסקיים.",
+    "בונים לעסק שלך נוכחות דיגיטלית שמביאה תוצאות — אתרים, דפי נחיתה, אוטומציות חכמות ושיווק. פחות טכני, יותר פניות אמיתיות.",
   keywords: [
     "Multibrawn",
     "בניית אתרים",
@@ -48,9 +48,9 @@ export const metadata: Metadata = {
     locale: "he_IL",
     url: siteUrl,
     siteName: "Multibrawn",
-    title: "Multibrawn — סטודיו דיגיטלי הנדסי",
+    title: "Multibrawn — נוכחות דיגיטלית שעובדת בשבילך",
     description:
-      "פלטפורמות Next.js מהירות, דפי נחיתה שממירים ואוטומציות AI ווואטסאפ אוטונומיות.",
+      "אתרים, דפי נחיתה, אוטומציות חכמות ושיווק שמביאים לעסק שלך יותר פניות.",
   },
   robots: { index: true, follow: true },
 };

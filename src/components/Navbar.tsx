@@ -9,10 +9,10 @@ import { cn } from "@/lib/utils";
 import { Magnetic } from "./Magnetic";
 
 const LINKS: readonly { id: string; href: string; label: string }[] = [
-  { id: "projects", href: "/#projects", label: "פרויקטים" },
-  { id: "services", href: "/#services", label: "יכולות ושירותים" },
-  { id: "process", href: "/#process", label: "תהליך העבודה" },
-  { id: "testimonials", href: "/#testimonials", label: "המלצות" },
+  { id: "projects", href: "/#projects", label: "עבודות" },
+  { id: "services", href: "/#services", label: "שירותים" },
+  { id: "process", href: "/#process", label: "איך זה עובד" },
+  { id: "testimonials", href: "/#testimonials", label: "ממליצים" },
   { id: "faq", href: "/#faq", label: "שאלות נפוצות" },
 ];
 

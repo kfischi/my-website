@@ -19,7 +19,7 @@ export function Footer() {
           </span>
           <div className="leading-tight">
             <p className="font-display text-[15px] font-semibold text-ivory">Multibrawn</p>
-            <p className="text-xs text-slatecool">סטודיו דיגיטלי הנדסי</p>
+            <p className="text-xs text-slatecool">נוכחות דיגיטלית שעובדת בשבילך</p>
           </div>
         </div>
 
