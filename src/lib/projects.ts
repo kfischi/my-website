@@ -1,6 +1,7 @@
 import { seedProjects } from "@/data/seedProjects";
 import type { Project, ProjectCategory, ProjectImage } from "@/types/project";
 
+import { isPreviewEnabled } from "./preview";
 import { getSanityClient } from "./sanity.client";
 
 const PROJECTS_QUERY = `*[_type == "project"] | order(order asc) {
@@ -105,7 +106,7 @@ function normalizeProject(raw: RawProject): Project | null {
  * return the rich seed data so the site is always fully populated.
  */
 export async function getProjects(): Promise<readonly Project[]> {
-  const client = getSanityClient();
+  const client = getSanityClient(await isPreviewEnabled());
 
   if (!client) {
     return seedProjects;

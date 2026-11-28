@@ -3,6 +3,7 @@ import { seedTestimonials } from "@/data/seedTestimonials";
 import type { Client } from "@/types/client";
 import type { Testimonial } from "@/types/testimonial";
 
+import { isPreviewEnabled } from "./preview";
 import { getSanityClient } from "./sanity.client";
 
 const TESTIMONIALS_QUERY = `*[_type == "testimonial"] | order(order asc) {
@@ -42,7 +43,7 @@ interface RawClient {
 }
 
 export async function getTestimonials(): Promise<readonly Testimonial[]> {
-  const client = getSanityClient();
+  const client = getSanityClient(await isPreviewEnabled());
   if (!client) {
     return seedTestimonials;
   }
@@ -67,7 +68,7 @@ export async function getTestimonials(): Promise<readonly Testimonial[]> {
 }
 
 export async function getClients(): Promise<readonly Client[]> {
-  const client = getSanityClient();
+  const client = getSanityClient(await isPreviewEnabled());
   if (!client) {
     return seedClients;
   }

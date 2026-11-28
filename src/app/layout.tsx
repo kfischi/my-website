@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Frank_Ruhl_Libre, Heebo } from "next/font/google";
+import { draftMode } from "next/headers";
+import { VisualEditing } from "next-sanity/visual-editing";
 
 import { CursorGlow } from "@/components/CursorGlow";
 import { ScrollProgress } from "@/components/ScrollProgress";
@@ -59,15 +61,18 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const { isEnabled: isDraft } = await draftMode();
+
   return (
     <html lang="he" dir="rtl" className={`${heebo.variable} ${frankRuhl.variable}`}>
       <body>
         <ScrollProgress />
         <CursorGlow />
         {children}
+        {isDraft && <VisualEditing />}
       </body>
     </html>
   );

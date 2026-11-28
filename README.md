@@ -14,7 +14,12 @@
 ## Advanced capabilities
 
 - **Embedded Sanity Studio** — full content management at `/studio`, mounted
-  inside the app (no separate deploy). Edit the five case studies in the browser.
+  inside the app (no separate deploy). Edit case studies, testimonials and
+  clients in the browser.
+- **Live preview (Presentation + Visual Editing)** — the Studio shows the site
+  in an iframe with click-to-edit overlays and document→page mapping. Draft
+  mode + stega-encoded fetching surface unpublished edits. Enable by setting
+  `SANITY_API_READ_TOKEN`; the public site is unaffected without it.
 - **Case-study pages** — `/work/[slug]`, statically generated (SSG) with ISR,
   per-page metadata, JSON-LD (`CreativeWork`) and prev/next navigation.
 - **Dynamic social cards** — per-page OG + Twitter images generated at request
