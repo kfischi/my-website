@@ -12,6 +12,7 @@ const LINKS: readonly { id: string; href: string; label: string }[] = [
   { id: "projects", href: "/#projects", label: "פרויקטים" },
   { id: "services", href: "/#services", label: "יכולות ושירותים" },
   { id: "process", href: "/#process", label: "תהליך העבודה" },
+  { id: "testimonials", href: "/#testimonials", label: "המלצות" },
   { id: "faq", href: "/#faq", label: "שאלות נפוצות" },
 ];
 

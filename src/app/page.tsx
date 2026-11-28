@@ -1,3 +1,4 @@
+import { ClientsStrip } from "@/components/ClientsStrip";
 import { Faq } from "@/components/Faq";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
@@ -8,6 +9,8 @@ import { Portfolio } from "@/components/Portfolio";
 import { Process } from "@/components/Process";
 import { ProofStrip } from "@/components/ProofStrip";
 import { Services } from "@/components/Services";
+import { Testimonials } from "@/components/Testimonials";
+import { getClients, getTestimonials } from "@/lib/content";
 import { getProjects } from "@/lib/projects";
 
 export const revalidate = 300;
@@ -15,7 +18,11 @@ export const revalidate = 300;
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://multibrawn.co.il";
 
 export default async function HomePage() {
-  const projects = await getProjects();
+  const [projects, testimonials, clients] = await Promise.all([
+    getProjects(),
+    getTestimonials(),
+    getClients(),
+  ]);
   const heroProject = projects.find((project) => project.featured) ?? projects[0];
 
   const jsonLd = {
@@ -49,9 +56,11 @@ export default async function HomePage() {
       <main>
         {heroProject && <Hero project={heroProject} />}
         <ProofStrip />
+        <ClientsStrip clients={clients} />
         <Portfolio projects={projects} />
         <Services />
         <Process />
+        <Testimonials items={testimonials} />
         <Faq />
         <LeadForm />
       </main>
