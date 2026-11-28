@@ -113,7 +113,6 @@ export function UiPreview({ project }: { readonly project: Project }) {
 
   if (project.coverImage.url.length > 0) {
     return (
-      // eslint-disable-next-line @next/next/no-img-element
       <img
         className="absolute inset-0 h-full w-full object-cover"
         src={project.coverImage.url}

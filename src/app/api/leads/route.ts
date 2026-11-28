@@ -12,10 +12,7 @@ import {
   type ServiceType,
 } from "@/types/lead";
 
-// Runs on the Edge runtime — @neondatabase/serverless talks to Neon over HTTP,
-// so lead capture executes at the edge, close to the visitor, with no cold
-// Node process to spin up.
-export const runtime = "edge";
+export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

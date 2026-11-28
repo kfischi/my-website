@@ -5,7 +5,7 @@
 
 ## Tech Stack
 
-- **Next.js 15** (App Router) · **TypeScript** (`strict`) · **Tailwind CSS 3**
+- **Next.js 16** (App Router) · **TypeScript** (`strict`) · **Tailwind CSS 3**
 - **Framer Motion** — מיקרו-אינטראקציות, חשיפות בגלילה, מעברי מודאל נגישים
 - **Sanity** — ניהול תוכן הפרויקטים (Studio עצמאי)
 - **Cloudinary** — וידאו תצוגה מקדימה (`cloudinaryPreviewUrl`)
@@ -13,12 +13,15 @@
 
 ## Advanced capabilities
 
+- **Embedded Sanity Studio** — full content management at `/studio`, mounted
+  inside the app (no separate deploy). Edit the five case studies in the browser.
 - **Case-study pages** — `/work/[slug]`, statically generated (SSG) with ISR,
   per-page metadata, JSON-LD (`CreativeWork`) and prev/next navigation.
 - **Dynamic social cards** — per-page OG + Twitter images generated at request
   time with `next/og` (`ImageResponse`), premium Latin-forward design.
-- **Edge runtime** — `/api/leads` runs on the Edge (Neon serverless over HTTP);
-  `middleware.ts` adds hardened security headers at the CDN edge.
+- **Edge proxy** — `proxy.ts` (Next 16's middleware successor) adds hardened
+  security headers at the CDN edge; `/api/leads` uses Neon's serverless HTTP
+  driver.
 - **Lead automation** — each submission is mirrored into an Airtable CRM base
   in parallel with the DB write (best-effort, never blocks capture).
 - **Animated showreel** — the hero plays a looping, auto-cycling "product film"
@@ -84,8 +87,10 @@ db/schema.sql             # leads table
 
 - **Sanity** — a dedicated project (`hhoubc7p`, dataset `production`, public
   read) is wired in as the default, pre-loaded with the five case studies.
-  The site is Sanity-powered with no env configuration; edit content via
-  `npm run sanity:dev`.
+  The site is Sanity-powered with no env configuration; edit content in the
+  browser at **`/studio`** (embedded) — or locally via `npm run sanity:dev`.
+  CORS is open to `*.netlify.app`; tighten it to your final domain in the
+  Sanity dashboard after deploy.
 - **Neon** — set `DATABASE_URL` (e.g. in Netlify → Environment variables) to
   persist leads. The `leads` table **self-provisions on first write**, so no
   manual SQL step is required. `db/schema.sql` is kept as the canonical

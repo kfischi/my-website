@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const LINKS: readonly { href: string; label: string }[] = [
   { href: "#projects", label: "פרויקטים" },
   { href: "#services", label: "יכולות ושירותים" },
@@ -44,10 +46,16 @@ export function Footer() {
         </a>
       </div>
 
-      <div className="mx-auto mt-8 max-w-6xl border-t border-white/[0.06] pt-6">
+      <div className="mx-auto mt-8 flex max-w-6xl flex-col gap-3 border-t border-white/[0.06] pt-6 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs text-slatecool/70">
           © {year} Multibrawn — כל הזכויות שמורות. נבנה ב-Next.js.
         </p>
+        <Link
+          href="/studio"
+          className="text-xs text-slatecool/50 transition-colors hover:text-champagne"
+        >
+          ניהול תוכן
+        </Link>
       </div>
     </footer>
   );

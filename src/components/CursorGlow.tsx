@@ -1,26 +1,31 @@
 "use client";
 
 import { motion, useMotionValue, useSpring } from "framer-motion";
-import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect } from "react";
 
 /**
- * A soft champagne spotlight that trails the pointer. Desktop (fine-pointer)
- * only, and disabled entirely under prefers-reduced-motion.
+ * A soft champagne spotlight that trails the pointer. It sits off-screen (and
+ * therefore invisible) until a real pointer moves it, so on touch devices,
+ * under prefers-reduced-motion, or on the Studio route it simply never appears
+ * — no state, no re-renders.
  */
 export function CursorGlow() {
-  const [enabled, setEnabled] = useState(false);
-  const x = useMotionValue(-400);
-  const y = useMotionValue(-400);
+  const pathname = usePathname();
+  const x = useMotionValue(-600);
+  const y = useMotionValue(-600);
   const sx = useSpring(x, { stiffness: 140, damping: 22, mass: 0.4 });
   const sy = useSpring(y, { stiffness: 140, damping: 22, mass: 0.4 });
 
   useEffect(() => {
+    if (pathname?.startsWith("/studio")) {
+      return;
+    }
     const fine = window.matchMedia("(pointer: fine)").matches;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!fine || reduce) {
       return;
     }
-    setEnabled(true);
 
     const onMove = (event: MouseEvent) => {
       x.set(event.clientX - 250);
@@ -28,11 +33,7 @@ export function CursorGlow() {
     };
     window.addEventListener("mousemove", onMove, { passive: true });
     return () => window.removeEventListener("mousemove", onMove);
-  }, [x, y]);
-
-  if (!enabled) {
-    return null;
-  }
+  }, [x, y, pathname]);
 
   return (
     <motion.div

@@ -2,10 +2,10 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
 /**
- * Edge middleware — runs before every request at the CDN edge.
- * Adds hardened security headers to every response without a server round-trip.
+ * Edge proxy (Next 16's successor to middleware) — runs before every request
+ * at the CDN edge. Adds hardened security headers without a server round-trip.
  */
-export function middleware(request: NextRequest): NextResponse {
+export default function proxy(request: NextRequest): NextResponse {
   const response = NextResponse.next();
 
   response.headers.set("X-Content-Type-Options", "nosniff");

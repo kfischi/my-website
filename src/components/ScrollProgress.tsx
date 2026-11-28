@@ -1,15 +1,21 @@
 "use client";
 
 import { motion, useScroll, useSpring } from "framer-motion";
+import { usePathname } from "next/navigation";
 
 /** A thin champagne progress bar at the top, bound to page scroll. */
 export function ScrollProgress() {
+  const pathname = usePathname();
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 120,
     damping: 24,
     restDelta: 0.001,
   });
+
+  if (pathname?.startsWith("/studio")) {
+    return null;
+  }
 
   return (
     <motion.div
