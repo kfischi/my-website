@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Frank_Ruhl_Libre, Heebo } from "next/font/google";
 
+import { CursorGlow } from "@/components/CursorGlow";
+import { ScrollProgress } from "@/components/ScrollProgress";
+
 import "./globals.css";
 
 const heebo = Heebo({
@@ -61,7 +64,11 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="he" dir="rtl" className={`${heebo.variable} ${frankRuhl.variable}`}>
-      <body>{children}</body>
+      <body>
+        <ScrollProgress />
+        <CursorGlow />
+        {children}
+      </body>
     </html>
   );
 }

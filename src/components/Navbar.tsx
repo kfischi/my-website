@@ -1,26 +1,50 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import { cn } from "@/lib/utils";
 
-const LINKS: readonly { href: string; label: string }[] = [
-  { href: "#projects", label: "פרויקטים" },
-  { href: "#services", label: "יכולות ושירותים" },
-  { href: "#process", label: "תהליך העבודה" },
-  { href: "#faq", label: "שאלות נפוצות" },
+import { Magnetic } from "./Magnetic";
+
+const LINKS: readonly { id: string; href: string; label: string }[] = [
+  { id: "projects", href: "/#projects", label: "פרויקטים" },
+  { id: "services", href: "/#services", label: "יכולות ושירותים" },
+  { id: "process", href: "/#process", label: "תהליך העבודה" },
+  { id: "faq", href: "/#faq", label: "שאלות נפוצות" },
 ];
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState<string>("");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActive(entry.target.id);
+          }
+        }
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    for (const link of LINKS) {
+      const el = document.getElementById(link.id);
+      if (el) {
+        observer.observe(el);
+      }
+    }
+    return () => observer.disconnect();
   }, []);
 
   return (
@@ -36,35 +60,48 @@ export function Navbar() {
             : "border border-transparent",
         )}
       >
-        <a href="#top" className="group flex items-center gap-2.5" aria-label="Multibrawn">
+        <Link href="/" className="group flex items-center gap-2.5" aria-label="Multibrawn">
           <span className="relative grid h-9 w-9 place-items-center rounded-lg bg-gradient-to-br from-champagne-soft to-champagne-deep text-obsidian">
             <span className="font-serif text-lg font-bold leading-none">M</span>
           </span>
           <span className="text-[15px] font-semibold tracking-tight">
             Multibrawn
           </span>
-        </a>
+        </Link>
 
         <ul className="hidden items-center gap-1 md:flex">
           {LINKS.map((link) => (
             <li key={link.href}>
-              <a
+              <Link
                 href={link.href}
-                className="rounded-lg px-3.5 py-2 text-sm text-slatecool transition-colors hover:text-ivory"
+                aria-current={active === link.id ? "true" : undefined}
+                className={cn(
+                  "relative rounded-lg px-3.5 py-2 text-sm transition-colors hover:text-ivory",
+                  active === link.id ? "text-ivory" : "text-slatecool",
+                )}
               >
                 {link.label}
-              </a>
+                {active === link.id && (
+                  <motion.span
+                    layoutId="nav-active"
+                    className="absolute inset-x-3 -bottom-0.5 h-px bg-champagne"
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  />
+                )}
+              </Link>
             </li>
           ))}
         </ul>
 
         <div className="flex items-center gap-2">
-          <a
-            href="#contact"
-            className="hidden rounded-lg bg-champagne px-4 py-2 text-sm font-semibold text-obsidian transition-transform hover:scale-[1.02] md:inline-flex"
-          >
-            התחלת פרויקט
-          </a>
+          <Magnetic className="hidden md:block">
+            <a
+              href="#contact"
+              className="inline-flex rounded-lg bg-champagne px-4 py-2 text-sm font-semibold text-obsidian transition-transform hover:scale-[1.02]"
+            >
+              התחלת פרויקט
+            </a>
+          </Magnetic>
           <button
             type="button"
             onClick={() => setOpen((value) => !value)}
@@ -93,13 +130,13 @@ export function Navbar() {
             <ul className="flex flex-col">
               {LINKS.map((link) => (
                 <li key={link.href}>
-                  <a
+                  <Link
                     href={link.href}
                     onClick={() => setOpen(false)}
                     className="block rounded-lg px-3 py-3 text-sm text-slatecool transition-colors hover:bg-white/[0.04] hover:text-ivory"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
               <li>

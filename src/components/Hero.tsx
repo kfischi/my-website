@@ -1,21 +1,41 @@
 "use client";
 
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+  type Variants,
+} from "framer-motion";
+import { useRef } from "react";
 
 import { prettyHost } from "@/lib/utils";
 import type { Project } from "@/types/project";
 
 import { BrowserFrame } from "./BrowserFrame";
+import { CountUp } from "./CountUp";
+import { Magnetic } from "./Magnetic";
 import { UiPreview } from "./UiPreview";
 
-const STATS: readonly { value: string; label: string }[] = [
-  { value: "<1 שנ׳", label: "זמן טעינה" },
-  { value: "100%", label: "קוד ייעודי" },
-  { value: "24/7", label: "סוכני AI" },
+const STATS: readonly {
+  to: number;
+  prefix?: string;
+  suffix?: string;
+  label: string;
+}[] = [
+  { to: 1, prefix: "<", suffix: "s", label: "זמן טעינה" },
+  { to: 100, suffix: "%", label: "קוד ייעודי" },
+  { to: 24, suffix: "/7", label: "סוכני AI" },
 ];
 
 export function Hero({ project }: { readonly project: Project }) {
   const reduceMotion = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const showcaseY = useTransform(scrollYProgress, [0, 1], [0, reduceMotion ? 0 : -70]);
 
   const container: Variants = {
     hidden: {},
@@ -33,6 +53,7 @@ export function Hero({ project }: { readonly project: Project }) {
 
   return (
     <section
+      ref={sectionRef}
       id="top"
       className="relative overflow-hidden px-4 pb-20 pt-32 sm:pt-40"
     >
@@ -74,12 +95,14 @@ export function Hero({ project }: { readonly project: Project }) {
           </motion.p>
 
           <motion.div variants={item} className="mt-8 flex flex-wrap items-center gap-3">
-            <a
-              href="#contact"
-              className="rounded-xl bg-champagne px-6 py-3.5 text-sm font-semibold text-obsidian shadow-glow transition-transform hover:scale-[1.02]"
-            >
-              התחלת פרויקט
-            </a>
+            <Magnetic>
+              <a
+                href="#contact"
+                className="inline-flex rounded-xl bg-champagne px-6 py-3.5 text-sm font-semibold text-obsidian shadow-glow transition-transform hover:scale-[1.02]"
+              >
+                התחלת פרויקט
+              </a>
+            </Magnetic>
             <a
               href="#projects"
               className="rounded-xl border border-white/[0.1] px-6 py-3.5 text-sm font-medium text-ivory transition-colors hover:bg-white/[0.04]"
@@ -91,7 +114,9 @@ export function Hero({ project }: { readonly project: Project }) {
           <motion.dl variants={item} className="mt-12 flex gap-8">
             {STATS.map((stat) => (
               <div key={stat.label}>
-                <dt className="font-serif text-2xl font-bold text-ivory">{stat.value}</dt>
+                <dt className="font-serif text-2xl font-bold text-ivory">
+                  <CountUp to={stat.to} prefix={stat.prefix} suffix={stat.suffix} />
+                </dt>
                 <dd className="mt-1 text-xs tracking-wide text-slatecool">{stat.label}</dd>
               </div>
             ))}
@@ -100,6 +125,7 @@ export function Hero({ project }: { readonly project: Project }) {
 
         <motion.div
           variants={item}
+          style={{ y: showcaseY }}
           className="relative"
         >
           <div
