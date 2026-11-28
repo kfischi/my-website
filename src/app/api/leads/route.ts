@@ -2,7 +2,9 @@ import { neon } from "@neondatabase/serverless";
 import { NextResponse } from "next/server";
 
 import {
+  BUDGET_OPTIONS,
   BUDGET_VALUES,
+  SERVICE_OPTIONS,
   SERVICE_VALUES,
   type BudgetTier,
   type LeadApiResponse,
@@ -139,6 +141,51 @@ async function persistLead(lead: LeadInput): Promise<boolean> {
   return true;
 }
 
+/**
+ * Automation: mirror each lead into the Multibrawn Airtable CRM. Best-effort —
+ * runs in parallel with the DB write and never blocks or fails the response.
+ * Set AIRTABLE_TOKEN (a Personal Access Token) to enable.
+ */
+async function notifyAirtable(lead: LeadInput): Promise<void> {
+  const token = process.env.AIRTABLE_TOKEN;
+  if (!token) {
+    return;
+  }
+
+  const baseId = process.env.AIRTABLE_BASE_ID ?? "appNwNlYs6cWkoVsS";
+  const table = process.env.AIRTABLE_TABLE ?? "Leads";
+
+  const serviceLabel =
+    SERVICE_OPTIONS.find((option) => option.value === lead.serviceType)?.label ??
+    lead.serviceType;
+  const budgetLabel = lead.budgetTier
+    ? (BUDGET_OPTIONS.find((option) => option.value === lead.budgetTier)?.label ??
+      "לא צוין")
+    : "לא צוין";
+
+  await fetch(`https://api.airtable.com/v0/${baseId}/${encodeURIComponent(table)}`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      typecast: true,
+      fields: {
+        "שם מלא": lead.fullName,
+        "טלפון": lead.phone,
+        "אימייל": lead.email ?? "",
+        "שירות": serviceLabel,
+        "תקציב": budgetLabel,
+        "הודעה": lead.message,
+        "מקור": lead.sourcePage,
+        "סטטוס": "חדש",
+        "התקבל": new Date().toISOString(),
+      },
+    }),
+  });
+}
+
 export async function POST(request: Request): Promise<NextResponse<LeadApiResponse>> {
   let body: Record<string, unknown>;
   try {
@@ -160,8 +207,13 @@ export async function POST(request: Request): Promise<NextResponse<LeadApiRespon
     );
   }
 
+  // Fire the CRM automation in parallel; swallow its errors so it can never
+  // break lead capture.
+  const automation = notifyAirtable(lead).catch(() => undefined);
+
   try {
     const persisted = await persistLead(lead);
+    await automation;
     return NextResponse.json(
       {
         ok: true,
@@ -173,6 +225,7 @@ export async function POST(request: Request): Promise<NextResponse<LeadApiRespon
       { status: 200 },
     );
   } catch {
+    await automation;
     return NextResponse.json(
       {
         ok: false,
