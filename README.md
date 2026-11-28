@@ -11,6 +11,23 @@
 - **Cloudinary** — וידאו תצוגה מקדימה (`cloudinaryPreviewUrl`)
 - **Neon PostgreSQL** — קליטת לידים דרך `POST /api/leads`
 
+## Advanced capabilities
+
+- **Case-study pages** — `/work/[slug]`, statically generated (SSG) with ISR,
+  per-page metadata, JSON-LD (`CreativeWork`) and prev/next navigation.
+- **Dynamic social cards** — per-page OG + Twitter images generated at request
+  time with `next/og` (`ImageResponse`), premium Latin-forward design.
+- **Edge runtime** — `/api/leads` runs on the Edge (Neon serverless over HTTP);
+  `middleware.ts` adds hardened security headers at the CDN edge.
+- **Lead automation** — each submission is mirrored into an Airtable CRM base
+  in parallel with the DB write (best-effort, never blocks capture).
+- **Animated showreel** — the hero plays a looping, auto-cycling "product film"
+  (brand → catalog → landing → AI/WhatsApp), reduced-motion aware.
+- **Motion system** — scroll-progress bar, pointer-follow spotlight, magnetic
+  CTAs, scroll-spy nav, parallax and count-up stats — all reduced-motion aware.
+- **SEO/PWA** — generated `sitemap.xml`, `robots.txt`, web manifest, JSON-LD
+  Organization + ItemList, and a generated brand icon.
+
 ## Getting Started
 
 ```bash
