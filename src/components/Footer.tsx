@@ -14,7 +14,7 @@ export function Footer() {
     <footer className="border-t border-white/[0.08] px-4 py-12">
       <div className="mx-auto flex max-w-6xl flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2.5">
-          <span className="grid h-9 w-9 place-items-center rounded-lg bg-accent-gradient text-white">
+          <span className="grid h-9 w-9 place-items-center rounded-lg bg-accent-button text-white">
             <span className="font-display text-lg font-bold leading-none">M</span>
           </span>
           <div className="leading-tight">

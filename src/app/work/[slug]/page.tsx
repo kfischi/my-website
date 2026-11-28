@@ -105,7 +105,7 @@ export default async function CaseStudyPage({
     <>
       <JsonLd data={jsonLd} />
       <Navbar />
-      <main className="px-4 pb-24 pt-32 sm:pt-40">
+      <main id="content" className="px-4 pb-24 pt-32 sm:pt-40">
         <article className="mx-auto max-w-4xl">
           <Reveal>
             <nav className="mb-8 flex items-center gap-2 text-sm text-slatecool" aria-label="פירורי לחם">
@@ -136,7 +136,7 @@ export default async function CaseStudyPage({
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-accent-gradient px-4 py-1.5 text-xs font-semibold text-white transition-transform hover:scale-[1.03]"
+                className="inline-flex items-center gap-2 rounded-full bg-accent-button px-4 py-1.5 text-xs font-semibold text-white transition-transform hover:scale-[1.03]"
               >
                 {prettyHost(project.liveUrl)}
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden>
@@ -218,7 +218,7 @@ export default async function CaseStudyPage({
               </div>
               <Link
                 href="/#contact"
-                className="rounded-xl bg-accent-gradient px-6 py-3 text-sm font-semibold text-white transition-transform hover:scale-[1.02]"
+                className="rounded-xl bg-accent-button px-6 py-3 text-sm font-semibold text-white transition-transform hover:scale-[1.02]"
               >
                 התחלת פרויקט
               </Link>

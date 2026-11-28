@@ -159,7 +159,7 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-accent-gradient px-5 py-3 text-sm font-semibold text-white transition-transform hover:scale-[1.02]"
+                className="inline-flex items-center gap-2 rounded-xl bg-accent-button px-5 py-3 text-sm font-semibold text-white transition-transform hover:scale-[1.02]"
               >
                 לאתר החי
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden>

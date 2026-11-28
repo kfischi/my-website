@@ -99,7 +99,7 @@ export function Hero({ project }: { readonly project: Project }) {
             <Magnetic>
               <a
                 href="#contact"
-                className="inline-flex rounded-xl bg-accent-gradient px-6 py-3.5 text-sm font-semibold text-white shadow-glow transition-transform hover:scale-[1.02]"
+                className="inline-flex rounded-xl bg-accent-button px-6 py-3.5 text-sm font-semibold text-white shadow-glow transition-transform hover:scale-[1.02]"
               >
                 התחלת פרויקט
               </a>

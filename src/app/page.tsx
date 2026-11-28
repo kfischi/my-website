@@ -10,6 +10,7 @@ import { Process } from "@/components/Process";
 import { ProofStrip } from "@/components/ProofStrip";
 import { Services } from "@/components/Services";
 import { Testimonials } from "@/components/Testimonials";
+import { FAQ_ITEMS } from "@/data/faq";
 import { getClients, getTestimonials } from "@/lib/content";
 import { getProjects } from "@/lib/projects";
 
@@ -46,6 +47,14 @@ export default async function HomePage() {
           url: `${siteUrl}/work/${project.slug}`,
         })),
       },
+      {
+        "@type": "FAQPage",
+        mainEntity: FAQ_ITEMS.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: { "@type": "Answer", text: item.answer },
+        })),
+      },
     ],
   };
 
@@ -53,7 +62,7 @@ export default async function HomePage() {
     <>
       <JsonLd data={jsonLd} />
       <Navbar />
-      <main>
+      <main id="content">
         {heroProject && <Hero project={heroProject} />}
         <ProofStrip />
         <ClientsStrip clients={clients} />

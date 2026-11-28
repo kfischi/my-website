@@ -62,7 +62,7 @@ export function Navbar() {
         )}
       >
         <Link href="/" className="group flex items-center gap-2.5" aria-label="Multibrawn">
-          <span className="relative grid h-9 w-9 place-items-center rounded-lg bg-accent-gradient text-white shadow-glow">
+          <span className="relative grid h-9 w-9 place-items-center rounded-lg bg-accent-button text-white shadow-glow">
             <span className="font-display text-lg font-bold leading-none">M</span>
           </span>
           <span className="font-display text-[16px] font-semibold tracking-tight">
@@ -98,7 +98,7 @@ export function Navbar() {
           <Magnetic className="hidden md:block">
             <a
               href="#contact"
-              className="inline-flex rounded-lg bg-accent-gradient px-4 py-2 text-sm font-semibold text-white transition-transform hover:scale-[1.02]"
+              className="inline-flex rounded-lg bg-accent-button px-4 py-2 text-sm font-semibold text-white transition-transform hover:scale-[1.02]"
             >
               התחלת פרויקט
             </a>
@@ -144,7 +144,7 @@ export function Navbar() {
                 <a
                   href="#contact"
                   onClick={() => setOpen(false)}
-                  className="mt-1 block rounded-lg bg-accent-gradient px-3 py-3 text-center text-sm font-semibold text-white"
+                  className="mt-1 block rounded-lg bg-accent-button px-3 py-3 text-center text-sm font-semibold text-white"
                 >
                   התחלת פרויקט
                 </a>

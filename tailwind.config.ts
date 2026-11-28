@@ -44,6 +44,9 @@ const config: Config = {
       },
       backgroundImage: {
         "accent-gradient": "linear-gradient(110deg, #A594FF 0%, #7C5CFF 42%, #38E8D8 100%)",
+        // Readable button fill — violet → deep violet keeps white text legible
+        // (the violet→cyan brand gradient is reserved for display text/accents).
+        "accent-button": "linear-gradient(135deg, #7C5CFF 0%, #5B3EE8 100%)",
         "radial-spotlight":
           "radial-gradient(55% 45% at 50% 0%, rgba(124,92,255,0.18) 0%, rgba(56,232,216,0.06) 40%, transparent 72%)",
         "grid-faint":

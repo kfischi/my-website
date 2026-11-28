@@ -69,6 +69,12 @@ export default async function RootLayout({
   return (
     <html lang="he" dir="rtl" className={`${rubik.variable} ${spaceGrotesk.variable}`}>
       <body>
+        <a
+          href="#content"
+          className="sr-only focus:not-sr-only focus:fixed focus:right-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-accent-button focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+        >
+          דילוג לתוכן
+        </a>
         <ScrollProgress />
         <CursorGlow />
         {children}
