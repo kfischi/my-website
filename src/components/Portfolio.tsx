@@ -47,7 +47,7 @@ function ProjectCard({ project, onOpen }: ProjectCardProps) {
         aria-label={`פתיחת מקרה בוחן: ${project.title}`}
       >
         <BrowserFrame host={prettyHost(project.liveUrl)}>
-          <UiPreview project={project} />
+          <UiPreview project={project} preferImage />
           <span className="absolute end-3 top-3 rounded-full bg-obsidian/70 px-2.5 py-1 text-[10px] font-medium text-accent backdrop-blur">
             {CATEGORY_LABELS[project.category]}
           </span>

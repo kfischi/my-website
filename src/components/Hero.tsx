@@ -13,8 +13,8 @@ import { useRef } from "react";
 import type { Project } from "@/types/project";
 
 import { CountUp } from "./CountUp";
+import { HeroReel } from "./HeroReel";
 import { Magnetic } from "./Magnetic";
-import { ShowReel } from "./ShowReel";
 
 const STATS: readonly {
   to: number;
@@ -138,7 +138,7 @@ export function Hero({ project }: { readonly project: Project }) {
             animate={reduceMotion ? undefined : { y: [0, -10, 0] }}
             transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
           >
-            <ShowReel />
+            <HeroReel />
           </motion.div>
 
           <div className="glass-surface absolute -bottom-5 start-6 flex items-center gap-3 rounded-xl border border-white/[0.08] px-4 py-3 shadow-card">

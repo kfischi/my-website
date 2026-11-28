@@ -92,10 +92,30 @@ const MOCK_BY_CATEGORY: Readonly<Record<ProjectCategory, () => React.ReactElemen
 };
 
 /**
- * Renders the best available preview for a project:
- * Cloudinary video → cover image → a refined category-specific UI mock.
+ * Renders the best available preview for a project. On cards we prefer a still
+ * image (many autoplaying videos hurt performance); detail views play the video.
+ * video → cover image → a refined category-specific UI mock.
  */
-export function UiPreview({ project }: { readonly project: Project }) {
+export function UiPreview({
+  project,
+  preferImage = false,
+}: {
+  readonly project: Project;
+  readonly preferImage?: boolean;
+}) {
+  const hasImage = project.coverImage.url.length > 0;
+
+  if (preferImage && hasImage) {
+    return (
+      <img
+        className="absolute inset-0 h-full w-full object-cover"
+        src={project.coverImage.url}
+        alt={project.coverImage.alt}
+        loading="lazy"
+      />
+    );
+  }
+
   if (project.cloudinaryPreviewUrl) {
     return (
       <video
@@ -106,12 +126,13 @@ export function UiPreview({ project }: { readonly project: Project }) {
         playsInline
         autoPlay
         preload="metadata"
+        poster={hasImage ? project.coverImage.url : undefined}
         aria-label={project.coverImage.alt}
       />
     );
   }
 
-  if (project.coverImage.url.length > 0) {
+  if (hasImage) {
     return (
       <img
         className="absolute inset-0 h-full w-full object-cover"
