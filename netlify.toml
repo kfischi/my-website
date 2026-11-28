@@ -1,0 +1,12 @@
+# Netlify configuration for the Multibrawn Next.js app.
+# The official Next.js runtime handles SSR, the /api/leads route and ISR
+# as Netlify Functions — no manual publish directory needed.
+
+[build]
+  command = "npm run build"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
