@@ -1,165 +1,86 @@
 "use client";
 
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-  type Variants,
-} from "framer-motion";
+import { useReducedMotion } from "framer-motion";
 import Link from "next/link";
-import { useRef } from "react";
 
-import type { Project } from "@/types/project";
-
-import { CountUp } from "./CountUp";
-import { HeroReel } from "./HeroReel";
 import { Magnetic } from "./Magnetic";
 
-const STATS: readonly {
-  to: number;
-  prefix?: string;
-  suffix?: string;
-  label: string;
-}[] = [
-  { to: 1, prefix: "<", suffix: "s", label: "נטען מיד" },
-  { to: 100, suffix: "%", label: "מותאם אליך" },
-  { to: 24, suffix: "/7", label: "עובד בשבילך" },
-];
-
-export function Hero({ project }: { readonly project: Project }) {
+/**
+ * Full-screen cinematic hero: the brand reel plays full-bleed as the first
+ * thing a visitor sees, on desktop and mobile. A legibility scrim sits under a
+ * minimal headline + CTAs. Under prefers-reduced-motion the poster still shows
+ * instead of the autoplaying video.
+ */
+export function Hero() {
   const reduceMotion = useReducedMotion();
-  const sectionRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end start"],
-  });
-  const showcaseY = useTransform(scrollYProgress, [0, 1], [0, reduceMotion ? 0 : -70]);
-
-  const container: Variants = {
-    hidden: {},
-    visible: { transition: { staggerChildren: reduceMotion ? 0 : 0.09 } },
-  };
-
-  const item: Variants = {
-    hidden: reduceMotion ? { opacity: 0 } : { opacity: 0, y: 22 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: reduceMotion ? 0.2 : 0.7, ease: [0.22, 1, 0.36, 1] },
-    },
-  };
 
   return (
-    <section
-      ref={sectionRef}
-      id="top"
-      className="relative overflow-hidden px-4 pb-20 pt-32 sm:pt-40"
-    >
-      {/* animated aurora + grid backdrop */}
-      <div className="aurora" aria-hidden />
-      <div className="pointer-events-none absolute inset-0 bg-radial-spotlight" aria-hidden />
+    <section id="top" className="relative min-h-[100svh] w-full overflow-hidden bg-obsidian">
+      {reduceMotion ? (
+        <img
+          src="/hero-reel-poster.jpg"
+          alt="עבודות נבחרות של Multibrawn — אתרים חיים וצ'אטבוטים"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      ) : (
+        <video
+          className="absolute inset-0 h-full w-full object-cover"
+          src="/hero-reel.mp4"
+          poster="/hero-reel-poster.jpg"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-hidden
+        />
+      )}
+
+      {/* legibility scrims */}
       <div
-        className="pointer-events-none absolute inset-0 bg-grid-faint [background-size:60px_60px] [mask-image:radial-gradient(60%_50%_at_50%_0%,black,transparent)] opacity-50"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/15 to-obsidian/40"
+        aria-hidden
+      />
+      <div
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(130%_90%_at_50%_118%,rgba(7,7,15,0.9),transparent_60%)]"
         aria-hidden
       />
 
-      <motion.div
-        variants={container}
-        initial="hidden"
-        animate="visible"
-        className="relative z-10 mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]"
-      >
-        <div>
-          <motion.div variants={item} className="section-eyebrow mb-5">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse-soft" />
-            הנוכחות הדיגיטלית שלך
-          </motion.div>
+      <div className="relative z-10 flex min-h-[100svh] flex-col items-center justify-end px-4 pb-16 text-center sm:pb-20">
+        <h1 className="max-w-3xl text-balance text-3xl font-extrabold leading-[1.1] tracking-[-0.02em] sm:text-5xl lg:text-6xl">
+          נוכחות דיגיטלית
+          <br className="sm:hidden" />{" "}
+          <span className="accent-gradient-text">שעובדת בשבילך</span>
+        </h1>
+        <p className="mt-5 max-w-xl text-balance text-base font-medium leading-relaxed text-ivory/85 sm:text-lg">
+          אתרים חיים, דפי נחיתה ובוטים חכמים — שמביאים את האנשים הנכונים, בונים
+          אמון, והופכים מבקרים לפניות.
+        </p>
 
-          <motion.h1
-            variants={item}
-            className="text-balance text-5xl font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-6xl lg:text-7xl"
-          >
-            אתר שלא רק
-            <br />
-            נראה מדהים —
-            <br />
-            <span className="accent-gradient-text">אלא עובד בשבילך.</span>
-          </motion.h1>
-
-          <motion.p
-            variants={item}
-            className="mt-6 max-w-xl text-balance text-lg font-medium leading-relaxed text-slatecool"
-          >
-            אנחנו בונים לעסק שלך נוכחות דיגיטלית שמושכת את האנשים הנכונים, בונה
-            אמון, והופכת מבקרים לפניות. אתרים, דפי נחיתה ואוטומציות חכמות — שעושים
-            את העבודה גם כשאתם ישנים.
-          </motion.p>
-
-          <motion.div variants={item} className="mt-8 flex flex-wrap items-center gap-3">
-            <Magnetic>
-              <a
-                href="#contact"
-                className="inline-flex rounded-xl bg-accent-button px-6 py-3.5 text-sm font-semibold text-white shadow-glow transition-transform hover:scale-[1.02]"
-              >
-                בואו נתחיל
-              </a>
-            </Magnetic>
-            <Link
-              href="/work"
-              className="rounded-xl border border-white/[0.1] px-6 py-3.5 text-sm font-medium text-ivory transition-colors hover:bg-white/[0.04]"
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <Magnetic>
+            <a
+              href="#contact"
+              className="inline-flex rounded-xl bg-accent-button px-7 py-3.5 text-sm font-semibold text-white shadow-glow transition-transform hover:scale-[1.02]"
             >
-              לעבודות שלנו
-            </Link>
-          </motion.div>
-
-          <motion.dl variants={item} className="mt-12 flex gap-8">
-            {STATS.map((stat) => (
-              <div key={stat.label}>
-                <dt className="font-display text-3xl font-bold text-ivory">
-                  <CountUp to={stat.to} prefix={stat.prefix} suffix={stat.suffix} />
-                </dt>
-                <dd className="mt-1 text-xs tracking-wide text-slatecool">{stat.label}</dd>
-              </div>
-            ))}
-          </motion.dl>
+              בואו נתחיל
+            </a>
+          </Magnetic>
+          <Link
+            href="/work"
+            className="rounded-xl border border-white/15 bg-white/[0.05] px-7 py-3.5 text-sm font-medium text-ivory backdrop-blur transition-colors hover:bg-white/[0.1]"
+          >
+            לעבודות שלנו
+          </Link>
         </div>
 
-        <motion.div
-          variants={item}
-          style={{ y: showcaseY }}
-          className="relative"
-        >
-          <div
-            className="pointer-events-none absolute -inset-6 rounded-[2rem] bg-accent/[0.06] blur-2xl"
-            aria-hidden
-          />
-          <motion.div
-            animate={reduceMotion ? undefined : { y: [0, -10, 0] }}
-            transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <HeroReel />
-          </motion.div>
-
-          <div className="glass-surface absolute -bottom-5 start-6 flex items-center gap-3 rounded-xl border border-white/[0.08] px-4 py-3 shadow-card">
-            <span className="grid h-8 w-8 place-items-center rounded-lg bg-accent/15 text-accent">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
-                <path
-                  d="m5 13 4 4L19 7"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </span>
-            <div className="leading-tight">
-              <p className="text-xs font-semibold text-ivory">פרויקט חי</p>
-              <p className="text-[11px] text-slatecool">{project.sector}</p>
-            </div>
-          </div>
-        </motion.div>
-      </motion.div>
+        <div className="mt-12 flex flex-col items-center gap-1.5 text-ivory/55" aria-hidden>
+          <span className="text-[11px] tracking-[0.3em]">גללו</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" className="animate-pulse-soft">
+            <path d="M12 5v14m0 0-6-6m6 6 6-6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </div>
+      </div>
     </section>
   );
 }

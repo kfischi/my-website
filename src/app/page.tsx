@@ -63,7 +63,7 @@ export default async function HomePage() {
       <JsonLd data={jsonLd} />
       <Navbar />
       <main id="content">
-        {heroProject && <Hero project={heroProject} />}
+        {heroProject && <Hero />}
         <ProofStrip />
         <ClientsStrip clients={clients} />
         <Portfolio projects={projects} summary />
