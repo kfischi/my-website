@@ -7,6 +7,7 @@ import {
   useTransform,
   type Variants,
 } from "framer-motion";
+import Link from "next/link";
 import { useRef } from "react";
 
 import type { Project } from "@/types/project";
@@ -104,12 +105,12 @@ export function Hero({ project }: { readonly project: Project }) {
                 בואו נתחיל
               </a>
             </Magnetic>
-            <a
-              href="#projects"
+            <Link
+              href="/work"
               className="rounded-xl border border-white/[0.1] px-6 py-3.5 text-sm font-medium text-ivory transition-colors hover:bg-white/[0.04]"
             >
               לעבודות שלנו
-            </a>
+            </Link>
           </motion.div>
 
           <motion.dl variants={item} className="mt-12 flex gap-8">

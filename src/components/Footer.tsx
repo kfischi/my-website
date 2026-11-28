@@ -1,10 +1,10 @@
 import Link from "next/link";
 
 const LINKS: readonly { href: string; label: string }[] = [
-  { href: "#projects", label: "פרויקטים" },
-  { href: "#services", label: "יכולות ושירותים" },
-  { href: "#process", label: "תהליך העבודה" },
-  { href: "#faq", label: "שאלות נפוצות" },
+  { href: "/work", label: "עבודות" },
+  { href: "/#services", label: "שירותים" },
+  { href: "/#process", label: "איך זה עובד" },
+  { href: "/#faq", label: "שאלות נפוצות" },
 ];
 
 export function Footer() {
@@ -25,13 +25,13 @@ export function Footer() {
 
         <nav className="flex flex-wrap gap-x-6 gap-y-2" aria-label="ניווט תחתון">
           {LINKS.map((link) => (
-            <a
+            <Link
               key={link.href}
               href={link.href}
               className="text-sm text-slatecool transition-colors hover:text-ivory"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 

@@ -113,8 +113,8 @@ export default async function CaseStudyPage({
                 בית
               </Link>
               <span aria-hidden>/</span>
-              <Link href="/#projects" className="transition-colors hover:text-ivory">
-                פרויקטים
+              <Link href="/work" className="transition-colors hover:text-ivory">
+                עבודות
               </Link>
               <span aria-hidden>/</span>
               <span className="text-ivory">{project.title}</span>
@@ -152,12 +152,35 @@ export default async function CaseStudyPage({
             </BrowserFrame>
           </Reveal>
 
+          {project.gallery.length > 0 && (
+            <Reveal className="mt-10">
+              <h2 className="mb-4 text-sm font-semibold tracking-[0.14em] text-accent">
+                גלריה
+              </h2>
+              <div className="grid gap-4 sm:grid-cols-2">
+                {project.gallery.map((image) => (
+                  <div
+                    key={image.url}
+                    className="overflow-hidden rounded-xl border border-white/[0.08] bg-obsidian-800"
+                  >
+                    <img
+                      src={image.url}
+                      alt={image.alt}
+                      loading="lazy"
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+          )}
+
           <div className="mt-14 grid gap-12">
             <Reveal>
               <SectionBlock title="האתגר" body={project.challenge} />
             </Reveal>
             <Reveal>
-              <SectionBlock title="הפתרון ההנדסי והעיצובי" body={project.solution} />
+              <SectionBlock title="הפתרון שלנו" body={project.solution} />
             </Reveal>
 
             <Reveal>

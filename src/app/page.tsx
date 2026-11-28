@@ -66,7 +66,7 @@ export default async function HomePage() {
         {heroProject && <Hero project={heroProject} />}
         <ProofStrip />
         <ClientsStrip clients={clients} />
-        <Portfolio projects={projects} />
+        <Portfolio projects={projects} summary />
         <Services />
         <Process />
         <Testimonials items={testimonials} />
