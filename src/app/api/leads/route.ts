@@ -91,6 +91,10 @@ function validate(body: Record<string, unknown>): {
   };
 }
 
+// Ensure the `leads` table exists — runs once per cold start so the app is
+// plug-and-play: set DATABASE_URL and the schema self-provisions on first write.
+let schemaReady: Promise<void> | null = null;
+
 async function persistLead(lead: LeadInput): Promise<boolean> {
   const databaseUrl = process.env.DATABASE_URL;
   if (!databaseUrl) {
@@ -98,6 +102,30 @@ async function persistLead(lead: LeadInput): Promise<boolean> {
   }
 
   const sql = neon(databaseUrl);
+
+  if (!schemaReady) {
+    schemaReady = (async () => {
+      await sql`
+        CREATE TABLE IF NOT EXISTS leads (
+          id           BIGSERIAL PRIMARY KEY,
+          full_name    TEXT NOT NULL,
+          phone        TEXT NOT NULL,
+          email        TEXT,
+          service_type TEXT NOT NULL,
+          budget_tier  TEXT,
+          message      TEXT NOT NULL,
+          source_page  TEXT DEFAULT 'multibrawn-portfolio',
+          created_at   TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        )
+      `;
+      await sql`CREATE INDEX IF NOT EXISTS leads_created_at_idx ON leads (created_at DESC)`;
+    })().catch((error: unknown) => {
+      schemaReady = null; // allow a retry on the next request
+      throw error;
+    });
+  }
+  await schemaReady;
+
   await sql`
     INSERT INTO leads
       (full_name, phone, email, service_type, budget_tier, message, source_page)

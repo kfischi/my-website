@@ -63,8 +63,24 @@ db/schema.sql             # leads table
   parameterized SQL when `DATABASE_URL` is set, and returns a safe JSON
   acknowledgement when it is not.
 
-## Database
+## Live services
 
-```bash
-psql "$DATABASE_URL" -f db/schema.sql
-```
+- **Sanity** — a dedicated project (`hhoubc7p`, dataset `production`, public
+  read) is wired in as the default, pre-loaded with the five case studies.
+  The site is Sanity-powered with no env configuration; edit content via
+  `npm run sanity:dev`.
+- **Neon** — set `DATABASE_URL` (e.g. in Netlify → Environment variables) to
+  persist leads. The `leads` table **self-provisions on first write**, so no
+  manual SQL step is required. `db/schema.sql` is kept as the canonical
+  reference / for manual setup:
+
+  ```bash
+  psql "$DATABASE_URL" -f db/schema.sql
+  ```
+
+## Deploy (Netlify)
+
+`netlify.toml` configures the official Next.js runtime (SSR + `/api/leads` as
+a Function). In the Netlify dashboard: **Add new site → Import from GitHub →
+`kfischi/my-website`**, then deploy. Add `DATABASE_URL` under Environment
+variables to turn on lead persistence.
