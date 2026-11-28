@@ -49,7 +49,7 @@ export async function generateMetadata({
 function SectionBlock({ title, body }: { readonly title: string; readonly body: string }) {
   return (
     <div>
-      <h2 className="mb-3 text-sm font-semibold tracking-[0.14em] text-champagne">{title}</h2>
+      <h2 className="mb-3 text-sm font-semibold tracking-[0.14em] text-accent">{title}</h2>
       <p className="text-lg leading-relaxed text-slatecool">{body}</p>
     </div>
   );
@@ -66,10 +66,10 @@ function SiblingLink({
   return (
     <Link
       href={`/work/${project.slug}`}
-      className="group flex flex-1 flex-col gap-1 rounded-2xl border border-white/[0.08] bg-obsidian-800 p-5 transition-colors hover:border-champagne/30"
+      className="group flex flex-1 flex-col gap-1 rounded-2xl border border-white/[0.08] bg-obsidian-800 p-5 transition-colors hover:border-accent/30"
     >
       <span className="text-xs text-slatecool">{isPrev ? "הקודם" : "הבא"}</span>
-      <span className="font-serif text-lg font-bold text-ivory transition-colors group-hover:text-champagne-soft">
+      <span className="font-serif text-lg font-bold text-ivory transition-colors group-hover:text-accent-soft">
         {project.title}
       </span>
     </Link>
@@ -136,7 +136,7 @@ export default async function CaseStudyPage({
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-champagne px-4 py-1.5 text-xs font-semibold text-obsidian transition-transform hover:scale-[1.03]"
+                className="inline-flex items-center gap-2 rounded-full bg-accent-gradient px-4 py-1.5 text-xs font-semibold text-white transition-transform hover:scale-[1.03]"
               >
                 {prettyHost(project.liveUrl)}
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden>
@@ -162,7 +162,7 @@ export default async function CaseStudyPage({
 
             <Reveal>
               <div>
-                <h2 className="mb-4 text-sm font-semibold tracking-[0.14em] text-champagne">
+                <h2 className="mb-4 text-sm font-semibold tracking-[0.14em] text-accent">
                   תוצאות ונקודות מפתח
                 </h2>
                 <ul className="grid gap-3 sm:grid-cols-2">
@@ -171,7 +171,7 @@ export default async function CaseStudyPage({
                       key={highlight}
                       className="flex items-start gap-3 rounded-xl border border-white/[0.07] bg-obsidian-800 p-4"
                     >
-                      <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-champagne/15 text-champagne">
+                      <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-accent/15 text-accent">
                         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden>
                           <path d="m5 13 4 4L19 7" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
@@ -185,7 +185,7 @@ export default async function CaseStudyPage({
 
             <Reveal>
               <div>
-                <h2 className="mb-4 text-sm font-semibold tracking-[0.14em] text-champagne">
+                <h2 className="mb-4 text-sm font-semibold tracking-[0.14em] text-accent">
                   טכנולוגיות
                 </h2>
                 <div className="flex flex-wrap gap-2">
@@ -218,7 +218,7 @@ export default async function CaseStudyPage({
               </div>
               <Link
                 href="/#contact"
-                className="rounded-xl bg-champagne px-6 py-3 text-sm font-semibold text-obsidian transition-transform hover:scale-[1.02]"
+                className="rounded-xl bg-accent-gradient px-6 py-3 text-sm font-semibold text-white transition-transform hover:scale-[1.02]"
               >
                 התחלת פרויקט
               </Link>

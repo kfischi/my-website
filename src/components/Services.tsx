@@ -80,8 +80,8 @@ export function Services() {
         <div className="mt-10 grid gap-4 lg:grid-cols-3">
           {SERVICES.map((service, index) => (
             <Reveal key={service.title} delay={index * 0.07} className={cn("h-full", service.span)}>
-              <div className="group flex h-full flex-col rounded-2xl border border-white/[0.08] bg-obsidian-800 p-7 transition-colors hover:border-champagne/25">
-                <span className="mb-5 inline-grid h-12 w-12 place-items-center rounded-xl bg-champagne/12 text-champagne">
+              <div className="group flex h-full flex-col rounded-2xl border border-white/[0.08] bg-obsidian-800 p-7 transition-colors hover:border-accent/25">
+                <span className="mb-5 inline-grid h-12 w-12 place-items-center rounded-xl bg-accent/12 text-accent">
                   {service.icon}
                 </span>
                 <h3 className="text-lg font-semibold text-ivory">{service.title}</h3>

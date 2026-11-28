@@ -61,7 +61,7 @@ export function ProofStrip() {
           {PROOF.map((item, index) => (
             <Reveal key={item.title} delay={index * 0.08}>
               <div className="h-full bg-obsidian-800 p-6 transition-colors hover:bg-obsidian-700/70">
-                <span className="mb-4 inline-grid h-11 w-11 place-items-center rounded-xl bg-champagne/12 text-champagne">
+                <span className="mb-4 inline-grid h-11 w-11 place-items-center rounded-xl bg-accent/12 text-accent">
                   {item.icon}
                 </span>
                 <h3 className="text-base font-semibold text-ivory">{item.title}</h3>

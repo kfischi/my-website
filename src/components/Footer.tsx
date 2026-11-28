@@ -14,11 +14,11 @@ export function Footer() {
     <footer className="border-t border-white/[0.08] px-4 py-12">
       <div className="mx-auto flex max-w-6xl flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2.5">
-          <span className="grid h-9 w-9 place-items-center rounded-lg bg-gradient-to-br from-champagne-soft to-champagne-deep text-obsidian">
-            <span className="font-serif text-lg font-bold leading-none">M</span>
+          <span className="grid h-9 w-9 place-items-center rounded-lg bg-accent-gradient text-white">
+            <span className="font-display text-lg font-bold leading-none">M</span>
           </span>
           <div className="leading-tight">
-            <p className="text-sm font-semibold text-ivory">Multibrawn</p>
+            <p className="font-display text-[15px] font-semibold text-ivory">Multibrawn</p>
             <p className="text-xs text-slatecool">סטודיו דיגיטלי הנדסי</p>
           </div>
         </div>
@@ -39,7 +39,7 @@ export function Footer() {
           href="https://multibrawn.co.il"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-sm text-slatecool transition-colors hover:text-champagne"
+          className="text-sm text-slatecool transition-colors hover:text-accent"
           dir="ltr"
         >
           multibrawn.co.il
@@ -52,7 +52,7 @@ export function Footer() {
         </p>
         <Link
           href="/studio"
-          className="text-xs text-slatecool/50 transition-colors hover:text-champagne"
+          className="text-xs text-slatecool/50 transition-colors hover:text-accent"
         >
           ניהול תוכן
         </Link>

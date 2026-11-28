@@ -44,7 +44,7 @@ export function Process() {
           {STEPS.map((step, index) => (
             <Reveal key={step.n} delay={index * 0.08}>
               <div className="h-full bg-obsidian-800 p-7">
-                <span className="font-serif text-3xl font-bold text-champagne/30">{step.n}</span>
+                <span className="font-serif text-3xl font-bold text-accent/30">{step.n}</span>
                 <h3 className="mt-4 text-base font-semibold text-ivory">{step.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slatecool">{step.body}</p>
               </div>

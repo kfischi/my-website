@@ -105,27 +105,27 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
 
             <div className="mt-8 space-y-7">
               <section>
-                <h3 className="mb-2 text-sm font-semibold tracking-wide text-champagne">
+                <h3 className="mb-2 text-sm font-semibold tracking-wide text-accent">
                   האתגר
                 </h3>
                 <p className="text-sm leading-relaxed text-slatecool">{project.challenge}</p>
               </section>
 
               <section>
-                <h3 className="mb-2 text-sm font-semibold tracking-wide text-champagne">
+                <h3 className="mb-2 text-sm font-semibold tracking-wide text-accent">
                   הפתרון ההנדסי והעיצובי
                 </h3>
                 <p className="text-sm leading-relaxed text-slatecool">{project.solution}</p>
               </section>
 
               <section>
-                <h3 className="mb-3 text-sm font-semibold tracking-wide text-champagne">
+                <h3 className="mb-3 text-sm font-semibold tracking-wide text-accent">
                   תוצאות ונקודות מפתח
                 </h3>
                 <ul className="grid gap-2.5 sm:grid-cols-2">
                   {project.highlights.map((highlight) => (
                     <li key={highlight} className="flex items-start gap-2.5 text-sm text-ivory">
-                      <span className="mt-1 grid h-4 w-4 shrink-0 place-items-center rounded-full bg-champagne/15 text-champagne">
+                      <span className="mt-1 grid h-4 w-4 shrink-0 place-items-center rounded-full bg-accent/15 text-accent">
                         <svg width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden>
                           <path d="m5 13 4 4L19 7" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
@@ -137,7 +137,7 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
               </section>
 
               <section>
-                <h3 className="mb-3 text-sm font-semibold tracking-wide text-champagne">
+                <h3 className="mb-3 text-sm font-semibold tracking-wide text-accent">
                   טכנולוגיות
                 </h3>
                 <div className="flex flex-wrap gap-2">
@@ -159,7 +159,7 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-champagne px-5 py-3 text-sm font-semibold text-obsidian transition-transform hover:scale-[1.02]"
+                className="inline-flex items-center gap-2 rounded-xl bg-accent-gradient px-5 py-3 text-sm font-semibold text-white transition-transform hover:scale-[1.02]"
               >
                 לאתר החי
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden>

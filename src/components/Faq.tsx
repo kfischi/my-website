@@ -67,7 +67,7 @@ export function Faq() {
                     >
                       <span className="text-[15px] font-medium text-ivory">{item.question}</span>
                       <span
-                        className={`grid h-7 w-7 shrink-0 place-items-center rounded-full border border-white/[0.1] text-champagne transition-transform duration-300 ${
+                        className={`grid h-7 w-7 shrink-0 place-items-center rounded-full border border-white/[0.1] text-accent transition-transform duration-300 ${
                           isOpen ? "rotate-45" : ""
                         }`}
                         aria-hidden

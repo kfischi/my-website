@@ -28,11 +28,11 @@ function BrandScene() {
       animate="show"
       className="flex h-full flex-col justify-center gap-3.5 p-7"
     >
-      <motion.div variants={riseItem} className="h-2 w-16 rounded-full bg-champagne" />
+      <motion.div variants={riseItem} className="h-2 w-16 rounded-full bg-accent" />
       <motion.div variants={growBar} className="h-6 w-4/5 origin-right rounded-md bg-white/[0.14]" />
       <motion.div variants={growBar} className="h-6 w-3/5 origin-right rounded-md bg-white/[0.08]" />
       <motion.div variants={riseItem} className="mt-3 flex items-center gap-3">
-        <div className="h-10 w-32 rounded-lg bg-champagne" />
+        <div className="h-10 w-32 rounded-lg bg-accent" />
         <div className="h-10 w-24 rounded-lg border border-white/15" />
       </motion.div>
     </motion.div>
@@ -55,7 +55,7 @@ function CatalogScene() {
         >
           <div className="aspect-square w-full rounded-md bg-white/[0.07]" />
           <div className="h-1.5 w-3/4 rounded-full bg-white/[0.14]" />
-          <div className="h-1.5 w-1/2 rounded-full bg-champagne/60" />
+          <div className="h-1.5 w-1/2 rounded-full bg-accent/60" />
         </motion.div>
       ))}
     </motion.div>
@@ -70,9 +70,9 @@ function LandingScene() {
       animate="show"
       className="flex h-full flex-col items-center justify-center gap-3.5 p-7"
     >
-      <motion.div variants={riseItem} className="h-2 w-14 rounded-full bg-champagne" />
+      <motion.div variants={riseItem} className="h-2 w-14 rounded-full bg-accent" />
       <motion.div variants={riseItem} className="h-5 w-2/3 rounded-md bg-white/[0.14]" />
-      <motion.div variants={riseItem} className="h-10 w-36 rounded-lg bg-champagne" />
+      <motion.div variants={riseItem} className="h-10 w-36 rounded-lg bg-accent" />
       <div className="mt-3 flex h-20 w-full items-end justify-center gap-3">
         {[0.5, 0.8, 0.65, 1].map((h, index) => (
           <motion.div
@@ -80,7 +80,7 @@ function LandingScene() {
             initial={{ height: 0 }}
             animate={{ height: `${h * 100}%` }}
             transition={{ duration: 0.7, delay: 0.3 + index * 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="w-10 rounded-t-md bg-gradient-to-t from-champagne/30 to-champagne/80"
+            className="w-10 rounded-t-md bg-gradient-to-t from-accent/30 to-accent/80"
           />
         ))}
       </div>
@@ -109,7 +109,7 @@ function ChatScene() {
         >
           <div
             className={`${bubble.w} rounded-2xl px-4 py-3 ${
-              bubble.me ? "bg-champagne/20 ring-1 ring-champagne/30" : "bg-white/[0.06]"
+              bubble.me ? "bg-accent/20 ring-1 ring-accent/30" : "bg-white/[0.06]"
             }`}
           >
             <div className="h-1.5 w-full rounded-full bg-white/25" />
@@ -180,7 +180,7 @@ export function ShowReel() {
           className="mx-auto flex max-w-[70%] flex-1 items-center justify-center gap-2 overflow-hidden rounded-md bg-obsidian/70 px-3 py-1 text-[11px] text-slatecool"
           dir="ltr"
         >
-          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden className="shrink-0 text-champagne/70">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden className="shrink-0 text-accent/70">
             <path d="M12 2a7 7 0 0 0-7 7v3H4v10h16V12h-1V9a7 7 0 0 0-7-7Zm5 10H7V9a5 5 0 0 1 10 0v3Z" fill="currentColor" />
           </svg>
           <AnimatePresence mode="wait">
@@ -218,7 +218,7 @@ export function ShowReel() {
             <span
               key={dotIndex}
               className={`h-1 rounded-full transition-all duration-300 ${
-                dotIndex === index ? "w-5 bg-champagne" : "w-1.5 bg-white/20"
+                dotIndex === index ? "w-5 bg-accent" : "w-1.5 bg-white/20"
               }`}
             />
           ))}

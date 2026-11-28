@@ -34,7 +34,7 @@ function ProjectCard({ project, onOpen }: ProjectCardProps) {
       animate={{ opacity: 1, y: 0 }}
       exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-obsidian-800 p-3 transition-colors hover:border-champagne/30"
+      className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-obsidian-800 p-3 transition-colors hover:border-accent/30"
     >
       <span
         className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 shadow-glow transition-opacity duration-500 group-hover:opacity-100"
@@ -48,7 +48,7 @@ function ProjectCard({ project, onOpen }: ProjectCardProps) {
       >
         <BrowserFrame host={prettyHost(project.liveUrl)}>
           <UiPreview project={project} />
-          <span className="absolute end-3 top-3 rounded-full bg-obsidian/70 px-2.5 py-1 text-[10px] font-medium text-champagne backdrop-blur">
+          <span className="absolute end-3 top-3 rounded-full bg-obsidian/70 px-2.5 py-1 text-[10px] font-medium text-accent backdrop-blur">
             {CATEGORY_LABELS[project.category]}
           </span>
         </BrowserFrame>
@@ -61,7 +61,7 @@ function ProjectCard({ project, onOpen }: ProjectCardProps) {
         <h3 className="mt-2.5 font-serif text-lg font-bold leading-snug text-ivory">
           <Link
             href={`/work/${project.slug}`}
-            className="transition-colors hover:text-champagne-soft"
+            className="transition-colors hover:text-accent-soft"
           >
             {project.title}
           </Link>
@@ -94,7 +94,7 @@ function ProjectCard({ project, onOpen }: ProjectCardProps) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`מעבר לאתר החי של ${project.title}`}
-            className="grid h-10 w-10 place-items-center rounded-lg border border-white/[0.1] text-slatecool transition-colors hover:border-champagne/40 hover:text-champagne"
+            className="grid h-10 w-10 place-items-center rounded-lg border border-white/[0.1] text-slatecool transition-colors hover:border-accent/40 hover:text-accent"
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden>
               <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -154,7 +154,7 @@ export function Portfolio({ projects }: { readonly projects: readonly Project[] 
                     {active && (
                       <motion.span
                         layoutId="filter-pill"
-                        className="absolute inset-0 rounded-full bg-champagne"
+                        className="absolute inset-0 rounded-full bg-accent"
                         transition={{ type: "spring", stiffness: 420, damping: 34 }}
                       />
                     )}

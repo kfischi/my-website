@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Frank_Ruhl_Libre, Heebo } from "next/font/google";
+import { Rubik, Space_Grotesk } from "next/font/google";
 import { draftMode } from "next/headers";
 import { VisualEditing } from "next-sanity/visual-editing";
 
@@ -8,17 +8,17 @@ import { ScrollProgress } from "@/components/ScrollProgress";
 
 import "./globals.css";
 
-const heebo = Heebo({
+const rubik = Rubik({
   subsets: ["hebrew", "latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-  variable: "--font-heebo",
+  weight: ["300", "400", "500", "600", "700", "800", "900"],
+  variable: "--font-rubik",
   display: "swap",
 });
 
-const frankRuhl = Frank_Ruhl_Libre({
-  subsets: ["hebrew", "latin"],
-  weight: ["400", "500", "700", "900"],
-  variable: "--font-frank-ruhl",
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-space",
   display: "swap",
 });
 
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#07090E",
+  themeColor: "#07070F",
   width: "device-width",
   initialScale: 1,
 };
@@ -67,7 +67,7 @@ export default async function RootLayout({
   const { isEnabled: isDraft } = await draftMode();
 
   return (
-    <html lang="he" dir="rtl" className={`${heebo.variable} ${frankRuhl.variable}`}>
+    <html lang="he" dir="rtl" className={`${rubik.variable} ${spaceGrotesk.variable}`}>
       <body>
         <ScrollProgress />
         <CursorGlow />

@@ -55,10 +55,11 @@ export function Hero({ project }: { readonly project: Project }) {
       id="top"
       className="relative overflow-hidden px-4 pb-20 pt-32 sm:pt-40"
     >
-      {/* ambient spotlight */}
+      {/* animated aurora + grid backdrop */}
+      <div className="aurora" aria-hidden />
       <div className="pointer-events-none absolute inset-0 bg-radial-spotlight" aria-hidden />
       <div
-        className="pointer-events-none absolute inset-0 bg-grid-faint [background-size:60px_60px] [mask-image:radial-gradient(60%_50%_at_50%_0%,black,transparent)] opacity-60"
+        className="pointer-events-none absolute inset-0 bg-grid-faint [background-size:60px_60px] [mask-image:radial-gradient(60%_50%_at_50%_0%,black,transparent)] opacity-50"
         aria-hidden
       />
 
@@ -66,21 +67,23 @@ export function Hero({ project }: { readonly project: Project }) {
         variants={container}
         initial="hidden"
         animate="visible"
-        className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]"
+        className="relative z-10 mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]"
       >
         <div>
           <motion.div variants={item} className="section-eyebrow mb-5">
-            <span className="h-1.5 w-1.5 rounded-full bg-champagne animate-pulse-soft" />
+            <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse-soft" />
             סטודיו דיגיטלי הנדסי
           </motion.div>
 
           <motion.h1
             variants={item}
-            className="text-balance font-serif text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl"
+            className="text-balance text-5xl font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-6xl lg:text-7xl"
           >
-            אנחנו מהנדסים נוכחות דיגיטלית
+            אנחנו מהנדסים
             <br />
-            <span className="champagne-gradient-text">שעובדת בשבילך.</span>
+            נוכחות דיגיטלית
+            <br />
+            <span className="accent-gradient-text">שעובדת בשבילך.</span>
           </motion.h1>
 
           <motion.p
@@ -96,7 +99,7 @@ export function Hero({ project }: { readonly project: Project }) {
             <Magnetic>
               <a
                 href="#contact"
-                className="inline-flex rounded-xl bg-champagne px-6 py-3.5 text-sm font-semibold text-obsidian shadow-glow transition-transform hover:scale-[1.02]"
+                className="inline-flex rounded-xl bg-accent-gradient px-6 py-3.5 text-sm font-semibold text-white shadow-glow transition-transform hover:scale-[1.02]"
               >
                 התחלת פרויקט
               </a>
@@ -112,7 +115,7 @@ export function Hero({ project }: { readonly project: Project }) {
           <motion.dl variants={item} className="mt-12 flex gap-8">
             {STATS.map((stat) => (
               <div key={stat.label}>
-                <dt className="font-serif text-2xl font-bold text-ivory">
+                <dt className="font-display text-3xl font-bold text-ivory">
                   <CountUp to={stat.to} prefix={stat.prefix} suffix={stat.suffix} />
                 </dt>
                 <dd className="mt-1 text-xs tracking-wide text-slatecool">{stat.label}</dd>
@@ -127,7 +130,7 @@ export function Hero({ project }: { readonly project: Project }) {
           className="relative"
         >
           <div
-            className="pointer-events-none absolute -inset-6 rounded-[2rem] bg-champagne/[0.06] blur-2xl"
+            className="pointer-events-none absolute -inset-6 rounded-[2rem] bg-accent/[0.06] blur-2xl"
             aria-hidden
           />
           <motion.div
@@ -138,7 +141,7 @@ export function Hero({ project }: { readonly project: Project }) {
           </motion.div>
 
           <div className="glass-surface absolute -bottom-5 start-6 flex items-center gap-3 rounded-xl border border-white/[0.08] px-4 py-3 shadow-card">
-            <span className="grid h-8 w-8 place-items-center rounded-lg bg-champagne/15 text-champagne">
+            <span className="grid h-8 w-8 place-items-center rounded-lg bg-accent/15 text-accent">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
                 <path
                   d="m5 13 4 4L19 7"

@@ -29,7 +29,7 @@ export function Testimonials({ items }: { readonly items: readonly Testimonial[]
                   viewBox="0 0 24 24"
                   fill="none"
                   aria-hidden
-                  className="mb-5 text-champagne/40"
+                  className="mb-5 text-accent/40"
                 >
                   <path
                     d="M10 11H6a1 1 0 0 1-1-1V7a2 2 0 0 1 2-2h1a1 1 0 0 1 1 1v4Zm0 0v3a4 4 0 0 1-4 4m13-7h-4a1 1 0 0 1-1-1V7a2 2 0 0 1 2-2h1a1 1 0 0 1 1 1v4Zm0 0v3a4 4 0 0 1-4 4"
@@ -48,7 +48,7 @@ export function Testimonials({ items }: { readonly items: readonly Testimonial[]
                   {item.projectSlug && (
                     <Link
                       href={`/work/${item.projectSlug}`}
-                      className="mt-2 inline-block text-xs text-champagne transition-opacity hover:opacity-80"
+                      className="mt-2 inline-block text-xs text-accent transition-opacity hover:opacity-80"
                     >
                       לצפייה במקרה הבוחן ←
                     </Link>

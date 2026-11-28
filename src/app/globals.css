@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 :root {
-  --font-heebo: "Heebo", system-ui, sans-serif;
-  --font-frank-ruhl: "Frank Ruhl Libre", Georgia, serif;
+  --font-rubik: "Rubik", system-ui, sans-serif;
+  --font-space: "Space Grotesk", var(--font-rubik);
 }
 
 @layer base {
@@ -18,20 +18,21 @@
 
   body {
     @apply bg-obsidian text-ivory antialiased;
-    font-family: var(--font-heebo);
+    font-family: var(--font-rubik);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    letter-spacing: -0.01em;
   }
 
   ::selection {
-    background: rgba(216, 172, 86, 0.28);
-    color: #f5f7fb;
+    background: rgba(124, 92, 255, 0.35);
+    color: #f2f3fb;
   }
 
   :focus-visible {
-    outline: 2px solid rgba(216, 172, 86, 0.7);
+    outline: 2px solid rgba(124, 92, 255, 0.8);
     outline-offset: 3px;
-    border-radius: 4px;
+    border-radius: 6px;
   }
 
   /* Refined scrollbar */
@@ -40,15 +41,15 @@
     height: 10px;
   }
   ::-webkit-scrollbar-track {
-    background: #07090e;
+    background: #07070f;
   }
   ::-webkit-scrollbar-thumb {
-    background: #1b2130;
+    background: #22223f;
     border-radius: 999px;
-    border: 2px solid #07090e;
+    border: 2px solid #07070f;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #2a3346;
+    background: #322f58;
   }
 }
 
@@ -56,11 +57,11 @@
   .glass-surface {
     background: linear-gradient(
       180deg,
-      rgba(20, 25, 38, 0.72) 0%,
-      rgba(14, 18, 27, 0.72) 100%
+      rgba(29, 29, 54, 0.72) 0%,
+      rgba(13, 13, 26, 0.74) 100%
     );
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
   }
 
   .hairline {
@@ -71,15 +72,47 @@
     text-wrap: balance;
   }
 
-  .champagne-gradient-text {
-    background: linear-gradient(120deg, #e6c684 0%, #d8ac56 45%, #b98f3c 100%);
+  .accent-gradient-text {
+    background: linear-gradient(110deg, #a594ff 0%, #7c5cff 40%, #38e8d8 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
   .section-eyebrow {
-    @apply inline-flex items-center gap-2 text-xs font-medium tracking-[0.18em] text-champagne uppercase;
+    @apply inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-accent-soft uppercase;
+  }
+
+  /* Animated aurora backdrop — two blurred colour fields that drift. */
+  .aurora {
+    position: absolute;
+    inset: -20% -10% auto -10%;
+    height: 80%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .aurora::before,
+  .aurora::after {
+    content: "";
+    position: absolute;
+    width: 46rem;
+    height: 46rem;
+    border-radius: 9999px;
+    filter: blur(110px);
+    opacity: 0.5;
+  }
+  .aurora::before {
+    top: -12rem;
+    inset-inline-start: -6rem;
+    background: radial-gradient(circle, rgba(124, 92, 255, 0.55), transparent 62%);
+    animation: aurora-one 18s ease-in-out infinite;
+  }
+  .aurora::after {
+    top: -16rem;
+    inset-inline-end: -6rem;
+    background: radial-gradient(circle, rgba(56, 232, 216, 0.4), transparent 62%);
+    animation: aurora-two 22s ease-in-out infinite;
   }
 }
 

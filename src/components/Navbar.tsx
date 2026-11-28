@@ -62,10 +62,10 @@ export function Navbar() {
         )}
       >
         <Link href="/" className="group flex items-center gap-2.5" aria-label="Multibrawn">
-          <span className="relative grid h-9 w-9 place-items-center rounded-lg bg-gradient-to-br from-champagne-soft to-champagne-deep text-obsidian">
-            <span className="font-serif text-lg font-bold leading-none">M</span>
+          <span className="relative grid h-9 w-9 place-items-center rounded-lg bg-accent-gradient text-white shadow-glow">
+            <span className="font-display text-lg font-bold leading-none">M</span>
           </span>
-          <span className="text-[15px] font-semibold tracking-tight">
+          <span className="font-display text-[16px] font-semibold tracking-tight">
             Multibrawn
           </span>
         </Link>
@@ -85,7 +85,7 @@ export function Navbar() {
                 {active === link.id && (
                   <motion.span
                     layoutId="nav-active"
-                    className="absolute inset-x-3 -bottom-0.5 h-px bg-champagne"
+                    className="absolute inset-x-3 -bottom-0.5 h-px bg-accent"
                     transition={{ type: "spring", stiffness: 380, damping: 30 }}
                   />
                 )}
@@ -98,7 +98,7 @@ export function Navbar() {
           <Magnetic className="hidden md:block">
             <a
               href="#contact"
-              className="inline-flex rounded-lg bg-champagne px-4 py-2 text-sm font-semibold text-obsidian transition-transform hover:scale-[1.02]"
+              className="inline-flex rounded-lg bg-accent-gradient px-4 py-2 text-sm font-semibold text-white transition-transform hover:scale-[1.02]"
             >
               התחלת פרויקט
             </a>
@@ -144,7 +144,7 @@ export function Navbar() {
                 <a
                   href="#contact"
                   onClick={() => setOpen(false)}
-                  className="mt-1 block rounded-lg bg-champagne px-3 py-3 text-center text-sm font-semibold text-obsidian"
+                  className="mt-1 block rounded-lg bg-accent-gradient px-3 py-3 text-center text-sm font-semibold text-white"
                 >
                   התחלת פרויקט
                 </a>

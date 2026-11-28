@@ -9,33 +9,45 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Deep cool "ink" canvas with a faint violet undertone.
         obsidian: {
-          DEFAULT: "#07090E",
-          800: "#0E121B",
-          700: "#141926",
-          600: "#1B2130",
+          DEFAULT: "#07070F",
+          800: "#0D0D1A",
+          700: "#141427",
+          600: "#1D1D36",
         },
-        ivory: "#F5F7FB",
-        slatecool: "#949EB2",
-        champagne: {
-          DEFAULT: "#D8AC56",
-          soft: "#E6C684",
-          deep: "#B98F3C",
+        ivory: "#F2F3FB",
+        slatecool: "#9AA0BD",
+        // Electric violet accent.
+        accent: {
+          DEFAULT: "#7C5CFF",
+          soft: "#A594FF",
+          deep: "#5B3EE8",
+        },
+        // Cyan secondary.
+        cyan: {
+          DEFAULT: "#38E8D8",
+          soft: "#78F2E7",
+          deep: "#15C3B6",
         },
       },
       fontFamily: {
-        sans: ["var(--font-heebo)", "system-ui", "sans-serif"],
-        serif: ["var(--font-frank-ruhl)", "Georgia", "serif"],
+        sans: ["var(--font-rubik)", "system-ui", "sans-serif"],
+        // `font-serif` is kept for existing headlines but now renders Rubik.
+        serif: ["var(--font-rubik)", "system-ui", "sans-serif"],
+        display: ["var(--font-space)", "var(--font-rubik)", "sans-serif"],
       },
       boxShadow: {
-        glow: "0 0 0 1px rgba(216,172,86,0.18), 0 24px 60px -24px rgba(216,172,86,0.25)",
-        card: "0 1px 0 0 rgba(255,255,255,0.04) inset, 0 30px 80px -40px rgba(0,0,0,0.8)",
+        glow: "0 0 0 1px rgba(124,92,255,0.22), 0 24px 70px -22px rgba(124,92,255,0.45)",
+        "glow-cyan": "0 0 0 1px rgba(56,232,216,0.2), 0 24px 70px -24px rgba(56,232,216,0.35)",
+        card: "0 1px 0 0 rgba(255,255,255,0.05) inset, 0 34px 90px -46px rgba(0,0,0,0.85)",
       },
       backgroundImage: {
+        "accent-gradient": "linear-gradient(110deg, #A594FF 0%, #7C5CFF 42%, #38E8D8 100%)",
         "radial-spotlight":
-          "radial-gradient(60% 50% at 50% 0%, rgba(216,172,86,0.10) 0%, rgba(216,172,86,0.03) 35%, transparent 70%)",
+          "radial-gradient(55% 45% at 50% 0%, rgba(124,92,255,0.18) 0%, rgba(56,232,216,0.06) 40%, transparent 72%)",
         "grid-faint":
-          "linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)",
+          "linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px)",
       },
       keyframes: {
         "fade-up": {
@@ -50,11 +62,21 @@ const config: Config = {
           "0%": { transform: "translateX(0)" },
           "100%": { transform: "translateX(-50%)" },
         },
+        "aurora-one": {
+          "0%, 100%": { transform: "translate(0, 0) scale(1)" },
+          "50%": { transform: "translate(8%, 6%) scale(1.15)" },
+        },
+        "aurora-two": {
+          "0%, 100%": { transform: "translate(0, 0) scale(1.1)" },
+          "50%": { transform: "translate(-10%, 8%) scale(1)" },
+        },
       },
       animation: {
         "fade-up": "fade-up 0.6s cubic-bezier(0.22,1,0.36,1) both",
         "pulse-soft": "pulse-soft 3.5s ease-in-out infinite",
         marquee: "marquee 32s linear infinite",
+        "aurora-one": "aurora-one 18s ease-in-out infinite",
+        "aurora-two": "aurora-two 22s ease-in-out infinite",
       },
     },
   },

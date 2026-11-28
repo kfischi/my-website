@@ -33,7 +33,7 @@ export function BrowserFrame({ host, children, className }: BrowserFrameProps) {
             viewBox="0 0 24 24"
             fill="none"
             aria-hidden
-            className="shrink-0 text-champagne/70"
+            className="shrink-0 text-accent/70"
           >
             <path
               d="M12 2a7 7 0 0 0-7 7v3H4v10h16V12h-1V9a7 7 0 0 0-7-7Zm5 10H7V9a5 5 0 0 1 10 0v3Z"

@@ -1,20 +1,20 @@
 import type { Project, ProjectCategory } from "@/types/project";
 
 const ACCENT_BY_CATEGORY: Readonly<Record<ProjectCategory, string>> = {
-  "brand-portfolio": "from-[#D8AC56]/25 via-transparent",
-  "catalog-commerce": "from-[#6E8BC4]/20 via-transparent",
-  "landing-saas": "from-[#5FB6A6]/20 via-transparent",
-  "ai-automation": "from-[#B088D8]/20 via-transparent",
+  "brand-portfolio": "from-[#7C5CFF]/25 via-transparent",
+  "catalog-commerce": "from-[#38E8D8]/18 via-transparent",
+  "landing-saas": "from-[#5B8CFF]/20 via-transparent",
+  "ai-automation": "from-[#A594FF]/22 via-transparent",
 };
 
 function MockBrandPortfolio() {
   return (
     <div className="flex h-full flex-col gap-3 p-5">
-      <div className="h-2 w-20 rounded-full bg-champagne/70" />
+      <div className="h-2 w-20 rounded-full bg-accent/70" />
       <div className="h-6 w-3/4 rounded-md bg-white/[0.12]" />
       <div className="h-6 w-2/3 rounded-md bg-white/[0.08]" />
       <div className="mt-auto flex items-center gap-3">
-        <div className="h-9 w-28 rounded-lg bg-champagne/80" />
+        <div className="h-9 w-28 rounded-lg bg-accent/80" />
         <div className="h-9 w-24 rounded-lg border border-white/15" />
       </div>
     </div>
@@ -31,7 +31,7 @@ function MockCatalog() {
         >
           <div className="aspect-square w-full rounded-md bg-white/[0.07]" />
           <div className="h-1.5 w-3/4 rounded-full bg-white/[0.12]" />
-          <div className="h-1.5 w-1/2 rounded-full bg-champagne/50" />
+          <div className="h-1.5 w-1/2 rounded-full bg-accent/50" />
         </div>
       ))}
     </div>
@@ -41,9 +41,9 @@ function MockCatalog() {
 function MockLanding() {
   return (
     <div className="flex h-full flex-col gap-3 p-5">
-      <div className="mx-auto h-2 w-16 rounded-full bg-champagne/70" />
+      <div className="mx-auto h-2 w-16 rounded-full bg-accent/70" />
       <div className="mx-auto h-5 w-2/3 rounded-md bg-white/[0.12]" />
-      <div className="mx-auto h-9 w-32 rounded-lg bg-champagne/80" />
+      <div className="mx-auto h-9 w-32 rounded-lg bg-accent/80" />
       <div className="mt-auto grid grid-cols-3 gap-2">
         {Array.from({ length: 3 }).map((_, index) => (
           <div
@@ -72,7 +72,7 @@ function MockAutomation() {
           <div
             className={`${bubble.w} rounded-2xl px-3 py-2 ${
               bubble.me
-                ? "bg-champagne/20 ring-1 ring-champagne/30"
+                ? "bg-accent/20 ring-1 ring-accent/30"
                 : "bg-white/[0.06]"
             }`}
           >
