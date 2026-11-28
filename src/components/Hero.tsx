@@ -88,7 +88,7 @@ export function Hero({ project }: { readonly project: Project }) {
 
           <motion.p
             variants={item}
-            className="mt-6 max-w-xl text-balance text-lg leading-relaxed text-slatecool"
+            className="mt-6 max-w-xl text-balance text-lg font-medium leading-relaxed text-slatecool"
           >
             פלטפורמות Next.js שנטענות במהירות, דפי נחיתה שממירים ואוטומציות AI
             ווואטסאפ שעובדות לבד — נבנה עבורך מערכת שמייצרת חשיפה, לידים וחיבורים

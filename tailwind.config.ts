@@ -16,8 +16,8 @@ const config: Config = {
           700: "#141427",
           600: "#1D1D36",
         },
-        ivory: "#F2F3FB",
-        slatecool: "#9AA0BD",
+        ivory: "#F6F7FC",
+        slatecool: "#BFC5DE",
         // Electric violet accent.
         accent: {
           DEFAULT: "#7C5CFF",
