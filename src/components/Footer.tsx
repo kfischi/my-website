@@ -36,13 +36,10 @@ export function Footer() {
         </nav>
 
         <a
-          href="https://multibrawn.co.il"
-          target="_blank"
-          rel="noopener noreferrer"
+          href="#contact"
           className="text-sm text-slatecool transition-colors hover:text-accent"
-          dir="ltr"
         >
-          multibrawn.co.il
+          דברו איתנו
         </a>
       </div>
 

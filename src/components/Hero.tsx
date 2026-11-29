@@ -72,11 +72,18 @@ export function Hero() {
               className="absolute inset-0 h-full w-full object-cover"
               src="/explainer.mp4"
               poster="/explainer-poster.jpg"
+              autoPlay={!reduceMotion}
               muted
               loop
               playsInline
-              preload="metadata"
+              preload="auto"
               controls={!muted}
+              onEnded={(e) => {
+                // belt-and-suspenders: restart if the browser ever drops the loop
+                const v = e.currentTarget;
+                v.currentTime = 0;
+                v.play().catch(() => undefined);
+              }}
             />
 
             {reduceMotion && !started && (
