@@ -62,7 +62,7 @@ export function Footer() {
           </Link>
           <Link
             href="/studio"
-            className="text-xs text-slatecool/50 transition-colors hover:text-accent"
+            className="text-xs text-slatecool/70 transition-colors hover:text-accent"
           >
             ניהול תוכן
           </Link>

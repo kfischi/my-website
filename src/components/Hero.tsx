@@ -96,7 +96,7 @@ export function Hero() {
             <button
               type="button"
               onClick={toggleSound}
-              aria-label={muted ? "הפעלת סאונד" : "השתקה"}
+              aria-label={muted ? "הפעלת סאונד" : "סאונד פעיל — להשתקה"}
               aria-pressed={!muted}
               className="absolute bottom-4 start-4 z-10 inline-flex items-center gap-2 rounded-full border border-white/15 bg-obsidian/70 px-4 py-2 text-sm font-medium text-ivory backdrop-blur transition-colors hover:bg-obsidian/90"
             >

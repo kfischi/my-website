@@ -73,7 +73,6 @@ export function StudioChat({ knowledge }: { readonly knowledge: Knowledge }) {
           <button
             type="button"
             onClick={openChat}
-            aria-label="פתיחת צ׳אט עם Multi Studio"
             className="group flex items-center gap-2.5 rounded-full border border-white/10 bg-obsidian/90 py-2 pe-2 ps-4 shadow-card backdrop-blur transition-transform hover:scale-[1.03]"
           >
             <span className="text-sm font-semibold text-ivory">שאלו אותנו</span>
