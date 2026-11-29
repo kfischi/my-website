@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 
 export const metadata: Metadata = {
-  title: "ניהול תוכן · Multibrawn Studio",
+  title: "ניהול תוכן · Multi Studio",
   robots: { index: false, follow: false },
 };
 

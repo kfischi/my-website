@@ -3,13 +3,13 @@
 @tailwind utilities;
 
 :root {
-  --font-heebo: "Heebo", system-ui, sans-serif;
-  --font-frank-ruhl: "Frank Ruhl Libre", Georgia, serif;
+  --font-rubik: "Rubik", system-ui, sans-serif;
+  --font-space: "Space Grotesk", var(--font-rubik);
 }
 
 @layer base {
   * {
-    @apply border-white/[0.08];
+    @apply border-accent/20;
   }
 
   html {
@@ -18,20 +18,21 @@
 
   body {
     @apply bg-obsidian text-ivory antialiased;
-    font-family: var(--font-heebo);
+    font-family: var(--font-rubik);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    letter-spacing: -0.01em;
   }
 
   ::selection {
-    background: rgba(216, 172, 86, 0.28);
-    color: #f5f7fb;
+    background: rgba(107, 63, 228, 0.22);
+    color: #1C1B22;
   }
 
   :focus-visible {
-    outline: 2px solid rgba(216, 172, 86, 0.7);
+    outline: 2px solid rgba(124, 92, 255, 0.8);
     outline-offset: 3px;
-    border-radius: 4px;
+    border-radius: 6px;
   }
 
   /* Refined scrollbar */
@@ -40,15 +41,15 @@
     height: 10px;
   }
   ::-webkit-scrollbar-track {
-    background: #07090e;
+    background: #ECE6DA;
   }
   ::-webkit-scrollbar-thumb {
-    background: #1b2130;
+    background: #C9C2B4;
     border-radius: 999px;
-    border: 2px solid #07090e;
+    border: 2px solid #ECE6DA;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #2a3346;
+    background: #B2A994;
   }
 }
 
@@ -56,30 +57,62 @@
   .glass-surface {
     background: linear-gradient(
       180deg,
-      rgba(20, 25, 38, 0.72) 0%,
-      rgba(14, 18, 27, 0.72) 100%
+      rgba(255, 255, 255, 0.82) 0%,
+      rgba(246, 243, 236, 0.86) 100%
     );
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
   }
 
   .hairline {
-    @apply border border-white/[0.08];
+    @apply border border-accent/25;
   }
 
   .text-balance {
     text-wrap: balance;
   }
 
-  .champagne-gradient-text {
-    background: linear-gradient(120deg, #e6c684 0%, #d8ac56 45%, #b98f3c 100%);
+  .accent-gradient-text {
+    background: linear-gradient(110deg, #6B3FE4 0%, #C2136F 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
   .section-eyebrow {
-    @apply inline-flex items-center gap-2 text-xs font-medium tracking-[0.18em] text-champagne uppercase;
+    @apply inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-accent-soft uppercase;
+  }
+
+  /* Animated aurora backdrop — two blurred colour fields that drift. */
+  .aurora {
+    position: absolute;
+    inset: -20% -10% auto -10%;
+    height: 80%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .aurora::before,
+  .aurora::after {
+    content: "";
+    position: absolute;
+    width: 46rem;
+    height: 46rem;
+    border-radius: 9999px;
+    filter: blur(110px);
+    opacity: 0.5;
+  }
+  .aurora::before {
+    top: -12rem;
+    inset-inline-start: -6rem;
+    background: radial-gradient(circle, rgba(124, 92, 255, 0.55), transparent 62%);
+    animation: aurora-one 18s ease-in-out infinite;
+  }
+  .aurora::after {
+    top: -16rem;
+    inset-inline-end: -6rem;
+    background: radial-gradient(circle, rgba(56, 232, 216, 0.4), transparent 62%);
+    animation: aurora-two 22s ease-in-out infinite;
   }
 }
 

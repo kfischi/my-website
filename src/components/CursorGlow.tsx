@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 /**
- * A soft champagne spotlight that trails the pointer. It sits off-screen (and
+ * A soft accent spotlight that trails the pointer. It sits off-screen (and
  * therefore invisible) until a real pointer moves it, so on touch devices,
  * under prefers-reduced-motion, or on the Studio route it simply never appears
  * — no state, no re-renders.
@@ -41,7 +41,7 @@ export function CursorGlow() {
       style={{ x: sx, y: sy }}
       className="pointer-events-none fixed left-0 top-0 z-[5] h-[500px] w-[500px] rounded-full opacity-60 mix-blend-screen"
     >
-      <div className="h-full w-full rounded-full bg-[radial-gradient(circle,rgba(216,172,86,0.12),rgba(216,172,86,0.04)_40%,transparent_70%)]" />
+      <div className="h-full w-full rounded-full bg-[radial-gradient(circle,rgba(124,92,255,0.16),rgba(56,232,216,0.05)_42%,transparent_70%)]" />
     </motion.div>
   );
 }

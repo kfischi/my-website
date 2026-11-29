@@ -65,7 +65,7 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
           />
 
           <motion.div
-            className="glass-surface relative my-6 w-full max-w-3xl rounded-2xl border border-white/[0.1] p-6 shadow-card sm:p-8"
+            className="glass-surface relative my-6 w-full max-w-3xl rounded-2xl border border-black/[0.1] p-6 shadow-card sm:p-8"
             initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.98 }}
@@ -78,7 +78,7 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
                 </span>
                 <h2
                   id="case-study-title"
-                  className="font-serif text-2xl font-bold leading-tight sm:text-3xl"
+                  className="font-serif text-2xl font-extrabold leading-tight sm:text-3xl"
                 >
                   {project.title}
                 </h2>
@@ -89,7 +89,7 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
                 type="button"
                 onClick={onClose}
                 aria-label="סגירה"
-                className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-white/[0.1] text-slatecool transition-colors hover:bg-white/[0.05] hover:text-ivory"
+                className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-black/[0.1] text-slatecool transition-colors hover:bg-black/[0.05] hover:text-ivory"
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
                   <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -105,27 +105,27 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
 
             <div className="mt-8 space-y-7">
               <section>
-                <h3 className="mb-2 text-sm font-semibold tracking-wide text-champagne">
+                <h3 className="mb-2 text-sm font-semibold tracking-wide text-accent">
                   האתגר
                 </h3>
                 <p className="text-sm leading-relaxed text-slatecool">{project.challenge}</p>
               </section>
 
               <section>
-                <h3 className="mb-2 text-sm font-semibold tracking-wide text-champagne">
+                <h3 className="mb-2 text-sm font-semibold tracking-wide text-accent">
                   הפתרון ההנדסי והעיצובי
                 </h3>
                 <p className="text-sm leading-relaxed text-slatecool">{project.solution}</p>
               </section>
 
               <section>
-                <h3 className="mb-3 text-sm font-semibold tracking-wide text-champagne">
+                <h3 className="mb-3 text-sm font-semibold tracking-wide text-accent">
                   תוצאות ונקודות מפתח
                 </h3>
                 <ul className="grid gap-2.5 sm:grid-cols-2">
                   {project.highlights.map((highlight) => (
                     <li key={highlight} className="flex items-start gap-2.5 text-sm text-ivory">
-                      <span className="mt-1 grid h-4 w-4 shrink-0 place-items-center rounded-full bg-champagne/15 text-champagne">
+                      <span className="mt-1 grid h-4 w-4 shrink-0 place-items-center rounded-full bg-accent/15 text-accent">
                         <svg width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden>
                           <path d="m5 13 4 4L19 7" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
@@ -137,14 +137,14 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
               </section>
 
               <section>
-                <h3 className="mb-3 text-sm font-semibold tracking-wide text-champagne">
+                <h3 className="mb-3 text-sm font-semibold tracking-wide text-accent">
                   טכנולוגיות
                 </h3>
                 <div className="flex flex-wrap gap-2">
                   {project.techStack.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-full border border-white/[0.1] bg-white/[0.03] px-3 py-1 text-xs text-ivory"
+                      className="rounded-full border border-black/[0.1] bg-black/[0.03] px-3 py-1 text-xs text-ivory"
                       dir="ltr"
                     >
                       {tech}
@@ -154,12 +154,12 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
               </section>
             </div>
 
-            <div className="mt-8 flex flex-wrap gap-3 border-t border-white/[0.08] pt-6">
+            <div className="mt-8 flex flex-wrap gap-3 border-t border-accent/35 pt-6">
               <a
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-champagne px-5 py-3 text-sm font-semibold text-obsidian transition-transform hover:scale-[1.02]"
+                className="inline-flex items-center gap-2 rounded-xl bg-accent-button px-5 py-3 text-sm font-semibold text-white transition-transform hover:scale-[1.02]"
               >
                 לאתר החי
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden>
@@ -169,7 +169,7 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
               <a
                 href="#contact"
                 onClick={onClose}
-                className="inline-flex items-center rounded-xl border border-white/[0.1] px-5 py-3 text-sm font-medium text-ivory transition-colors hover:bg-white/[0.04]"
+                className="inline-flex items-center rounded-xl border border-black/[0.1] px-5 py-3 text-sm font-medium text-ivory transition-colors hover:bg-black/[0.04]"
               >
                 אני רוצה משהו כזה
               </a>

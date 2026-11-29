@@ -15,7 +15,7 @@ import { CATEGORY_LABELS, type Project } from "@/types/project";
 export const revalidate = 300;
 export const dynamicParams = true;
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://multibrawn.co.il";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://studio.multibrawn.co.il";
 
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
   const slugs = await getProjectSlugs();
@@ -38,7 +38,7 @@ export async function generateMetadata({
     description: project.shortSummary,
     alternates: { canonical: `${siteUrl}/work/${project.slug}` },
     openGraph: {
-      title: `${project.title} · Multibrawn`,
+      title: `${project.title} · Multi Studio`,
       description: project.shortSummary,
       url: `${siteUrl}/work/${project.slug}`,
       type: "article",
@@ -49,7 +49,7 @@ export async function generateMetadata({
 function SectionBlock({ title, body }: { readonly title: string; readonly body: string }) {
   return (
     <div>
-      <h2 className="mb-3 text-sm font-semibold tracking-[0.14em] text-champagne">{title}</h2>
+      <h2 className="mb-3 text-sm font-semibold tracking-[0.14em] text-accent">{title}</h2>
       <p className="text-lg leading-relaxed text-slatecool">{body}</p>
     </div>
   );
@@ -66,10 +66,10 @@ function SiblingLink({
   return (
     <Link
       href={`/work/${project.slug}`}
-      className="group flex flex-1 flex-col gap-1 rounded-2xl border border-white/[0.08] bg-obsidian-800 p-5 transition-colors hover:border-champagne/30"
+      className="group flex flex-1 flex-col gap-1 rounded-2xl border border-accent/35 bg-obsidian-800 p-5 transition-colors hover:border-accent/30"
     >
       <span className="text-xs text-slatecool">{isPrev ? "הקודם" : "הבא"}</span>
-      <span className="font-serif text-lg font-bold text-ivory transition-colors group-hover:text-champagne-soft">
+      <span className="font-serif text-lg font-bold text-ivory transition-colors group-hover:text-accent-soft">
         {project.title}
       </span>
     </Link>
@@ -96,7 +96,7 @@ export default async function CaseStudyPage({
     name: project.title,
     about: project.sector,
     url: `${siteUrl}/work/${project.slug}`,
-    creator: { "@type": "Organization", name: "Multibrawn", url: siteUrl },
+    creator: { "@type": "Organization", name: "Multi Studio", url: siteUrl },
     keywords: project.techStack.join(", "),
     abstract: project.shortSummary,
   };
@@ -105,7 +105,7 @@ export default async function CaseStudyPage({
     <>
       <JsonLd data={jsonLd} />
       <Navbar />
-      <main className="px-4 pb-24 pt-32 sm:pt-40">
+      <main id="content" className="px-4 pb-24 pt-32 sm:pt-40">
         <article className="mx-auto max-w-4xl">
           <Reveal>
             <nav className="mb-8 flex items-center gap-2 text-sm text-slatecool" aria-label="פירורי לחם">
@@ -113,8 +113,8 @@ export default async function CaseStudyPage({
                 בית
               </Link>
               <span aria-hidden>/</span>
-              <Link href="/#projects" className="transition-colors hover:text-ivory">
-                פרויקטים
+              <Link href="/work" className="transition-colors hover:text-ivory">
+                עבודות
               </Link>
               <span aria-hidden>/</span>
               <span className="text-ivory">{project.title}</span>
@@ -129,14 +129,14 @@ export default async function CaseStudyPage({
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <span className="rounded-full bg-white/[0.05] px-3 py-1 text-xs text-slatecool">
+              <span className="rounded-full bg-black/[0.05] px-3 py-1 text-xs text-slatecool">
                 {project.sector}
               </span>
               <a
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-champagne px-4 py-1.5 text-xs font-semibold text-obsidian transition-transform hover:scale-[1.03]"
+                className="inline-flex items-center gap-2 rounded-full bg-accent-button px-4 py-1.5 text-xs font-semibold text-white transition-transform hover:scale-[1.03]"
               >
                 {prettyHost(project.liveUrl)}
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden>
@@ -152,26 +152,49 @@ export default async function CaseStudyPage({
             </BrowserFrame>
           </Reveal>
 
+          {project.gallery.length > 0 && (
+            <Reveal className="mt-10">
+              <h2 className="mb-4 text-sm font-semibold tracking-[0.14em] text-accent">
+                גלריה
+              </h2>
+              <div className="grid gap-4 sm:grid-cols-2">
+                {project.gallery.map((image) => (
+                  <div
+                    key={image.url}
+                    className="overflow-hidden rounded-xl border border-accent/35 bg-obsidian-800"
+                  >
+                    <img
+                      src={image.url}
+                      alt={image.alt}
+                      loading="lazy"
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+          )}
+
           <div className="mt-14 grid gap-12">
             <Reveal>
               <SectionBlock title="האתגר" body={project.challenge} />
             </Reveal>
             <Reveal>
-              <SectionBlock title="הפתרון ההנדסי והעיצובי" body={project.solution} />
+              <SectionBlock title="הפתרון שלנו" body={project.solution} />
             </Reveal>
 
             <Reveal>
               <div>
-                <h2 className="mb-4 text-sm font-semibold tracking-[0.14em] text-champagne">
+                <h2 className="mb-4 text-sm font-semibold tracking-[0.14em] text-accent">
                   תוצאות ונקודות מפתח
                 </h2>
                 <ul className="grid gap-3 sm:grid-cols-2">
                   {project.highlights.map((highlight) => (
                     <li
                       key={highlight}
-                      className="flex items-start gap-3 rounded-xl border border-white/[0.07] bg-obsidian-800 p-4"
+                      className="flex items-start gap-3 rounded-xl border border-accent/30 bg-obsidian-800 p-4"
                     >
-                      <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-champagne/15 text-champagne">
+                      <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-accent/15 text-accent">
                         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden>
                           <path d="m5 13 4 4L19 7" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
@@ -185,14 +208,14 @@ export default async function CaseStudyPage({
 
             <Reveal>
               <div>
-                <h2 className="mb-4 text-sm font-semibold tracking-[0.14em] text-champagne">
+                <h2 className="mb-4 text-sm font-semibold tracking-[0.14em] text-accent">
                   טכנולוגיות
                 </h2>
                 <div className="flex flex-wrap gap-2">
                   {project.techStack.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-full border border-white/[0.1] bg-white/[0.03] px-4 py-1.5 text-sm text-ivory"
+                      className="rounded-full border border-black/[0.1] bg-black/[0.03] px-4 py-1.5 text-sm text-ivory"
                       dir="ltr"
                     >
                       {tech}
@@ -211,14 +234,14 @@ export default async function CaseStudyPage({
           </Reveal>
 
           <Reveal className="mt-14">
-            <div className="flex flex-col items-start gap-4 rounded-2xl border border-white/[0.08] bg-obsidian-800 p-8 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col items-start gap-4 rounded-2xl border border-accent/35 bg-obsidian-800 p-8 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h2 className="font-serif text-2xl font-bold">רוצים משהו כזה?</h2>
                 <p className="mt-1 text-sm text-slatecool">נהנדס לכם את הצעד הבא.</p>
               </div>
               <Link
                 href="/#contact"
-                className="rounded-xl bg-champagne px-6 py-3 text-sm font-semibold text-obsidian transition-transform hover:scale-[1.02]"
+                className="rounded-xl bg-accent-button px-6 py-3 text-sm font-semibold text-white transition-transform hover:scale-[1.02]"
               >
                 התחלת פרויקט
               </Link>

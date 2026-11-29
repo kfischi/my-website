@@ -10,12 +10,13 @@ import { Process } from "@/components/Process";
 import { ProofStrip } from "@/components/ProofStrip";
 import { Services } from "@/components/Services";
 import { Testimonials } from "@/components/Testimonials";
+import { FAQ_ITEMS } from "@/data/faq";
 import { getClients, getTestimonials } from "@/lib/content";
 import { getProjects } from "@/lib/projects";
 
 export const revalidate = 300;
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://multibrawn.co.il";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://studio.multibrawn.co.il";
 
 export default async function HomePage() {
   const [projects, testimonials, clients] = await Promise.all([
@@ -23,18 +24,16 @@ export default async function HomePage() {
     getTestimonials(),
     getClients(),
   ]);
-  const heroProject = projects.find((project) => project.featured) ?? projects[0];
-
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "Organization",
-        name: "Multibrawn",
+        name: "Multi Studio",
         url: siteUrl,
         description:
-          "סטודיו דיגיטלי הנדסי — פלטפורמות Next.js, דפי נחיתה ואוטומציות AI ווואטסאפ.",
-        slogan: "מהנדסים נוכחות דיגיטלית שעובדת בשבילך",
+          "בונים לעסקים נוכחות דיגיטלית שמביאה תוצאות — אתרים, דפי נחיתה, אוטומציות חכמות ושיווק.",
+        slogan: "נוכחות דיגיטלית שעובדת בשבילך",
       },
       {
         "@type": "ItemList",
@@ -46,6 +45,14 @@ export default async function HomePage() {
           url: `${siteUrl}/work/${project.slug}`,
         })),
       },
+      {
+        "@type": "FAQPage",
+        mainEntity: FAQ_ITEMS.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: { "@type": "Answer", text: item.answer },
+        })),
+      },
     ],
   };
 
@@ -53,11 +60,11 @@ export default async function HomePage() {
     <>
       <JsonLd data={jsonLd} />
       <Navbar />
-      <main>
-        {heroProject && <Hero project={heroProject} />}
+      <main id="content">
+        <Hero />
         <ProofStrip />
         <ClientsStrip clients={clients} />
-        <Portfolio projects={projects} />
+        <Portfolio projects={projects} summary />
         <Services />
         <Process />
         <Testimonials items={testimonials} />

@@ -16,7 +16,7 @@ const Studio = dynamic(() => import("sanity").then((mod) => mod.Studio), {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        background: "#07090E",
+        background: "#07070F",
         color: "#949EB2",
         fontFamily: "system-ui, sans-serif",
       }}

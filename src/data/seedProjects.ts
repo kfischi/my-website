@@ -92,7 +92,7 @@ export const seedProjects: readonly Project[] = [
     order: 4,
     category: "landing-saas",
     sector: "פלטפורמות ושירות לעסקים",
-    liveUrl: "https://service-pro-web.netlify.app",
+    liveUrl: "https://multilanding.co.il",
     shortSummary:
       "ארכיטקטורת דפי נחיתה ופתרונות דיגיטליים לעסקים ולנותני שירות.",
     challenge:

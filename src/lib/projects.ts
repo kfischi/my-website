@@ -1,3 +1,4 @@
+import { applyLocalMedia } from "@/data/projectMedia";
 import { seedProjects } from "@/data/seedProjects";
 import type { Project, ProjectCategory, ProjectImage } from "@/types/project";
 
@@ -109,7 +110,7 @@ export async function getProjects(): Promise<readonly Project[]> {
   const client = getSanityClient(await isPreviewEnabled());
 
   if (!client) {
-    return seedProjects;
+    return seedProjects.map(applyLocalMedia);
   }
 
   try {
@@ -118,9 +119,10 @@ export async function getProjects(): Promise<readonly Project[]> {
       .map(normalizeProject)
       .filter((project): project is Project => project !== null);
 
-    return projects.length > 0 ? projects : seedProjects;
+    const base = projects.length > 0 ? projects : seedProjects;
+    return base.map(applyLocalMedia);
   } catch {
-    return seedProjects;
+    return seedProjects.map(applyLocalMedia);
   }
 }
 

@@ -60,7 +60,7 @@ export async function buildOgImage({
   subtitle,
   footer,
 }: OgOptions): Promise<ImageResponse> {
-  const glyphs = `${eyebrow}${title}${subtitle ?? ""}${footer ?? ""}Multibrawn ·/0123456789`;
+  const glyphs = `${eyebrow}${title}${subtitle ?? ""}${footer ?? ""}Multi Studio ·/0123456789`;
 
   const [bold, semi, regular] = await Promise.all([
     loadGoogleFont("Space Grotesk", 800, glyphs),
@@ -83,9 +83,9 @@ export async function buildOgImage({
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px",
-          backgroundColor: "#07090E",
+          backgroundColor: "#07070F",
           backgroundImage:
-            "radial-gradient(900px 520px at 20% -10%, rgba(216,172,86,0.22), rgba(216,172,86,0.04) 45%, rgba(7,9,14,0) 72%)",
+            "radial-gradient(760px 460px at 16% -12%, rgba(124,92,255,0.32), rgba(124,92,255,0.05) 46%, rgba(7,7,15,0) 70%), radial-gradient(640px 420px at 92% 8%, rgba(56,232,216,0.2), rgba(56,232,216,0.03) 48%, rgba(7,7,15,0) 72%)",
           fontFamily: "Grotesk, sans-serif",
           color: "#F5F7FB",
         }}
@@ -100,8 +100,8 @@ export async function buildOgImage({
                 width: 68,
                 height: 68,
                 borderRadius: 18,
-                backgroundImage: "linear-gradient(135deg, #E6C684, #B98F3C)",
-                color: "#07090E",
+                backgroundImage: "linear-gradient(135deg, #A594FF, #38E8D8)",
+                color: "#07070F",
                 fontSize: 42,
                 fontWeight: 800,
               }}
@@ -109,7 +109,7 @@ export async function buildOgImage({
               M
             </div>
             <div style={{ display: "flex", fontSize: 32, fontWeight: 600, letterSpacing: -0.5 }}>
-              Multibrawn
+              Multi Studio
             </div>
           </div>
           <div
@@ -119,8 +119,8 @@ export async function buildOgImage({
               fontWeight: 600,
               letterSpacing: 2,
               textTransform: "uppercase",
-              color: "#D8AC56",
-              border: "1px solid rgba(216,172,86,0.35)",
+              color: "#A594FF",
+              border: "1px solid rgba(124,92,255,0.4)",
               borderRadius: 999,
               padding: "12px 24px",
             }}
@@ -160,13 +160,13 @@ export async function buildOgImage({
 
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-            <div style={{ display: "flex", width: 10, height: 10, borderRadius: 999, backgroundColor: "#D8AC56" }} />
+            <div style={{ display: "flex", width: 10, height: 10, borderRadius: 999, backgroundColor: "#7C5CFF" }} />
             <div style={{ display: "flex", fontSize: 24, color: "#949EB2" }}>
-              Engineering-first digital studio
+              Digital presence that works for you
             </div>
           </div>
           {footer ? (
-            <div style={{ display: "flex", fontSize: 24, fontWeight: 600, color: "#D8AC56" }}>
+            <div style={{ display: "flex", fontSize: 24, fontWeight: 600, color: "#38E8D8" }}>
               {footer}
             </div>
           ) : null}

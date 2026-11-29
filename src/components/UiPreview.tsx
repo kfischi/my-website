@@ -1,21 +1,21 @@
 import type { Project, ProjectCategory } from "@/types/project";
 
 const ACCENT_BY_CATEGORY: Readonly<Record<ProjectCategory, string>> = {
-  "brand-portfolio": "from-[#D8AC56]/25 via-transparent",
-  "catalog-commerce": "from-[#6E8BC4]/20 via-transparent",
-  "landing-saas": "from-[#5FB6A6]/20 via-transparent",
-  "ai-automation": "from-[#B088D8]/20 via-transparent",
+  "brand-portfolio": "from-[#7C5CFF]/25 via-transparent",
+  "catalog-commerce": "from-[#38E8D8]/18 via-transparent",
+  "landing-saas": "from-[#5B8CFF]/20 via-transparent",
+  "ai-automation": "from-[#A594FF]/22 via-transparent",
 };
 
 function MockBrandPortfolio() {
   return (
     <div className="flex h-full flex-col gap-3 p-5">
-      <div className="h-2 w-20 rounded-full bg-champagne/70" />
-      <div className="h-6 w-3/4 rounded-md bg-white/[0.12]" />
-      <div className="h-6 w-2/3 rounded-md bg-white/[0.08]" />
+      <div className="h-2 w-20 rounded-full bg-accent/70" />
+      <div className="h-6 w-3/4 rounded-md bg-black/[0.12]" />
+      <div className="h-6 w-2/3 rounded-md bg-black/[0.08]" />
       <div className="mt-auto flex items-center gap-3">
-        <div className="h-9 w-28 rounded-lg bg-champagne/80" />
-        <div className="h-9 w-24 rounded-lg border border-white/15" />
+        <div className="h-9 w-28 rounded-lg bg-accent/80" />
+        <div className="h-9 w-24 rounded-lg border border-black/15" />
       </div>
     </div>
   );
@@ -27,11 +27,11 @@ function MockCatalog() {
       {Array.from({ length: 6 }).map((_, index) => (
         <div
           key={index}
-          className="flex flex-col gap-1.5 rounded-lg border border-white/[0.06] bg-white/[0.03] p-2"
+          className="flex flex-col gap-1.5 rounded-lg border border-accent/25 bg-black/[0.03] p-2"
         >
-          <div className="aspect-square w-full rounded-md bg-white/[0.07]" />
-          <div className="h-1.5 w-3/4 rounded-full bg-white/[0.12]" />
-          <div className="h-1.5 w-1/2 rounded-full bg-champagne/50" />
+          <div className="aspect-square w-full rounded-md bg-black/[0.07]" />
+          <div className="h-1.5 w-3/4 rounded-full bg-black/[0.12]" />
+          <div className="h-1.5 w-1/2 rounded-full bg-accent/50" />
         </div>
       ))}
     </div>
@@ -41,14 +41,14 @@ function MockCatalog() {
 function MockLanding() {
   return (
     <div className="flex h-full flex-col gap-3 p-5">
-      <div className="mx-auto h-2 w-16 rounded-full bg-champagne/70" />
-      <div className="mx-auto h-5 w-2/3 rounded-md bg-white/[0.12]" />
-      <div className="mx-auto h-9 w-32 rounded-lg bg-champagne/80" />
+      <div className="mx-auto h-2 w-16 rounded-full bg-accent/70" />
+      <div className="mx-auto h-5 w-2/3 rounded-md bg-black/[0.12]" />
+      <div className="mx-auto h-9 w-32 rounded-lg bg-accent/80" />
       <div className="mt-auto grid grid-cols-3 gap-2">
         {Array.from({ length: 3 }).map((_, index) => (
           <div
             key={index}
-            className="h-12 rounded-lg border border-white/[0.06] bg-white/[0.03]"
+            className="h-12 rounded-lg border border-accent/25 bg-black/[0.03]"
           />
         ))}
       </div>
@@ -72,11 +72,11 @@ function MockAutomation() {
           <div
             className={`${bubble.w} rounded-2xl px-3 py-2 ${
               bubble.me
-                ? "bg-champagne/20 ring-1 ring-champagne/30"
-                : "bg-white/[0.06]"
+                ? "bg-accent/20 ring-1 ring-accent/30"
+                : "bg-black/[0.06]"
             }`}
           >
-            <div className="h-1.5 w-full rounded-full bg-white/20" />
+            <div className="h-1.5 w-full rounded-full bg-black/20" />
           </div>
         </div>
       ))}
@@ -92,10 +92,30 @@ const MOCK_BY_CATEGORY: Readonly<Record<ProjectCategory, () => React.ReactElemen
 };
 
 /**
- * Renders the best available preview for a project:
- * Cloudinary video → cover image → a refined category-specific UI mock.
+ * Renders the best available preview for a project. On cards we prefer a still
+ * image (many autoplaying videos hurt performance); detail views play the video.
+ * video → cover image → a refined category-specific UI mock.
  */
-export function UiPreview({ project }: { readonly project: Project }) {
+export function UiPreview({
+  project,
+  preferImage = false,
+}: {
+  readonly project: Project;
+  readonly preferImage?: boolean;
+}) {
+  const hasImage = project.coverImage.url.length > 0;
+
+  if (preferImage && hasImage) {
+    return (
+      <img
+        className="absolute inset-0 h-full w-full object-cover"
+        src={project.coverImage.url}
+        alt={project.coverImage.alt}
+        loading="lazy"
+      />
+    );
+  }
+
   if (project.cloudinaryPreviewUrl) {
     return (
       <video
@@ -106,12 +126,13 @@ export function UiPreview({ project }: { readonly project: Project }) {
         playsInline
         autoPlay
         preload="metadata"
+        poster={hasImage ? project.coverImage.url : undefined}
         aria-label={project.coverImage.alt}
       />
     );
   }
 
-  if (project.coverImage.url.length > 0) {
+  if (hasImage) {
     return (
       <img
         className="absolute inset-0 h-full w-full object-cover"

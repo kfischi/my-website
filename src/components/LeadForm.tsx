@@ -34,7 +34,7 @@ const EMPTY: FormState = {
 };
 
 const FIELD_CLASS =
-  "w-full rounded-xl border border-white/[0.1] bg-obsidian-700/60 px-4 py-3 text-sm text-ivory placeholder:text-slatecool/60 transition-colors focus:border-champagne/50 focus:outline-none";
+  "w-full rounded-xl border border-black/[0.1] bg-obsidian-700/60 px-4 py-3 text-sm text-ivory placeholder:text-slatecool transition-colors focus:border-accent/50 focus:outline-none";
 
 export function LeadForm() {
   const [form, setForm] = useState<FormState>(EMPTY);
@@ -124,23 +124,23 @@ export function LeadForm() {
   return (
     <section id="contact" className="scroll-mt-24 px-4 py-20 sm:py-28">
       <div className="mx-auto max-w-5xl">
-        <div className="grid gap-10 rounded-3xl border border-white/[0.08] bg-obsidian-800 p-6 shadow-card sm:p-10 lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="grid gap-10 rounded-3xl border border-accent/35 bg-obsidian-800 p-6 shadow-card sm:p-10 lg:grid-cols-[0.9fr_1.1fr]">
           <Reveal>
-            <span className="section-eyebrow mb-4">התחלת פרויקט</span>
-            <h2 className="text-balance font-serif text-3xl font-bold leading-tight sm:text-4xl">
-              בואו נהנדס
+            <span className="section-eyebrow mb-4">דברו איתנו</span>
+            <h2 className="text-balance font-serif text-3xl font-extrabold leading-tight sm:text-4xl">
+              בואו נבנה יחד
               <br />
-              <span className="champagne-gradient-text">את הצעד הבא שלכם.</span>
+              <span className="accent-gradient-text">את הצעד הבא שלכם.</span>
             </h2>
             <p className="mt-5 text-base leading-relaxed text-slatecool">
-              ספרו לנו על הפרויקט ונחזור אליכם עם כיוון ברור — בלי התחייבות ובלי
-              שיחת מכירה לוחצת.
+              ספרו לנו על העסק ועל מה שאתם רוצים להשיג, ונחזור אליכם עם כיוון
+              ברור — בלי התחייבות ובלי שיחת מכירה לוחצת.
             </p>
             <ul className="mt-8 space-y-3 text-sm text-slatecool">
               {["תגובה תוך יום עסקים", "הצעה מותאמת, לא תבנית", "ליווי אישי מההתחלה"].map(
                 (point) => (
                   <li key={point} className="flex items-center gap-3">
-                    <span className="grid h-5 w-5 place-items-center rounded-full bg-champagne/15 text-champagne">
+                    <span className="grid h-5 w-5 place-items-center rounded-full bg-accent/15 text-accent">
                       <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden>
                         <path d="m5 13 4 4L19 7" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
@@ -168,7 +168,7 @@ export function LeadForm() {
                     className={FIELD_CLASS}
                     aria-invalid={Boolean(errors.fullName)}
                   />
-                  {errors.fullName && <p className="mt-1 text-xs text-champagne-soft">{errors.fullName}</p>}
+                  {errors.fullName && <p className="mt-1 text-xs text-accent-soft">{errors.fullName}</p>}
                 </div>
                 <div>
                   <label htmlFor="phone" className="mb-1.5 block text-xs font-medium text-slatecool">
@@ -184,13 +184,13 @@ export function LeadForm() {
                     className={`${FIELD_CLASS} text-end`}
                     aria-invalid={Boolean(errors.phone)}
                   />
-                  {errors.phone && <p className="mt-1 text-xs text-champagne-soft">{errors.phone}</p>}
+                  {errors.phone && <p className="mt-1 text-xs text-accent-soft">{errors.phone}</p>}
                 </div>
               </div>
 
               <div>
                 <label htmlFor="email" className="mb-1.5 block text-xs font-medium text-slatecool">
-                  אימייל <span className="text-slatecool/60">(לא חובה)</span>
+                  אימייל <span className="text-slatecool">(לא חובה)</span>
                 </label>
                 <input
                   id="email"
@@ -202,7 +202,7 @@ export function LeadForm() {
                   className={`${FIELD_CLASS} text-end`}
                   aria-invalid={Boolean(errors.email)}
                 />
-                {errors.email && <p className="mt-1 text-xs text-champagne-soft">{errors.email}</p>}
+                {errors.email && <p className="mt-1 text-xs text-accent-soft">{errors.email}</p>}
               </div>
 
               <div>
@@ -223,12 +223,12 @@ export function LeadForm() {
                     </option>
                   ))}
                 </select>
-                {errors.serviceType && <p className="mt-1 text-xs text-champagne-soft">{errors.serviceType}</p>}
+                {errors.serviceType && <p className="mt-1 text-xs text-accent-soft">{errors.serviceType}</p>}
               </div>
 
               <div>
                 <label htmlFor="budgetTier" className="mb-1.5 block text-xs font-medium text-slatecool">
-                  טווח תקציב <span className="text-slatecool/60">(לא חובה)</span>
+                  טווח תקציב <span className="text-slatecool">(לא חובה)</span>
                 </label>
                 <select
                   id="budgetTier"
@@ -258,13 +258,13 @@ export function LeadForm() {
                   className={`${FIELD_CLASS} resize-none`}
                   aria-invalid={Boolean(errors.message)}
                 />
-                {errors.message && <p className="mt-1 text-xs text-champagne-soft">{errors.message}</p>}
+                {errors.message && <p className="mt-1 text-xs text-accent-soft">{errors.message}</p>}
               </div>
 
               <button
                 type="submit"
                 disabled={status === "submitting"}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-champagne px-6 py-3.5 text-sm font-semibold text-obsidian transition-transform hover:scale-[1.01] disabled:cursor-not-allowed disabled:opacity-70"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-accent-button px-6 py-3.5 text-sm font-semibold text-white transition-transform hover:scale-[1.01] disabled:cursor-not-allowed disabled:opacity-70"
               >
                 {status === "submitting" ? (
                   <>
@@ -286,8 +286,8 @@ export function LeadForm() {
                     aria-live="polite"
                     className={`rounded-xl px-4 py-3 text-sm ${
                       status === "success"
-                        ? "border border-champagne/25 bg-champagne/10 text-champagne-soft"
-                        : "border border-white/[0.1] bg-white/[0.03] text-slatecool"
+                        ? "border border-accent/25 bg-accent/10 text-accent-soft"
+                        : "border border-black/[0.1] bg-black/[0.03] text-slatecool"
                     }`}
                   >
                     {feedback}
