@@ -45,6 +45,17 @@ const PROJECT_MEDIA: Readonly<Record<string, ProjectMedia>> = {
     gallery: [],
     video: null,
   },
+  "multi-landing": {
+    cover: "/projects/multi-landing/cover.jpg",
+    gallery: [
+      "/projects/multi-landing/g1.jpg",
+      "/projects/multi-landing/g2.jpg",
+      "/projects/multi-landing/g3.jpg",
+      "/projects/multi-landing/g4.jpg",
+      "/projects/multi-landing/g5.jpg",
+    ],
+    video: null,
+  },
 };
 
 /** Fill a project's empty media fields from the local asset map (by slug). */
