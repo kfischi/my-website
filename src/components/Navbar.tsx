@@ -62,8 +62,24 @@ export function Navbar() {
         )}
       >
         <Link href="/" className="group flex items-center gap-2.5" aria-label="Multibrawn">
-          <span className="relative grid h-9 w-9 place-items-center rounded-lg bg-accent-button text-white shadow-glow">
-            <span className="font-display text-lg font-bold leading-none">M</span>
+          <span className="relative grid h-10 w-10 place-items-center overflow-visible">
+            <video
+              className="absolute left-1/2 top-1/2 h-[68px] w-[68px] -translate-x-1/2 -translate-y-1/2 object-contain transition-transform duration-300 group-hover:scale-105 motion-reduce:hidden"
+              autoPlay
+              muted
+              loop
+              playsInline
+              poster="/logo-mark.png"
+              aria-hidden="true"
+            >
+              <source src="/logo-mark.webm" type="video/webm" />
+            </video>
+            <img
+              src="/logo-mark.png"
+              alt=""
+              aria-hidden="true"
+              className="hidden h-10 w-10 object-contain motion-reduce:block"
+            />
           </span>
           <span className="font-display text-[16px] font-semibold tracking-tight">
             Multibrawn
