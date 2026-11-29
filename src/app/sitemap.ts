@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 import { getProjectSlugs } from "@/lib/projects";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://multibrawn.co.il";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://studio.multibrawn.co.il";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const slugs = await getProjectSlugs();

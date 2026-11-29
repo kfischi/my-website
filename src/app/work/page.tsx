@@ -7,7 +7,7 @@ import { getProjects } from "@/lib/projects";
 
 export const revalidate = 300;
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://multibrawn.co.il";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://studio.multibrawn.co.il";
 
 export const metadata: Metadata = {
   title: "העבודות שלנו",

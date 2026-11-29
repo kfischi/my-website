@@ -15,7 +15,7 @@ import { CATEGORY_LABELS, type Project } from "@/types/project";
 export const revalidate = 300;
 export const dynamicParams = true;
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://multibrawn.co.il";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://studio.multibrawn.co.il";
 
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
   const slugs = await getProjectSlugs();
