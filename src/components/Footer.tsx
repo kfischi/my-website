@@ -18,7 +18,7 @@ export function Footer() {
             <span className="font-display text-lg font-bold leading-none">M</span>
           </span>
           <div className="leading-tight">
-            <p className="font-display text-[15px] font-semibold text-ivory">Multibrawn</p>
+            <p dir="ltr" className="font-display text-[15px] font-semibold text-ivory">Multi&nbsp;Studio</p>
             <p className="text-xs text-slatecool">נוכחות דיגיטלית שעובדת בשבילך</p>
           </div>
         </div>
@@ -48,7 +48,7 @@ export function Footer() {
 
       <div className="mx-auto mt-8 flex max-w-6xl flex-col gap-3 border-t border-white/[0.06] pt-6 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs text-slatecool/70">
-          © {year} Multibrawn — כל הזכויות שמורות. נבנה ב-Next.js.
+          © {year} Multi Studio — כל הזכויות שמורות. נבנה ב-Next.js.
         </p>
         <Link
           href="/studio"

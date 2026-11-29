@@ -60,7 +60,7 @@ export async function buildOgImage({
   subtitle,
   footer,
 }: OgOptions): Promise<ImageResponse> {
-  const glyphs = `${eyebrow}${title}${subtitle ?? ""}${footer ?? ""}Multibrawn ·/0123456789`;
+  const glyphs = `${eyebrow}${title}${subtitle ?? ""}${footer ?? ""}Multi Studio ·/0123456789`;
 
   const [bold, semi, regular] = await Promise.all([
     loadGoogleFont("Space Grotesk", 800, glyphs),
@@ -109,7 +109,7 @@ export async function buildOgImage({
               M
             </div>
             <div style={{ display: "flex", fontSize: 32, fontWeight: 600, letterSpacing: -0.5 }}>
-              Multibrawn
+              Multi Studio
             </div>
           </div>
           <div

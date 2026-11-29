@@ -27,12 +27,13 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://multibrawn.co.il";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Multibrawn — נוכחות דיגיטלית שעובדת בשבילך",
-    template: "%s · Multibrawn",
+    default: "Multi Studio — נוכחות דיגיטלית שעובדת בשבילך",
+    template: "%s · Multi Studio",
   },
   description:
     "בונים לעסק שלך נוכחות דיגיטלית שמביאה תוצאות — אתרים, דפי נחיתה, אוטומציות חכמות ושיווק. פחות טכני, יותר פניות אמיתיות.",
   keywords: [
+    "Multi Studio",
     "Multibrawn",
     "בניית אתרים",
     "דפי נחיתה",
@@ -42,13 +43,13 @@ export const metadata: Metadata = {
     "פרסום אורגני",
     "לידים",
   ],
-  authors: [{ name: "Multibrawn" }],
+  authors: [{ name: "Multi Studio" }],
   openGraph: {
     type: "website",
     locale: "he_IL",
     url: siteUrl,
-    siteName: "Multibrawn",
-    title: "Multibrawn — נוכחות דיגיטלית שעובדת בשבילך",
+    siteName: "Multi Studio",
+    title: "Multi Studio — נוכחות דיגיטלית שעובדת בשבילך",
     description:
       "אתרים, דפי נחיתה, אוטומציות חכמות ושיווק שמביאים לעסק שלך יותר פניות.",
   },

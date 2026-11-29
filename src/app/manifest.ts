@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Multibrawn — נוכחות דיגיטלית שעובדת בשבילך",
-    short_name: "Multibrawn",
+    name: "Multi Studio — נוכחות דיגיטלית שעובדת בשבילך",
+    short_name: "Multi Studio",
     description:
       "אתרים, דפי נחיתה, אוטומציות חכמות ושיווק שמביאים לעסק שלך יותר פניות.",
     start_url: "/",

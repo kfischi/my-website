@@ -5,7 +5,7 @@ import type { ProjectCategory } from "@/types/project";
 
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
-export const alt = "Multibrawn — Case Study";
+export const alt = "Multi Studio — Case Study";
 
 const CATEGORY_EN: Readonly<Record<ProjectCategory, string>> = {
   "brand-portfolio": "Brand & Portfolio",
@@ -23,7 +23,7 @@ export default async function Image({
   const data = await getProjectBySlug(slug);
 
   if (!data) {
-    return buildOgImage({ eyebrow: "Case Study", title: "Multibrawn" });
+    return buildOgImage({ eyebrow: "Case Study", title: "Multi Studio" });
   }
 
   const { project } = data;

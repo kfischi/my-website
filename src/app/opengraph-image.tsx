@@ -2,7 +2,7 @@ import { buildOgImage, OG_CONTENT_TYPE, OG_SIZE } from "@/lib/og";
 
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
-export const alt = "Multibrawn — נוכחות דיגיטלית שעובדת בשבילך";
+export const alt = "Multi Studio — נוכחות דיגיטלית שעובדת בשבילך";
 
 export default async function Image() {
   return buildOgImage({

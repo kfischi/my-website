@@ -1,5 +1,4 @@
 import { ClientsStrip } from "@/components/ClientsStrip";
-import { Explainer } from "@/components/Explainer";
 import { Faq } from "@/components/Faq";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
@@ -25,14 +24,12 @@ export default async function HomePage() {
     getTestimonials(),
     getClients(),
   ]);
-  const heroProject = projects.find((project) => project.featured) ?? projects[0];
-
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "Organization",
-        name: "Multibrawn",
+        name: "Multi Studio",
         url: siteUrl,
         description:
           "בונים לעסקים נוכחות דיגיטלית שמביאה תוצאות — אתרים, דפי נחיתה, אוטומציות חכמות ושיווק.",
@@ -64,10 +61,9 @@ export default async function HomePage() {
       <JsonLd data={jsonLd} />
       <Navbar />
       <main id="content">
-        {heroProject && <Hero />}
+        <Hero />
         <ProofStrip />
         <ClientsStrip clients={clients} />
-        <Explainer />
         <Portfolio projects={projects} summary />
         <Services />
         <Process />

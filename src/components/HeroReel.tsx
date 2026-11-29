@@ -31,7 +31,7 @@ export function HeroReel() {
         {reduceMotion ? (
           <img
             src="/hero-reel-poster.jpg"
-            alt="הצצה לעבודות של Multibrawn"
+            alt="הצצה לעבודות של Multi Studio"
             className="absolute inset-0 h-full w-full object-cover"
           />
         ) : (
@@ -44,7 +44,7 @@ export function HeroReel() {
             loop
             playsInline
             preload="metadata"
-            aria-label="הצצה לעבודות של Multibrawn"
+            aria-label="הצצה לעבודות של Multi Studio"
           />
         )}
       </div>

@@ -38,7 +38,7 @@ export async function generateMetadata({
     description: project.shortSummary,
     alternates: { canonical: `${siteUrl}/work/${project.slug}` },
     openGraph: {
-      title: `${project.title} · Multibrawn`,
+      title: `${project.title} · Multi Studio`,
       description: project.shortSummary,
       url: `${siteUrl}/work/${project.slug}`,
       type: "article",
@@ -96,7 +96,7 @@ export default async function CaseStudyPage({
     name: project.title,
     about: project.sector,
     url: `${siteUrl}/work/${project.slug}`,
-    creator: { "@type": "Organization", name: "Multibrawn", url: siteUrl },
+    creator: { "@type": "Organization", name: "Multi Studio", url: siteUrl },
     keywords: project.techStack.join(", "),
     abstract: project.shortSummary,
   };

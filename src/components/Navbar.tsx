@@ -61,7 +61,7 @@ export function Navbar() {
             : "border border-transparent",
         )}
       >
-        <Link href="/" className="group flex items-center gap-2.5" aria-label="Multibrawn">
+        <Link href="/" className="group flex items-center gap-2.5" aria-label="Multi Studio">
           <span className="relative grid h-10 w-10 place-items-center overflow-visible">
             <video
               className="absolute left-1/2 top-1/2 h-[68px] w-[68px] -translate-x-1/2 -translate-y-1/2 object-contain transition-transform duration-300 group-hover:scale-105 motion-reduce:hidden"
@@ -81,8 +81,8 @@ export function Navbar() {
               className="hidden h-10 w-10 object-contain motion-reduce:block"
             />
           </span>
-          <span className="font-display text-[16px] font-semibold tracking-tight">
-            Multibrawn
+          <span dir="ltr" className="font-display text-[16px] font-semibold tracking-tight">
+            Multi&nbsp;Studio
           </span>
         </Link>
 

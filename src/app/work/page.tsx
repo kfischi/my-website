@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     "הפרויקטים שבנינו — אתרים, דפי נחיתה ואוטומציות לעסקים אמיתיים. תמונות, גלריות וסרטונים.",
   alternates: { canonical: `${siteUrl}/work` },
   openGraph: {
-    title: "העבודות שלנו · Multibrawn",
+    title: "העבודות שלנו · Multi Studio",
     description: "הפרויקטים שבנינו לעסקים אמיתיים.",
     url: `${siteUrl}/work`,
     type: "website",
