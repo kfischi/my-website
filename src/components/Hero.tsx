@@ -48,15 +48,32 @@ export function Hero() {
       id="top"
       className="relative w-full overflow-hidden bg-obsidian px-4 pb-16 pt-28 sm:pb-20 sm:pt-32"
     >
-      {/* animated brand aurora — violet + cyan drifting fields */}
+      {/* layered brand aurora + colour orbs for a vivid backdrop */}
       <div className="aurora" aria-hidden />
-      {/* a warm fuchsia core, so the top carries all three brand colours */}
       <div
-        className="pointer-events-none absolute left-1/2 top-16 z-0 h-72 w-72 -translate-x-1/2 rounded-full bg-[#C2136F]/30 blur-[90px] sm:h-96 sm:w-96"
+        className="pointer-events-none absolute inset-0 z-0 bg-grid-faint opacity-60 [mask-image:radial-gradient(72%_55%_at_50%_0%,#000,transparent)]"
+        aria-hidden
+      />
+      <div
+        className="pointer-events-none absolute left-1/2 top-8 z-0 h-80 w-80 -translate-x-1/2 rounded-full bg-[#C2136F]/30 blur-[100px] sm:h-[28rem] sm:w-[28rem]"
+        aria-hidden
+      />
+      <div
+        className="pointer-events-none absolute -left-16 top-44 z-0 h-72 w-72 rounded-full bg-cyan/25 blur-[100px]"
+        aria-hidden
+      />
+      <div
+        className="pointer-events-none absolute -right-16 top-28 z-0 h-72 w-72 rounded-full bg-accent/30 blur-[100px]"
         aria-hidden
       />
 
       <div className="relative z-10 mx-auto max-w-5xl text-center">
+        {/* brand badge */}
+        <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-white/70 px-4 py-1.5 text-xs font-semibold tracking-wide text-accent shadow-sm backdrop-blur">
+          <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-accent to-[#C2136F]" />
+          סטודיו דיגיטלי · עיצוב פרימיום · תוצאות
+        </div>
+
         {/* the explainer film — the hero, on top, in a vibrant gradient frame */}
         <div className="relative mx-auto rounded-[22px] bg-accent-gradient p-[2.5px] shadow-glow">
           <div className="group relative overflow-hidden rounded-[20px] bg-obsidian-800">
@@ -126,27 +143,43 @@ export function Hero() {
           </div>
         </div>
 
-        <h1 className="mx-auto mt-10 max-w-3xl text-balance text-3xl font-extrabold leading-[1.1] tracking-[-0.02em] sm:text-5xl lg:text-6xl">
-          נוכחות דיגיטלית{" "}
-          <span className="accent-gradient-text">שעובדת בשבילך</span>
+        <h1 className="mx-auto mt-10 max-w-4xl text-balance text-[2.7rem] font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-6xl lg:text-7xl xl:text-[5.25rem]">
+          נוכחות דיגיטלית
+          <span className="accent-gradient-text mt-1 block pb-1">שעובדת בשבילך</span>
         </h1>
-        <p className="mx-auto mt-5 max-w-xl text-balance text-base font-medium leading-relaxed text-ivory/85 sm:text-lg">
+        <p className="mx-auto mt-6 max-w-2xl text-balance text-lg font-medium leading-relaxed text-ivory/85 sm:text-xl">
           אתרים חיים, דפי נחיתה ובוטים חכמים — שמביאים את האנשים הנכונים, בונים
           אמון, והופכים מבקרים לפניות.
         </p>
 
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+        {/* value chips */}
+        <ul className="mx-auto mt-7 flex flex-wrap items-center justify-center gap-2.5">
+          {["אתרים", "דפי נחיתה", "בוטים חכמים", "אוטומציות", "שיווק"].map((chip) => (
+            <li
+              key={chip}
+              className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-white/60 px-3.5 py-1.5 text-sm font-medium text-ivory backdrop-blur"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-accent to-[#C2136F]" />
+              {chip}
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
           <Magnetic>
             <a
               href="#contact"
-              className="inline-flex rounded-xl bg-accent-button px-7 py-3.5 text-sm font-semibold text-white shadow-glow transition-transform hover:scale-[1.02]"
+              className="group inline-flex items-center gap-2 rounded-xl bg-accent-button px-8 py-4 text-base font-semibold text-white shadow-glow transition-transform hover:scale-[1.03]"
             >
               בואו נתחיל
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden className="transition-transform group-hover:-translate-x-1">
+                <path d="M20 12H4m6-6-6 6 6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
             </a>
           </Magnetic>
           <Link
             href="/work"
-            className="rounded-xl border border-black/15 bg-black/[0.05] px-7 py-3.5 text-sm font-medium text-ivory backdrop-blur transition-colors hover:bg-black/[0.1]"
+            className="rounded-xl border border-accent/30 bg-white/60 px-8 py-4 text-base font-medium text-ivory backdrop-blur transition-colors hover:border-accent/50 hover:bg-white/80"
           >
             לעבודות שלנו
           </Link>
