@@ -1,11 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#A594FF"/>
-      <stop offset="1" stop-color="#38E8D8"/>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9A74FF"/>
+      <stop offset="0.45" stop-color="#7C3FEC"/>
+      <stop offset="1" stop-color="#FF2D9B"/>
+    </linearGradient>
+    <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7C3FEC"/>
+      <stop offset="1" stop-color="#FF2D9B"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="14" fill="#07070F"/>
-  <rect x="8" y="8" width="48" height="48" rx="11" fill="url(#g)"/>
-  <path d="M18 44V21l9 14 9-14v23" fill="none" stroke="#07070F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(5 0)"/>
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#tile)"/>
+  <path d="M15 44 L15 16 L32 34 L49 16 L49 44" fill="none" stroke="#fff" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- device trio base -->
+  <rect x="25" y="37" width="14" height="9.5" rx="1.6" fill="#141019"/>
+  <rect x="26" y="38" width="12" height="6" rx="0.8" fill="url(#scr)"/>
+  <rect x="17.5" y="40" width="7.5" height="11" rx="1.6" fill="#141019"/>
+  <rect x="18.3" y="41" width="5.9" height="8" rx="0.8" fill="url(#scr)"/>
+  <rect x="39" y="40.5" width="6.4" height="11.5" rx="1.8" fill="#141019"/>
+  <rect x="39.7" y="41.5" width="5" height="8.5" rx="0.8" fill="url(#scr)"/>
 </svg>
