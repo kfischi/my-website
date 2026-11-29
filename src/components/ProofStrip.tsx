@@ -17,7 +17,7 @@ const ICON_PROPS = {
 const PROOF: readonly ProofItem[] = [
   {
     title: "מהיר כמו שצריך",
-    body: "האתר נטען מיד — כי לאף אחד אין סבלנות לחכות. מהירות זה יותר אנשים שנשארים ויותר פניות.",
+    body: "האתר נטען מהר — כי לאף אחד אין סבלנות לחכות. מהירות זה יותר אנשים שנשארים ויותר פניות.",
     icon: (
       <svg {...ICON_PROPS}>
         <path d="M13 2 4.5 13.5H11l-1 8.5L19.5 10H13l0-8Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
@@ -44,7 +44,7 @@ const PROOF: readonly ProofItem[] = [
   },
   {
     title: "עובד גם כשאתם ישנים",
-    body: "סוכן חכם עונה לכל פנייה, מסנן ומעביר אליכם רק את מה שחשוב — בוואטסאפ, מסביב לשעון.",
+    body: "סוכן חכם עונה לפניות, מסנן ומעביר אליכם רק את מה שחשוב — בוואטסאפ, מסביב לשעון.",
     icon: (
       <svg {...ICON_PROPS}>
         <path d="M12 3a8 8 0 0 0-8 8c0 1.5.4 2.9 1.1 4.1L4 21l6-1.1A8 8 0 1 0 12 3Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />

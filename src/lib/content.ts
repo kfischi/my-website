@@ -1,5 +1,4 @@
 import { seedClients } from "@/data/seedClients";
-import { seedTestimonials } from "@/data/seedTestimonials";
 import type { Client } from "@/types/client";
 import type { Testimonial } from "@/types/testimonial";
 
@@ -45,7 +44,7 @@ interface RawClient {
 export async function getTestimonials(): Promise<readonly Testimonial[]> {
   const client = getSanityClient(await isPreviewEnabled());
   if (!client) {
-    return seedTestimonials;
+    return [];
   }
   try {
     const raw = await client.fetch<RawTestimonial[]>(TESTIMONIALS_QUERY);
@@ -61,9 +60,9 @@ export async function getTestimonials(): Promise<readonly Testimonial[]> {
         projectSlug: typeof item.projectSlug === "string" ? item.projectSlug : null,
         order: typeof item.order === "number" ? item.order : 0,
       }));
-    return items.length > 0 ? items : seedTestimonials;
+    return items;
   } catch {
-    return seedTestimonials;
+    return [];
   }
 }
 

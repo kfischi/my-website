@@ -47,12 +47,26 @@ export function Footer() {
         <p className="text-xs text-slatecool/70">
           © {year} Multi Studio — כל הזכויות שמורות. נבנה ב-Next.js.
         </p>
-        <Link
-          href="/studio"
-          className="text-xs text-slatecool/50 transition-colors hover:text-accent"
-        >
-          ניהול תוכן
-        </Link>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <Link
+            href="/privacy"
+            className="text-xs text-slatecool/70 transition-colors hover:text-accent"
+          >
+            מדיניות פרטיות
+          </Link>
+          <Link
+            href="/accessibility"
+            className="text-xs text-slatecool/70 transition-colors hover:text-accent"
+          >
+            הצהרת נגישות
+          </Link>
+          <Link
+            href="/studio"
+            className="text-xs text-slatecool/50 transition-colors hover:text-accent"
+          >
+            ניהול תוכן
+          </Link>
+        </div>
       </div>
     </footer>
   );
