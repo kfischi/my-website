@@ -5,6 +5,7 @@ import { VisualEditing } from "next-sanity/visual-editing";
 
 import { CursorGlow } from "@/components/CursorGlow";
 import { ScrollProgress } from "@/components/ScrollProgress";
+import { StudioChatMount } from "@/components/StudioChatMount";
 
 import "./globals.css";
 
@@ -79,6 +80,7 @@ export default async function RootLayout({
         <ScrollProgress />
         <CursorGlow />
         {children}
+        <StudioChatMount />
         {isDraft && <VisualEditing />}
       </body>
     </html>

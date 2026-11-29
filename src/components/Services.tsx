@@ -1,14 +1,7 @@
+import { SERVICES } from "@/data/services";
 import { cn } from "@/lib/utils";
 
 import { Reveal } from "./Reveal";
-
-interface Service {
-  readonly title: string;
-  readonly body: string;
-  readonly points: readonly string[];
-  readonly span: string;
-  readonly icon: React.ReactElement;
-}
 
 const ICON = {
   width: 24,
@@ -18,11 +11,9 @@ const ICON = {
   "aria-hidden": true,
 } as const;
 
-const SERVICES: readonly Service[] = [
+/** Visual-only props per service, in the same order as SERVICES. */
+const SERVICE_UI: readonly { span: string; icon: React.ReactElement }[] = [
   {
-    title: "אתרים שעושים רושם",
-    body: "אתר תדמית שמשדר בדיוק מי אתם — מרשים, מהיר, ובונה אמון מהרגע הראשון שנכנסים.",
-    points: ["עיצוב שמתאים לכם", "בולט בגוגל", "קל לעדכן לבד"],
     span: "lg:col-span-2",
     icon: (
       <svg {...ICON}>
@@ -32,9 +23,6 @@ const SERVICES: readonly Service[] = [
     ),
   },
   {
-    title: "דפי נחיתה שמביאים פניות",
-    body: "כל פרט בדף מתוכנן כדי להוביל לפעולה אחת: שישאירו פרטים. ואנחנו מודדים שזה באמת קורה.",
-    points: ["ממוקד תוצאה", "נטען מיד", "מדיד ושקוף"],
     span: "",
     icon: (
       <svg {...ICON}>
@@ -43,9 +31,6 @@ const SERVICES: readonly Service[] = [
     ),
   },
   {
-    title: "אוטומציות שחוסכות לכם זמן",
-    body: "סוכן חכם שעונה בוואטסאפ, מסנן פניות ומעביר אליכם רק את החמות — אתם רק סוגרים.",
-    points: ["מענה טבעי בעברית", "זמין 24/7", "מתחבר למערכות שלכם"],
     span: "",
     icon: (
       <svg {...ICON}>
@@ -54,9 +39,6 @@ const SERVICES: readonly Service[] = [
     ),
   },
   {
-    title: "שיווק שבונה לכם מותג",
-    body: "פרסום אורגני, תוכן איכותי ונוכחות ברשת שמייצרים חשיפה, אמון ותנועה אמיתית לאורך זמן.",
-    points: ["נוכחות ברשת", "קופי ומיתוג", "תוכן וקהילות"],
     span: "lg:col-span-2",
     icon: (
       <svg {...ICON}>
@@ -65,6 +47,8 @@ const SERVICES: readonly Service[] = [
     ),
   },
 ];
+
+const SERVICE_CARDS = SERVICES.map((service, i) => ({ ...service, ...SERVICE_UI[i] }));
 
 export function Services() {
   return (
@@ -78,7 +62,7 @@ export function Services() {
         </Reveal>
 
         <div className="mt-10 grid gap-4 lg:grid-cols-3">
-          {SERVICES.map((service, index) => (
+          {SERVICE_CARDS.map((service, index) => (
             <Reveal key={service.title} delay={index * 0.07} className={cn("h-full", service.span)}>
               <div className="group flex h-full flex-col rounded-2xl border border-white/[0.08] bg-obsidian-800 p-7 transition-colors hover:border-accent/25">
                 <span className="mb-5 inline-grid h-12 w-12 place-items-center rounded-xl bg-accent/12 text-accent">
