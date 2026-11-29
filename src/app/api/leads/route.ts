@@ -71,6 +71,8 @@ function validate(body: Record<string, unknown>): {
   const message = asString(body.message);
   if (message.length < 10) {
     errors.message = "נא לפרט מעט יותר על הפרויקט (לפחות 10 תווים)";
+  } else if (message.length > 2000) {
+    errors.message = "ההודעה ארוכה מדי";
   }
 
   if (Object.keys(errors).length > 0 || !serviceType) {
@@ -192,6 +194,15 @@ export async function POST(request: Request): Promise<NextResponse<LeadApiRespon
     return NextResponse.json(
       { ok: false, errors: {}, message: "בקשה לא תקינה" },
       { status: 400 },
+    );
+  }
+
+  // Honeypot: a filled "company" field means a bot. Pretend success so it moves
+  // on, but persist and notify nothing.
+  if (asString(body.company).length > 0) {
+    return NextResponse.json(
+      { ok: true, persisted: false, message: "הפנייה התקבלה. נחזור אליך בהקדם." },
+      { status: 200 },
     );
   }
 

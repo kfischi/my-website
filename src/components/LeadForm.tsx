@@ -22,6 +22,8 @@ interface FormState {
   serviceType: ServiceType | "";
   budgetTier: BudgetTier | "";
   message: string;
+  /** Honeypot — real people never see or fill this; bots do. */
+  company: string;
 }
 
 const EMPTY: FormState = {
@@ -31,6 +33,7 @@ const EMPTY: FormState = {
   serviceType: "",
   budgetTier: "",
   message: "",
+  company: "",
 };
 
 const FIELD_CLASS =
@@ -100,6 +103,7 @@ export function LeadForm() {
           serviceType: form.serviceType,
           budgetTier: form.budgetTier || null,
           message: form.message,
+          company: form.company,
           sourcePage: "multibrawn-portfolio",
         }),
       });
@@ -259,6 +263,19 @@ export function LeadForm() {
                   aria-invalid={Boolean(errors.message)}
                 />
                 {errors.message && <p className="mt-1 text-xs text-accent-soft">{errors.message}</p>}
+              </div>
+
+              {/* Honeypot: off-screen, hidden from AT and keyboard. Bots fill it; people don't. */}
+              <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden" tabIndex={-1}>
+                <label htmlFor="company">אל תמלאו שדה זה</label>
+                <input
+                  id="company"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={form.company}
+                  onChange={(e) => update("company", e.target.value)}
+                />
               </div>
 
               <button
