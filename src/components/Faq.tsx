@@ -26,7 +26,7 @@ export function Faq() {
             const isOpen = open === index;
             return (
               <Reveal key={item.question} delay={index * 0.05}>
-                <div className="overflow-hidden rounded-xl border border-white/[0.08] bg-obsidian-800">
+                <div className="overflow-hidden rounded-xl border border-black/[0.08] bg-obsidian-800">
                   <h3>
                     <button
                       type="button"
@@ -36,7 +36,7 @@ export function Faq() {
                     >
                       <span className="text-[15px] font-medium text-ivory">{item.question}</span>
                       <span
-                        className={`grid h-7 w-7 shrink-0 place-items-center rounded-full border border-white/[0.1] text-accent transition-transform duration-300 ${
+                        className={`grid h-7 w-7 shrink-0 place-items-center rounded-full border border-black/[0.1] text-accent transition-transform duration-300 ${
                           isOpen ? "rotate-45" : ""
                         }`}
                         aria-hidden

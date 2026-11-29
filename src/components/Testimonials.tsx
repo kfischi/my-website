@@ -22,7 +22,7 @@ export function Testimonials({ items }: { readonly items: readonly Testimonial[]
         <div className="mt-12 grid gap-5 md:grid-cols-3">
           {items.map((item, index) => (
             <Reveal key={item._id} delay={index * 0.08} className="h-full">
-              <figure className="flex h-full flex-col rounded-2xl border border-white/[0.08] bg-obsidian-800 p-7">
+              <figure className="flex h-full flex-col rounded-2xl border border-black/[0.08] bg-obsidian-800 p-7">
                 <svg
                   width="30"
                   height="30"
@@ -42,7 +42,7 @@ export function Testimonials({ items }: { readonly items: readonly Testimonial[]
                 <blockquote className="flex-1 text-[15px] leading-relaxed text-ivory">
                   {item.quote}
                 </blockquote>
-                <figcaption className="mt-6 border-t border-white/[0.06] pt-5">
+                <figcaption className="mt-6 border-t border-black/[0.06] pt-5">
                   <div className="font-semibold text-ivory">{item.author}</div>
                   <div className="mt-0.5 text-xs text-slatecool">{item.role}</div>
                   {item.projectSlug && (

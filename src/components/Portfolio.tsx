@@ -34,7 +34,7 @@ function ProjectCard({ project, onOpen }: ProjectCardProps) {
       animate={{ opacity: 1, y: 0 }}
       exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-obsidian-800 p-3 transition-colors hover:border-accent/30"
+      className="group relative flex flex-col overflow-hidden rounded-2xl border border-black/[0.08] bg-obsidian-800 p-3 transition-colors hover:border-accent/30"
     >
       <span
         className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 shadow-glow transition-opacity duration-500 group-hover:opacity-100"
@@ -56,7 +56,7 @@ function ProjectCard({ project, onOpen }: ProjectCardProps) {
 
       <div className="relative flex flex-1 flex-col px-2 pb-1 pt-4">
         <div className="flex items-center gap-2 text-[11px] text-slatecool">
-          <span className="rounded-full bg-white/[0.05] px-2 py-0.5">{project.sector}</span>
+          <span className="rounded-full bg-black/[0.05] px-2 py-0.5">{project.sector}</span>
         </div>
         <h3 className="mt-2.5 font-serif text-lg font-bold leading-snug text-ivory">
           <Link
@@ -74,18 +74,18 @@ function ProjectCard({ project, onOpen }: ProjectCardProps) {
           {project.highlights.slice(0, 2).map((pill) => (
             <span
               key={pill}
-              className="rounded-md border border-white/[0.07] bg-white/[0.02] px-2 py-1 text-[11px] text-slatecool"
+              className="rounded-md border border-black/[0.07] bg-black/[0.02] px-2 py-1 text-[11px] text-slatecool"
             >
               {pill}
             </span>
           ))}
         </div>
 
-        <div className="mt-5 flex items-center gap-2 border-t border-white/[0.06] pt-4">
+        <div className="mt-5 flex items-center gap-2 border-t border-black/[0.06] pt-4">
           <button
             type="button"
             onClick={() => onOpen(project)}
-            className="flex-1 rounded-lg bg-white/[0.04] px-3 py-2.5 text-sm font-medium text-ivory transition-colors hover:bg-white/[0.08]"
+            className="flex-1 rounded-lg bg-black/[0.04] px-3 py-2.5 text-sm font-medium text-ivory transition-colors hover:bg-black/[0.08]"
           >
             מקרה בוחן
           </button>
@@ -94,7 +94,7 @@ function ProjectCard({ project, onOpen }: ProjectCardProps) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`מעבר לאתר החי של ${project.title}`}
-            className="grid h-10 w-10 place-items-center rounded-lg border border-white/[0.1] text-slatecool transition-colors hover:border-accent/40 hover:text-accent"
+            className="grid h-10 w-10 place-items-center rounded-lg border border-black/[0.1] text-slatecool transition-colors hover:border-accent/40 hover:text-accent"
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden>
               <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -193,7 +193,7 @@ export function Portfolio({ projects, summary = false }: PortfolioProps) {
             <div className="mt-12 flex justify-center">
               <Link
                 href="/work"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/[0.12] px-6 py-3.5 text-sm font-semibold text-ivory transition-colors hover:border-accent/40 hover:bg-white/[0.04]"
+                className="inline-flex items-center gap-2 rounded-xl border border-black/[0.12] px-6 py-3.5 text-sm font-semibold text-ivory transition-colors hover:border-accent/40 hover:bg-black/[0.04]"
               >
                 לכל העבודות
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>

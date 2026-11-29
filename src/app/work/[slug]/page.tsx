@@ -66,7 +66,7 @@ function SiblingLink({
   return (
     <Link
       href={`/work/${project.slug}`}
-      className="group flex flex-1 flex-col gap-1 rounded-2xl border border-white/[0.08] bg-obsidian-800 p-5 transition-colors hover:border-accent/30"
+      className="group flex flex-1 flex-col gap-1 rounded-2xl border border-black/[0.08] bg-obsidian-800 p-5 transition-colors hover:border-accent/30"
     >
       <span className="text-xs text-slatecool">{isPrev ? "הקודם" : "הבא"}</span>
       <span className="font-serif text-lg font-bold text-ivory transition-colors group-hover:text-accent-soft">
@@ -129,7 +129,7 @@ export default async function CaseStudyPage({
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <span className="rounded-full bg-white/[0.05] px-3 py-1 text-xs text-slatecool">
+              <span className="rounded-full bg-black/[0.05] px-3 py-1 text-xs text-slatecool">
                 {project.sector}
               </span>
               <a
@@ -161,7 +161,7 @@ export default async function CaseStudyPage({
                 {project.gallery.map((image) => (
                   <div
                     key={image.url}
-                    className="overflow-hidden rounded-xl border border-white/[0.08] bg-obsidian-800"
+                    className="overflow-hidden rounded-xl border border-black/[0.08] bg-obsidian-800"
                   >
                     <img
                       src={image.url}
@@ -192,7 +192,7 @@ export default async function CaseStudyPage({
                   {project.highlights.map((highlight) => (
                     <li
                       key={highlight}
-                      className="flex items-start gap-3 rounded-xl border border-white/[0.07] bg-obsidian-800 p-4"
+                      className="flex items-start gap-3 rounded-xl border border-black/[0.07] bg-obsidian-800 p-4"
                     >
                       <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-accent/15 text-accent">
                         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden>
@@ -215,7 +215,7 @@ export default async function CaseStudyPage({
                   {project.techStack.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-full border border-white/[0.1] bg-white/[0.03] px-4 py-1.5 text-sm text-ivory"
+                      className="rounded-full border border-black/[0.1] bg-black/[0.03] px-4 py-1.5 text-sm text-ivory"
                       dir="ltr"
                     >
                       {tech}
@@ -234,7 +234,7 @@ export default async function CaseStudyPage({
           </Reveal>
 
           <Reveal className="mt-14">
-            <div className="flex flex-col items-start gap-4 rounded-2xl border border-white/[0.08] bg-obsidian-800 p-8 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col items-start gap-4 rounded-2xl border border-black/[0.08] bg-obsidian-800 p-8 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h2 className="font-serif text-2xl font-bold">רוצים משהו כזה?</h2>
                 <p className="mt-1 text-sm text-slatecool">נהנדס לכם את הצעד הבא.</p>

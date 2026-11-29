@@ -65,7 +65,7 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
           />
 
           <motion.div
-            className="glass-surface relative my-6 w-full max-w-3xl rounded-2xl border border-white/[0.1] p-6 shadow-card sm:p-8"
+            className="glass-surface relative my-6 w-full max-w-3xl rounded-2xl border border-black/[0.1] p-6 shadow-card sm:p-8"
             initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.98 }}
@@ -89,7 +89,7 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
                 type="button"
                 onClick={onClose}
                 aria-label="סגירה"
-                className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-white/[0.1] text-slatecool transition-colors hover:bg-white/[0.05] hover:text-ivory"
+                className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-black/[0.1] text-slatecool transition-colors hover:bg-black/[0.05] hover:text-ivory"
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
                   <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -144,7 +144,7 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
                   {project.techStack.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-full border border-white/[0.1] bg-white/[0.03] px-3 py-1 text-xs text-ivory"
+                      className="rounded-full border border-black/[0.1] bg-black/[0.03] px-3 py-1 text-xs text-ivory"
                       dir="ltr"
                     >
                       {tech}
@@ -154,7 +154,7 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
               </section>
             </div>
 
-            <div className="mt-8 flex flex-wrap gap-3 border-t border-white/[0.08] pt-6">
+            <div className="mt-8 flex flex-wrap gap-3 border-t border-black/[0.08] pt-6">
               <a
                 href={project.liveUrl}
                 target="_blank"
@@ -169,7 +169,7 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
               <a
                 href="#contact"
                 onClick={onClose}
-                className="inline-flex items-center rounded-xl border border-white/[0.1] px-5 py-3 text-sm font-medium text-ivory transition-colors hover:bg-white/[0.04]"
+                className="inline-flex items-center rounded-xl border border-black/[0.1] px-5 py-3 text-sm font-medium text-ivory transition-colors hover:bg-black/[0.04]"
               >
                 אני רוצה משהו כזה
               </a>

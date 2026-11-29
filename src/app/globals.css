@@ -9,7 +9,7 @@
 
 @layer base {
   * {
-    @apply border-white/[0.08];
+    @apply border-black/[0.08];
   }
 
   html {
@@ -25,8 +25,8 @@
   }
 
   ::selection {
-    background: rgba(124, 92, 255, 0.35);
-    color: #f2f3fb;
+    background: rgba(107, 63, 228, 0.22);
+    color: #1C1B22;
   }
 
   :focus-visible {
@@ -41,15 +41,15 @@
     height: 10px;
   }
   ::-webkit-scrollbar-track {
-    background: #07070f;
+    background: #ECE6DA;
   }
   ::-webkit-scrollbar-thumb {
-    background: #22223f;
+    background: #C9C2B4;
     border-radius: 999px;
-    border: 2px solid #07070f;
+    border: 2px solid #ECE6DA;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #322f58;
+    background: #B2A994;
   }
 }
 
@@ -57,15 +57,15 @@
   .glass-surface {
     background: linear-gradient(
       180deg,
-      rgba(29, 29, 54, 0.72) 0%,
-      rgba(13, 13, 26, 0.74) 100%
+      rgba(255, 255, 255, 0.82) 0%,
+      rgba(246, 243, 236, 0.86) 100%
     );
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
   }
 
   .hairline {
-    @apply border border-white/[0.08];
+    @apply border border-black/[0.08];
   }
 
   .text-balance {
@@ -73,7 +73,7 @@
   }
 
   .accent-gradient-text {
-    background: linear-gradient(110deg, #a594ff 0%, #7c5cff 40%, #38e8d8 100%);
+    background: linear-gradient(110deg, #6B3FE4 0%, #C2136F 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;

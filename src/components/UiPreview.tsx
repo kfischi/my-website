@@ -11,11 +11,11 @@ function MockBrandPortfolio() {
   return (
     <div className="flex h-full flex-col gap-3 p-5">
       <div className="h-2 w-20 rounded-full bg-accent/70" />
-      <div className="h-6 w-3/4 rounded-md bg-white/[0.12]" />
-      <div className="h-6 w-2/3 rounded-md bg-white/[0.08]" />
+      <div className="h-6 w-3/4 rounded-md bg-black/[0.12]" />
+      <div className="h-6 w-2/3 rounded-md bg-black/[0.08]" />
       <div className="mt-auto flex items-center gap-3">
         <div className="h-9 w-28 rounded-lg bg-accent/80" />
-        <div className="h-9 w-24 rounded-lg border border-white/15" />
+        <div className="h-9 w-24 rounded-lg border border-black/15" />
       </div>
     </div>
   );
@@ -27,10 +27,10 @@ function MockCatalog() {
       {Array.from({ length: 6 }).map((_, index) => (
         <div
           key={index}
-          className="flex flex-col gap-1.5 rounded-lg border border-white/[0.06] bg-white/[0.03] p-2"
+          className="flex flex-col gap-1.5 rounded-lg border border-black/[0.06] bg-black/[0.03] p-2"
         >
-          <div className="aspect-square w-full rounded-md bg-white/[0.07]" />
-          <div className="h-1.5 w-3/4 rounded-full bg-white/[0.12]" />
+          <div className="aspect-square w-full rounded-md bg-black/[0.07]" />
+          <div className="h-1.5 w-3/4 rounded-full bg-black/[0.12]" />
           <div className="h-1.5 w-1/2 rounded-full bg-accent/50" />
         </div>
       ))}
@@ -42,13 +42,13 @@ function MockLanding() {
   return (
     <div className="flex h-full flex-col gap-3 p-5">
       <div className="mx-auto h-2 w-16 rounded-full bg-accent/70" />
-      <div className="mx-auto h-5 w-2/3 rounded-md bg-white/[0.12]" />
+      <div className="mx-auto h-5 w-2/3 rounded-md bg-black/[0.12]" />
       <div className="mx-auto h-9 w-32 rounded-lg bg-accent/80" />
       <div className="mt-auto grid grid-cols-3 gap-2">
         {Array.from({ length: 3 }).map((_, index) => (
           <div
             key={index}
-            className="h-12 rounded-lg border border-white/[0.06] bg-white/[0.03]"
+            className="h-12 rounded-lg border border-black/[0.06] bg-black/[0.03]"
           />
         ))}
       </div>
@@ -73,10 +73,10 @@ function MockAutomation() {
             className={`${bubble.w} rounded-2xl px-3 py-2 ${
               bubble.me
                 ? "bg-accent/20 ring-1 ring-accent/30"
-                : "bg-white/[0.06]"
+                : "bg-black/[0.06]"
             }`}
           >
-            <div className="h-1.5 w-full rounded-full bg-white/20" />
+            <div className="h-1.5 w-full rounded-full bg-black/20" />
           </div>
         </div>
       ))}

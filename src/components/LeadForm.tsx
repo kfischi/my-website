@@ -34,7 +34,7 @@ const EMPTY: FormState = {
 };
 
 const FIELD_CLASS =
-  "w-full rounded-xl border border-white/[0.1] bg-obsidian-700/60 px-4 py-3 text-sm text-ivory placeholder:text-slatecool/60 transition-colors focus:border-accent/50 focus:outline-none";
+  "w-full rounded-xl border border-black/[0.1] bg-obsidian-700/60 px-4 py-3 text-sm text-ivory placeholder:text-slatecool transition-colors focus:border-accent/50 focus:outline-none";
 
 export function LeadForm() {
   const [form, setForm] = useState<FormState>(EMPTY);
@@ -124,7 +124,7 @@ export function LeadForm() {
   return (
     <section id="contact" className="scroll-mt-24 px-4 py-20 sm:py-28">
       <div className="mx-auto max-w-5xl">
-        <div className="grid gap-10 rounded-3xl border border-white/[0.08] bg-obsidian-800 p-6 shadow-card sm:p-10 lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="grid gap-10 rounded-3xl border border-black/[0.08] bg-obsidian-800 p-6 shadow-card sm:p-10 lg:grid-cols-[0.9fr_1.1fr]">
           <Reveal>
             <span className="section-eyebrow mb-4">דברו איתנו</span>
             <h2 className="text-balance font-serif text-3xl font-bold leading-tight sm:text-4xl">
@@ -190,7 +190,7 @@ export function LeadForm() {
 
               <div>
                 <label htmlFor="email" className="mb-1.5 block text-xs font-medium text-slatecool">
-                  אימייל <span className="text-slatecool/60">(לא חובה)</span>
+                  אימייל <span className="text-slatecool">(לא חובה)</span>
                 </label>
                 <input
                   id="email"
@@ -228,7 +228,7 @@ export function LeadForm() {
 
               <div>
                 <label htmlFor="budgetTier" className="mb-1.5 block text-xs font-medium text-slatecool">
-                  טווח תקציב <span className="text-slatecool/60">(לא חובה)</span>
+                  טווח תקציב <span className="text-slatecool">(לא חובה)</span>
                 </label>
                 <select
                   id="budgetTier"
@@ -287,7 +287,7 @@ export function LeadForm() {
                     className={`rounded-xl px-4 py-3 text-sm ${
                       status === "success"
                         ? "border border-accent/25 bg-accent/10 text-accent-soft"
-                        : "border border-white/[0.1] bg-white/[0.03] text-slatecool"
+                        : "border border-black/[0.1] bg-black/[0.03] text-slatecool"
                     }`}
                   >
                     {feedback}

@@ -64,7 +64,7 @@ export function Services() {
         <div className="mt-10 grid gap-4 lg:grid-cols-3">
           {SERVICE_CARDS.map((service, index) => (
             <Reveal key={service.title} delay={index * 0.07} className={cn("h-full", service.span)}>
-              <div className="group flex h-full flex-col rounded-2xl border border-white/[0.08] bg-obsidian-800 p-7 transition-colors hover:border-accent/25">
+              <div className="group flex h-full flex-col rounded-2xl border border-black/[0.08] bg-obsidian-800 p-7 transition-colors hover:border-accent/25">
                 <span className="mb-5 inline-grid h-12 w-12 place-items-center rounded-xl bg-accent/12 text-accent">
                   {service.icon}
                 </span>
@@ -74,7 +74,7 @@ export function Services() {
                   {service.points.map((point) => (
                     <li
                       key={point}
-                      className="rounded-md border border-white/[0.07] bg-white/[0.02] px-2.5 py-1 text-[11px] text-slatecool"
+                      className="rounded-md border border-black/[0.07] bg-black/[0.02] px-2.5 py-1 text-[11px] text-slatecool"
                     >
                       {point}
                     </li>

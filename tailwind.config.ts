@@ -9,20 +9,20 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Deep cool "ink" canvas with a faint violet undertone.
+        // Warm cream canvas with white card surfaces (light theme).
         obsidian: {
-          DEFAULT: "#07070F",
-          800: "#0D0D1A",
-          700: "#141427",
-          600: "#1D1D36",
+          DEFAULT: "#F6F3EC",
+          800: "#FFFFFF",
+          700: "#EFEADF",
+          600: "#E5DFD2",
         },
-        ivory: "#F6F7FC",
-        slatecool: "#BFC5DE",
-        // Electric violet accent.
+        ivory: "#1C1B22",
+        slatecool: "#5C5B66",
+        // Electric violet accent (deepened for contrast on light).
         accent: {
-          DEFAULT: "#7C5CFF",
-          soft: "#A594FF",
-          deep: "#5B3EE8",
+          DEFAULT: "#6B3FE4",
+          soft: "#8A6CFF",
+          deep: "#5428E0",
         },
         // Cyan secondary.
         cyan: {
@@ -38,19 +38,18 @@ const config: Config = {
         display: ["var(--font-space)", "var(--font-rubik)", "sans-serif"],
       },
       boxShadow: {
-        glow: "0 0 0 1px rgba(124,92,255,0.22), 0 24px 70px -22px rgba(124,92,255,0.45)",
+        glow: "0 0 0 1px rgba(107,63,228,0.14), 0 24px 60px -26px rgba(107,63,228,0.4)",
         "glow-cyan": "0 0 0 1px rgba(56,232,216,0.2), 0 24px 70px -24px rgba(56,232,216,0.35)",
-        card: "0 1px 0 0 rgba(255,255,255,0.05) inset, 0 34px 90px -46px rgba(0,0,0,0.85)",
+        card: "0 1px 0 0 rgba(255,255,255,0.6) inset, 0 24px 60px -34px rgba(28,27,34,0.28)",
       },
       backgroundImage: {
-        "accent-gradient": "linear-gradient(110deg, #A594FF 0%, #7C5CFF 42%, #38E8D8 100%)",
-        // Readable button fill — violet → deep violet keeps white text legible
-        // (the violet→cyan brand gradient is reserved for display text/accents).
-        "accent-button": "linear-gradient(135deg, #7C5CFF 0%, #5B3EE8 100%)",
+        // violet → fuchsia reads cleanly on the cream canvas
+        "accent-gradient": "linear-gradient(110deg, #6B3FE4 0%, #C2136F 100%)",
+        "accent-button": "linear-gradient(135deg, #7C3FEC 0%, #5428E0 100%)",
         "radial-spotlight":
-          "radial-gradient(55% 45% at 50% 0%, rgba(124,92,255,0.18) 0%, rgba(56,232,216,0.06) 40%, transparent 72%)",
+          "radial-gradient(55% 45% at 50% 0%, rgba(107,63,228,0.14) 0%, rgba(194,19,111,0.05) 40%, transparent 72%)",
         "grid-faint":
-          "linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px)",
+          "linear-gradient(to right, rgba(0,0,0,0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.035) 1px, transparent 1px)",
       },
       keyframes: {
         "fade-up": {

@@ -13,15 +13,15 @@ export function BrowserFrame({ host, children, className }: BrowserFrameProps) {
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-xl border border-white/[0.08] bg-obsidian-800 shadow-card",
+        "overflow-hidden rounded-xl border border-black/[0.08] bg-obsidian-800 shadow-card",
         className,
       )}
     >
-      <div className="flex items-center gap-3 border-b border-white/[0.06] bg-obsidian-700/60 px-4 py-2.5">
+      <div className="flex items-center gap-3 border-b border-black/[0.06] bg-obsidian-700/60 px-4 py-2.5">
         <div className="flex items-center gap-1.5" aria-hidden>
-          <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-          <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-          <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+          <span className="h-2.5 w-2.5 rounded-full bg-black/15" />
+          <span className="h-2.5 w-2.5 rounded-full bg-black/15" />
+          <span className="h-2.5 w-2.5 rounded-full bg-black/15" />
         </div>
         <div
           className="mx-auto flex max-w-[70%] flex-1 items-center justify-center gap-2 truncate rounded-md bg-obsidian/70 px-3 py-1 text-[11px] text-slatecool"

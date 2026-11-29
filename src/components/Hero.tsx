@@ -56,7 +56,7 @@ export function Hero() {
 
       <div className="relative z-10 mx-auto max-w-5xl text-center">
         {/* the explainer film — the hero, on top */}
-        <div className="group relative mx-auto overflow-hidden rounded-2xl border border-white/[0.1] bg-obsidian-800 shadow-glow">
+        <div className="group relative mx-auto overflow-hidden rounded-2xl border border-black/[0.1] bg-obsidian-800 shadow-glow">
           <div className="relative aspect-video w-full">
             <video
               ref={videoRef}
@@ -98,7 +98,7 @@ export function Hero() {
               onClick={toggleSound}
               aria-label={muted ? "הפעלת סאונד" : "סאונד פעיל — להשתקה"}
               aria-pressed={!muted}
-              className="absolute bottom-4 start-4 z-10 inline-flex items-center gap-2 rounded-full border border-white/15 bg-obsidian/70 px-4 py-2 text-sm font-medium text-ivory backdrop-blur transition-colors hover:bg-obsidian/90"
+              className="absolute bottom-4 start-4 z-10 inline-flex items-center gap-2 rounded-full border border-black/15 bg-obsidian/70 px-4 py-2 text-sm font-medium text-ivory backdrop-blur transition-colors hover:bg-obsidian/90"
             >
               {muted ? (
                 <>
@@ -142,7 +142,7 @@ export function Hero() {
           </Magnetic>
           <Link
             href="/work"
-            className="rounded-xl border border-white/15 bg-white/[0.05] px-7 py-3.5 text-sm font-medium text-ivory backdrop-blur transition-colors hover:bg-white/[0.1]"
+            className="rounded-xl border border-black/15 bg-black/[0.05] px-7 py-3.5 text-sm font-medium text-ivory backdrop-blur transition-colors hover:bg-black/[0.1]"
           >
             לעבודות שלנו
           </Link>
