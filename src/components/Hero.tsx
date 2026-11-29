@@ -48,15 +48,18 @@ export function Hero() {
       id="top"
       className="relative w-full overflow-hidden bg-obsidian px-4 pb-16 pt-28 sm:pb-20 sm:pt-32"
     >
-      {/* ambient brand glow */}
+      {/* animated brand aurora — violet + cyan drifting fields */}
+      <div className="aurora" aria-hidden />
+      {/* a warm fuchsia core, so the top carries all three brand colours */}
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-[70%] bg-[radial-gradient(90%_70%_at_50%_0%,rgba(124,63,236,0.22),transparent_70%)]"
+        className="pointer-events-none absolute left-1/2 top-16 z-0 h-72 w-72 -translate-x-1/2 rounded-full bg-[#C2136F]/30 blur-[90px] sm:h-96 sm:w-96"
         aria-hidden
       />
 
       <div className="relative z-10 mx-auto max-w-5xl text-center">
-        {/* the explainer film — the hero, on top */}
-        <div className="group relative mx-auto overflow-hidden rounded-2xl border border-black/[0.1] bg-obsidian-800 shadow-glow">
+        {/* the explainer film — the hero, on top, in a vibrant gradient frame */}
+        <div className="relative mx-auto rounded-[22px] bg-accent-gradient p-[2.5px] shadow-glow">
+          <div className="group relative overflow-hidden rounded-[20px] bg-obsidian-800">
           <div className="relative aspect-video w-full">
             <video
               ref={videoRef}
@@ -119,6 +122,7 @@ export function Hero() {
                 </>
               )}
             </button>
+          </div>
           </div>
         </div>
 

@@ -48,7 +48,14 @@ const SERVICE_UI: readonly { span: string; icon: React.ReactElement }[] = [
   },
 ];
 
-const SERVICE_CARDS = SERVICES.map((service, i) => ({ ...service, ...SERVICE_UI[i] }));
+/** Vibrant tile colour per card, cycling the brand palette. */
+const TILE_CLASSES = ["tile-violet", "tile-cyan", "tile-fuchsia", "tile-violet"] as const;
+
+const SERVICE_CARDS = SERVICES.map((service, i) => ({
+  ...service,
+  ...SERVICE_UI[i],
+  tile: TILE_CLASSES[i % TILE_CLASSES.length],
+}));
 
 export function Services() {
   return (
@@ -64,8 +71,8 @@ export function Services() {
         <div className="mt-10 grid gap-4 lg:grid-cols-3">
           {SERVICE_CARDS.map((service, index) => (
             <Reveal key={service.title} delay={index * 0.07} className={cn("h-full", service.span)}>
-              <div className="group flex h-full flex-col rounded-2xl border border-accent/35 bg-obsidian-800 p-7 transition-colors hover:border-accent/25">
-                <span className="mb-5 inline-grid h-12 w-12 place-items-center rounded-xl bg-accent/12 text-accent">
+              <div className="group flex h-full flex-col rounded-2xl border border-accent/35 bg-obsidian-800 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-glow">
+                <span className={cn("mb-5 inline-grid h-12 w-12 place-items-center rounded-xl shadow-glow", service.tile)}>
                   {service.icon}
                 </span>
                 <h3 className="text-lg font-semibold text-ivory">{service.title}</h3>

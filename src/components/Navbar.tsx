@@ -62,12 +62,12 @@ export function Navbar() {
         )}
       >
         <Link href="/" className="group flex items-center gap-2.5" aria-label="Multi Studio">
-          <span className="relative grid h-10 w-10 place-items-center">
+          <span className="logo-ring h-10 w-10">
             <img
               src="/logo-mark.png"
               alt=""
               aria-hidden="true"
-              className="h-10 w-10 object-contain transition-transform duration-300 group-hover:scale-105"
+              className="h-[34px] w-[34px] object-contain transition-transform duration-300 group-hover:scale-105"
             />
           </span>
           <span dir="ltr" className="font-display text-[16px] font-semibold tracking-tight">
