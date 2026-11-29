@@ -14,7 +14,7 @@ export function Testimonials({ items }: { readonly items: readonly Testimonial[]
       <div className="mx-auto max-w-6xl">
         <Reveal>
           <span className="section-eyebrow mb-4">מה אומרים עלינו</span>
-          <h2 className="max-w-2xl text-balance font-serif text-3xl font-bold leading-tight sm:text-4xl">
+          <h2 className="max-w-2xl text-balance font-serif text-3xl font-extrabold leading-tight sm:text-4xl">
             תוצאות מדברות. וגם הלקוחות.
           </h2>
         </Reveal>
@@ -22,7 +22,7 @@ export function Testimonials({ items }: { readonly items: readonly Testimonial[]
         <div className="mt-12 grid gap-5 md:grid-cols-3">
           {items.map((item, index) => (
             <Reveal key={item._id} delay={index * 0.08} className="h-full">
-              <figure className="flex h-full flex-col rounded-2xl border border-black/[0.08] bg-obsidian-800 p-7">
+              <figure className="flex h-full flex-col rounded-2xl border border-accent/35 bg-obsidian-800 p-7">
                 <svg
                   width="30"
                   height="30"
@@ -42,7 +42,7 @@ export function Testimonials({ items }: { readonly items: readonly Testimonial[]
                 <blockquote className="flex-1 text-[15px] leading-relaxed text-ivory">
                   {item.quote}
                 </blockquote>
-                <figcaption className="mt-6 border-t border-black/[0.06] pt-5">
+                <figcaption className="mt-6 border-t border-accent/25 pt-5">
                   <div className="font-semibold text-ivory">{item.author}</div>
                   <div className="mt-0.5 text-xs text-slatecool">{item.role}</div>
                   {item.projectSlug && (

@@ -8,16 +8,16 @@ export function Process() {
       <div className="mx-auto max-w-6xl">
         <Reveal>
           <span className="section-eyebrow mb-4">איך זה עובד</span>
-          <h2 className="max-w-2xl text-balance font-serif text-3xl font-bold leading-tight sm:text-4xl">
+          <h2 className="max-w-2xl text-balance font-serif text-3xl font-extrabold leading-tight sm:text-4xl">
             פשוט, שקוף, ובלי הפתעות.
           </h2>
         </Reveal>
 
-        <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-black/[0.08] bg-black/[0.04] sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-accent/35 bg-accent/25 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((step, index) => (
             <Reveal key={step.n} delay={index * 0.08}>
               <div className="h-full bg-obsidian-800 p-7">
-                <span className="font-serif text-3xl font-bold text-accent/30">{step.n}</span>
+                <span className="font-serif text-3xl font-extrabold text-accent/30">{step.n}</span>
                 <h3 className="mt-4 text-base font-semibold text-ivory">{step.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slatecool">{step.body}</p>
               </div>

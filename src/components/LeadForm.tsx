@@ -124,10 +124,10 @@ export function LeadForm() {
   return (
     <section id="contact" className="scroll-mt-24 px-4 py-20 sm:py-28">
       <div className="mx-auto max-w-5xl">
-        <div className="grid gap-10 rounded-3xl border border-black/[0.08] bg-obsidian-800 p-6 shadow-card sm:p-10 lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="grid gap-10 rounded-3xl border border-accent/35 bg-obsidian-800 p-6 shadow-card sm:p-10 lg:grid-cols-[0.9fr_1.1fr]">
           <Reveal>
             <span className="section-eyebrow mb-4">דברו איתנו</span>
-            <h2 className="text-balance font-serif text-3xl font-bold leading-tight sm:text-4xl">
+            <h2 className="text-balance font-serif text-3xl font-extrabold leading-tight sm:text-4xl">
               בואו נבנה יחד
               <br />
               <span className="accent-gradient-text">את הצעד הבא שלכם.</span>

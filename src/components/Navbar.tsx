@@ -57,7 +57,7 @@ export function Navbar() {
         className={cn(
           "flex w-full max-w-6xl items-center justify-between rounded-2xl px-4 py-3 transition-all duration-300 sm:px-5",
           scrolled
-            ? "glass-surface border border-black/[0.08] shadow-card"
+            ? "glass-surface border border-accent/35 shadow-card"
             : "border border-transparent",
         )}
       >
@@ -124,7 +124,7 @@ export function Navbar() {
             onClick={() => setOpen((value) => !value)}
             aria-expanded={open}
             aria-label="תפריט"
-            className="grid h-10 w-10 place-items-center rounded-lg border border-black/[0.08] text-ivory md:hidden"
+            className="grid h-10 w-10 place-items-center rounded-lg border border-accent/35 text-ivory md:hidden"
           >
             <span className="sr-only">תפריט</span>
             <div className="flex flex-col gap-1.5">
@@ -142,7 +142,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="glass-surface absolute inset-x-4 top-[72px] rounded-2xl border border-black/[0.08] p-3 shadow-card md:hidden"
+            className="glass-surface absolute inset-x-4 top-[72px] rounded-2xl border border-accent/35 p-3 shadow-card md:hidden"
           >
             <ul className="flex flex-col">
               {LINKS.map((link) => (

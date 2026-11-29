@@ -58,7 +58,7 @@ export function ProofStrip() {
     <section className="px-4 py-16 sm:py-20">
       <div className="mx-auto max-w-6xl">
         <h2 className="sr-only">למה לעבוד עם Multi Studio</h2>
-        <div className="grid gap-px overflow-hidden rounded-2xl border border-black/[0.08] bg-black/[0.04] sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-px overflow-hidden rounded-2xl border border-accent/35 bg-accent/25 sm:grid-cols-2 lg:grid-cols-4">
           {PROOF.map((item, index) => (
             <Reveal key={item.title} delay={index * 0.08}>
               <div className="h-full bg-obsidian-800 p-6 transition-colors hover:bg-obsidian-700/70">

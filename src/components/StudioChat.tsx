@@ -91,7 +91,7 @@ export function StudioChat({ knowledge }: { readonly knowledge: Knowledge }) {
           className="fixed bottom-5 end-5 z-[60] flex h-[560px] max-h-[82vh] w-[min(380px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-black/10 bg-obsidian shadow-card"
         >
           {/* header */}
-          <div className="flex items-center gap-3 border-b border-black/[0.08] bg-obsidian-800 px-4 py-3">
+          <div className="flex items-center gap-3 border-b border-accent/35 bg-obsidian-800 px-4 py-3">
             <img src="/logo-mark.png" alt="" aria-hidden className="h-9 w-9 object-contain" />
             <div className="leading-tight">
               <p dir="ltr" className="text-start font-display text-sm font-semibold text-ivory">Multi Studio</p>
@@ -161,7 +161,7 @@ export function StudioChat({ knowledge }: { readonly knowledge: Knowledge }) {
               e.preventDefault();
               send();
             }}
-            className="flex items-center gap-2 border-t border-black/[0.08] bg-obsidian-800 px-3 py-3"
+            className="flex items-center gap-2 border-t border-accent/35 bg-obsidian-800 px-3 py-3"
           >
             <input
               ref={inputRef}

@@ -66,7 +66,7 @@ function SiblingLink({
   return (
     <Link
       href={`/work/${project.slug}`}
-      className="group flex flex-1 flex-col gap-1 rounded-2xl border border-black/[0.08] bg-obsidian-800 p-5 transition-colors hover:border-accent/30"
+      className="group flex flex-1 flex-col gap-1 rounded-2xl border border-accent/35 bg-obsidian-800 p-5 transition-colors hover:border-accent/30"
     >
       <span className="text-xs text-slatecool">{isPrev ? "הקודם" : "הבא"}</span>
       <span className="font-serif text-lg font-bold text-ivory transition-colors group-hover:text-accent-soft">
@@ -161,7 +161,7 @@ export default async function CaseStudyPage({
                 {project.gallery.map((image) => (
                   <div
                     key={image.url}
-                    className="overflow-hidden rounded-xl border border-black/[0.08] bg-obsidian-800"
+                    className="overflow-hidden rounded-xl border border-accent/35 bg-obsidian-800"
                   >
                     <img
                       src={image.url}
@@ -192,7 +192,7 @@ export default async function CaseStudyPage({
                   {project.highlights.map((highlight) => (
                     <li
                       key={highlight}
-                      className="flex items-start gap-3 rounded-xl border border-black/[0.07] bg-obsidian-800 p-4"
+                      className="flex items-start gap-3 rounded-xl border border-accent/30 bg-obsidian-800 p-4"
                     >
                       <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-accent/15 text-accent">
                         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden>
@@ -234,7 +234,7 @@ export default async function CaseStudyPage({
           </Reveal>
 
           <Reveal className="mt-14">
-            <div className="flex flex-col items-start gap-4 rounded-2xl border border-black/[0.08] bg-obsidian-800 p-8 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col items-start gap-4 rounded-2xl border border-accent/35 bg-obsidian-800 p-8 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h2 className="font-serif text-2xl font-bold">רוצים משהו כזה?</h2>
                 <p className="mt-1 text-sm text-slatecool">נהנדס לכם את הצעד הבא.</p>

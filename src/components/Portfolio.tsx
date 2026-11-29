@@ -34,7 +34,7 @@ function ProjectCard({ project, onOpen }: ProjectCardProps) {
       animate={{ opacity: 1, y: 0 }}
       exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-black/[0.08] bg-obsidian-800 p-3 transition-colors hover:border-accent/30"
+      className="group relative flex flex-col overflow-hidden rounded-2xl border border-accent/35 bg-obsidian-800 p-3 transition-colors hover:border-accent/30"
     >
       <span
         className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 shadow-glow transition-opacity duration-500 group-hover:opacity-100"
@@ -58,7 +58,7 @@ function ProjectCard({ project, onOpen }: ProjectCardProps) {
         <div className="flex items-center gap-2 text-[11px] text-slatecool">
           <span className="rounded-full bg-black/[0.05] px-2 py-0.5">{project.sector}</span>
         </div>
-        <h3 className="mt-2.5 font-serif text-lg font-bold leading-snug text-ivory">
+        <h3 className="mt-2.5 font-serif text-lg font-extrabold leading-snug text-ivory">
           <Link
             href={`/work/${project.slug}`}
             className="transition-colors hover:text-accent-soft"
@@ -74,14 +74,14 @@ function ProjectCard({ project, onOpen }: ProjectCardProps) {
           {project.highlights.slice(0, 2).map((pill) => (
             <span
               key={pill}
-              className="rounded-md border border-black/[0.07] bg-black/[0.02] px-2 py-1 text-[11px] text-slatecool"
+              className="rounded-md border border-accent/30 bg-black/[0.02] px-2 py-1 text-[11px] text-slatecool"
             >
               {pill}
             </span>
           ))}
         </div>
 
-        <div className="mt-5 flex items-center gap-2 border-t border-black/[0.06] pt-4">
+        <div className="mt-5 flex items-center gap-2 border-t border-accent/25 pt-4">
           <button
             type="button"
             onClick={() => onOpen(project)}
@@ -133,7 +133,7 @@ export function Portfolio({ projects, summary = false }: PortfolioProps) {
           <span className="section-eyebrow mb-4">
             {summary ? "עבודות נבחרות" : "העבודות שלנו"}
           </span>
-          <h2 className="max-w-2xl text-balance font-serif text-3xl font-bold leading-tight sm:text-4xl">
+          <h2 className="max-w-2xl text-balance font-serif text-3xl font-extrabold leading-tight sm:text-4xl">
             {summary ? "לא רק יפים — גם עובדים." : "הפרויקטים שבנינו."}
           </h2>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-slatecool">

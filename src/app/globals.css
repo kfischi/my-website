@@ -9,7 +9,7 @@
 
 @layer base {
   * {
-    @apply border-black/[0.08];
+    @apply border-accent/20;
   }
 
   html {
@@ -65,7 +65,7 @@
   }
 
   .hairline {
-    @apply border border-black/[0.08];
+    @apply border border-accent/25;
   }
 
   .text-balance {

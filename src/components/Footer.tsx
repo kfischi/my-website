@@ -11,7 +11,7 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-black/[0.08] px-4 py-12">
+    <footer className="border-t border-accent/35 px-4 py-12">
       <div className="mx-auto flex max-w-6xl flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2.5">
           <span className="grid h-9 w-9 place-items-center rounded-lg bg-accent-button text-white">
@@ -43,7 +43,7 @@ export function Footer() {
         </a>
       </div>
 
-      <div className="mx-auto mt-8 flex max-w-6xl flex-col gap-3 border-t border-black/[0.06] pt-6 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mx-auto mt-8 flex max-w-6xl flex-col gap-3 border-t border-accent/25 pt-6 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs text-slatecool">
           © {year} Multi Studio — כל הזכויות שמורות. נבנה ב-Next.js.
         </p>

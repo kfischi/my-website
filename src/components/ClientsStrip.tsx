@@ -32,7 +32,7 @@ export function ClientsStrip({ clients }: { readonly clients: readonly Client[] 
   const loop = [...clients, ...clients];
 
   return (
-    <section className="border-y border-black/[0.06] py-10" aria-label="לקוחות">
+    <section className="border-y border-accent/25 py-10" aria-label="לקוחות">
       <p className="mb-6 text-center text-xs tracking-[0.2em] text-slatecool uppercase">
         מותגים שכבר עובדים איתנו
       </p>

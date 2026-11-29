@@ -16,7 +16,7 @@ export function Faq() {
       <div className="mx-auto max-w-3xl">
         <Reveal>
           <span className="section-eyebrow mb-4">שאלות נפוצות</span>
-          <h2 className="text-balance font-serif text-3xl font-bold leading-tight sm:text-4xl">
+          <h2 className="text-balance font-serif text-3xl font-extrabold leading-tight sm:text-4xl">
             מה שחשוב לדעת לפני שמתחילים.
           </h2>
         </Reveal>
@@ -26,7 +26,7 @@ export function Faq() {
             const isOpen = open === index;
             return (
               <Reveal key={item.question} delay={index * 0.05}>
-                <div className="overflow-hidden rounded-xl border border-black/[0.08] bg-obsidian-800">
+                <div className="overflow-hidden rounded-xl border border-accent/35 bg-obsidian-800">
                   <h3>
                     <button
                       type="button"

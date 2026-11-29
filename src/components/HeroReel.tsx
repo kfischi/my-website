@@ -11,8 +11,8 @@ export function HeroReel() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <div className="overflow-hidden rounded-xl border border-black/[0.08] bg-obsidian-800 shadow-card">
-      <div className="flex items-center gap-3 border-b border-black/[0.06] bg-obsidian-700/60 px-4 py-2.5">
+    <div className="overflow-hidden rounded-xl border border-accent/35 bg-obsidian-800 shadow-card">
+      <div className="flex items-center gap-3 border-b border-accent/25 bg-obsidian-700/60 px-4 py-2.5">
         <div className="flex items-center gap-1.5" aria-hidden>
           <span className="h-2.5 w-2.5 rounded-full bg-black/15" />
           <span className="h-2.5 w-2.5 rounded-full bg-black/15" />

@@ -78,7 +78,7 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
                 </span>
                 <h2
                   id="case-study-title"
-                  className="font-serif text-2xl font-bold leading-tight sm:text-3xl"
+                  className="font-serif text-2xl font-extrabold leading-tight sm:text-3xl"
                 >
                   {project.title}
                 </h2>
@@ -154,7 +154,7 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
               </section>
             </div>
 
-            <div className="mt-8 flex flex-wrap gap-3 border-t border-black/[0.08] pt-6">
+            <div className="mt-8 flex flex-wrap gap-3 border-t border-accent/35 pt-6">
               <a
                 href={project.liveUrl}
                 target="_blank"

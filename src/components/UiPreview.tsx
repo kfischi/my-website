@@ -27,7 +27,7 @@ function MockCatalog() {
       {Array.from({ length: 6 }).map((_, index) => (
         <div
           key={index}
-          className="flex flex-col gap-1.5 rounded-lg border border-black/[0.06] bg-black/[0.03] p-2"
+          className="flex flex-col gap-1.5 rounded-lg border border-accent/25 bg-black/[0.03] p-2"
         >
           <div className="aspect-square w-full rounded-md bg-black/[0.07]" />
           <div className="h-1.5 w-3/4 rounded-full bg-black/[0.12]" />
@@ -48,7 +48,7 @@ function MockLanding() {
         {Array.from({ length: 3 }).map((_, index) => (
           <div
             key={index}
-            className="h-12 rounded-lg border border-black/[0.06] bg-black/[0.03]"
+            className="h-12 rounded-lg border border-accent/25 bg-black/[0.03]"
           />
         ))}
       </div>
