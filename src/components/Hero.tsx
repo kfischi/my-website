@@ -55,17 +55,8 @@ export function Hero() {
       />
 
       <div className="relative z-10 mx-auto max-w-5xl text-center">
-        <h1 className="mx-auto max-w-3xl text-balance text-3xl font-extrabold leading-[1.1] tracking-[-0.02em] sm:text-5xl lg:text-6xl">
-          נוכחות דיגיטלית{" "}
-          <span className="accent-gradient-text">שעובדת בשבילך</span>
-        </h1>
-        <p className="mx-auto mt-5 max-w-xl text-balance text-base font-medium leading-relaxed text-ivory/85 sm:text-lg">
-          אתרים חיים, דפי נחיתה ובוטים חכמים — שמביאים את האנשים הנכונים, בונים
-          אמון, והופכים מבקרים לפניות.
-        </p>
-
-        {/* the explainer film — the hero */}
-        <div className="group relative mx-auto mt-10 overflow-hidden rounded-2xl border border-white/[0.1] bg-obsidian-800 shadow-glow">
+        {/* the explainer film — the hero, on top */}
+        <div className="group relative mx-auto overflow-hidden rounded-2xl border border-white/[0.1] bg-obsidian-800 shadow-glow">
           <div className="relative aspect-video w-full">
             <video
               ref={videoRef}
@@ -130,6 +121,15 @@ export function Hero() {
             </button>
           </div>
         </div>
+
+        <h1 className="mx-auto mt-10 max-w-3xl text-balance text-3xl font-extrabold leading-[1.1] tracking-[-0.02em] sm:text-5xl lg:text-6xl">
+          נוכחות דיגיטלית{" "}
+          <span className="accent-gradient-text">שעובדת בשבילך</span>
+        </h1>
+        <p className="mx-auto mt-5 max-w-xl text-balance text-base font-medium leading-relaxed text-ivory/85 sm:text-lg">
+          אתרים חיים, דפי נחיתה ובוטים חכמים — שמביאים את האנשים הנכונים, בונים
+          אמון, והופכים מבקרים לפניות.
+        </p>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Magnetic>
