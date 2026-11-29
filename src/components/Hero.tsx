@@ -17,23 +17,34 @@ export function Hero() {
   return (
     <section id="top" className="relative min-h-[100svh] w-full overflow-hidden bg-obsidian">
       {reduceMotion ? (
-        <img
-          src="/hero-reel-poster.jpg"
-          alt="עבודות נבחרות של Multibrawn — אתרים חיים וצ'אטבוטים"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
+        <>
+          {/* portrait poster on phones, landscape on larger screens */}
+          <img
+            src="/hero-reel-9x16-poster.jpg"
+            alt="עבודות נבחרות של Multibrawn — אתרים חיים וצ'אטבוטים"
+            className="absolute inset-0 h-full w-full object-cover sm:hidden"
+          />
+          <img
+            src="/hero-reel-poster.jpg"
+            alt="עבודות נבחרות של Multibrawn — אתרים חיים וצ'אטבוטים"
+            className="absolute inset-0 hidden h-full w-full object-cover sm:block"
+          />
+        </>
       ) : (
         <video
+          key="hero-reel"
           className="absolute inset-0 h-full w-full object-cover"
-          src="/hero-reel.mp4"
-          poster="/hero-reel-poster.jpg"
           autoPlay
           muted
           loop
           playsInline
           preload="metadata"
           aria-hidden
-        />
+        >
+          {/* phones get a purpose-framed 9:16 cut; larger screens get the 16:9 reel */}
+          <source media="(max-width: 639px)" src="/hero-reel-9x16.mp4" type="video/mp4" />
+          <source src="/hero-reel.mp4" type="video/mp4" />
+        </video>
       )}
 
       {/* legibility scrims */}
