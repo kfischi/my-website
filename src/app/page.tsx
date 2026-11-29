@@ -1,4 +1,5 @@
 import { ClientsStrip } from "@/components/ClientsStrip";
+import { Explainer } from "@/components/Explainer";
 import { Faq } from "@/components/Faq";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
@@ -66,6 +67,7 @@ export default async function HomePage() {
         {heroProject && <Hero />}
         <ProofStrip />
         <ClientsStrip clients={clients} />
+        <Explainer />
         <Portfolio projects={projects} summary />
         <Services />
         <Process />
