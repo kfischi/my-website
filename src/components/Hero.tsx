@@ -22,7 +22,11 @@ export function Hero() {
   const [media, setMedia] = useState(DESKTOP);
 
   useEffect(() => {
-    const mq = window.matchMedia("(max-width: 640px)");
+    // Choose by the screen's shape, not its width: a portrait screen (phones)
+    // gets the 9:16 film, a landscape screen (desktop/TV) gets the 16:9 film —
+    // so a wide screen never shows the vertical cut, and a tall one never shows
+    // the horizontal one.
+    const mq = window.matchMedia("(max-aspect-ratio: 1/1)");
     const apply = () => setMedia(mq.matches ? MOBILE : DESKTOP);
     apply();
     mq.addEventListener("change", apply);
