@@ -70,7 +70,13 @@ export function Navbar() {
               className="h-[34px] w-[34px] object-contain transition-transform duration-300 group-hover:scale-105"
             />
           </span>
-          <span dir="ltr" className="font-display text-[16px] font-semibold tracking-tight">
+          <span
+            dir="ltr"
+            className={cn(
+              "font-display text-[16px] font-semibold tracking-tight transition-colors",
+              scrolled ? "text-ivory" : "text-white",
+            )}
+          >
             Multi&nbsp;Studio
           </span>
         </Link>
@@ -82,8 +88,14 @@ export function Navbar() {
                 href={link.href}
                 aria-current={active === link.id ? "true" : undefined}
                 className={cn(
-                  "relative rounded-lg px-3.5 py-2 text-sm transition-colors hover:text-ivory",
-                  active === link.id ? "text-ivory" : "text-slatecool",
+                  "relative rounded-lg px-3.5 py-2 text-sm transition-colors",
+                  scrolled
+                    ? active === link.id
+                      ? "text-ivory"
+                      : "text-slatecool hover:text-ivory"
+                    : active === link.id
+                      ? "text-white"
+                      : "text-white/75 hover:text-white",
                 )}
               >
                 {link.label}
@@ -113,12 +125,15 @@ export function Navbar() {
             onClick={() => setOpen((value) => !value)}
             aria-expanded={open}
             aria-label="תפריט"
-            className="grid h-10 w-10 place-items-center rounded-lg border border-accent/35 text-ivory md:hidden"
+            className={cn(
+              "grid h-10 w-10 place-items-center rounded-lg border md:hidden",
+              scrolled ? "border-accent/35 text-ivory" : "border-white/30 text-white",
+            )}
           >
             <span className="sr-only">תפריט</span>
             <div className="flex flex-col gap-1.5">
-              <span className="h-0.5 w-5 bg-ivory" />
-              <span className="h-0.5 w-5 bg-ivory" />
+              <span className={cn("h-0.5 w-5", scrolled ? "bg-ivory" : "bg-white")} />
+              <span className={cn("h-0.5 w-5", scrolled ? "bg-ivory" : "bg-white")} />
             </div>
           </button>
         </div>
