@@ -46,17 +46,10 @@ export function Hero() {
       id="top"
       className="relative flex h-[100svh] min-h-[620px] w-full flex-col overflow-hidden bg-[#05050b]"
     >
-      {/* blurred fill so the film is edge-to-edge with no crop on any screen */}
-      <div
-        className="absolute inset-0 scale-110 bg-cover bg-center opacity-55 blur-2xl"
-        style={{ backgroundImage: "url('/explainer-poster.jpg')" }}
-        aria-hidden
-      />
-
-      {/* the explainer film — full-bleed, contained so captions never crop */}
+      {/* the explainer film — full-bleed, covering the whole screen (desktop + mobile) */}
       <video
         ref={videoRef}
-        className="absolute inset-0 h-full w-full object-contain"
+        className="absolute inset-0 h-full w-full object-cover"
         src="/explainer.mp4"
         poster="/explainer-poster.jpg"
         autoPlay={!reduceMotion}

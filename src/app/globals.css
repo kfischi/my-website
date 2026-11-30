@@ -92,29 +92,34 @@
     box-shadow: 0 0 0 3px rgba(107, 63, 228, 0.12);
   }
 
-  /* Rotating conic ring around the brand logo mark. */
+  /* 3D rotating ring around the brand logo mark — a tilted halo that orbits. */
   .logo-ring {
     position: relative;
     display: inline-grid;
     place-items: center;
     border-radius: 9999px;
+    perspective: 220px;
+    transform-style: preserve-3d;
   }
-  .logo-ring::before {
+  .logo-ring::before,
+  .logo-ring::after {
     content: "";
     position: absolute;
-    inset: -5px;
+    inset: -6px;
     border-radius: 9999px;
-    background: conic-gradient(
-      from 0deg,
-      #6B3FE4,
-      #C2136F,
-      #38E8D8,
-      #6B3FE4
-    );
     -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px));
     mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px));
-    animation: spin 5.5s linear infinite;
+    animation: ring3d 4.5s linear infinite;
     z-index: 0;
+  }
+  .logo-ring::before {
+    background: conic-gradient(from 0deg, #6B3FE4, #C2136F, #38E8D8, #6B3FE4);
+  }
+  /* a bright highlight segment, half a turn out of phase, to read as 3D depth */
+  .logo-ring::after {
+    background: conic-gradient(from 90deg, transparent 0deg, #FF2D9B 40deg, transparent 90deg);
+    animation-delay: -2.25s;
+    filter: drop-shadow(0 0 4px rgba(255, 45, 155, 0.6));
   }
   .logo-ring > * {
     position: relative;
@@ -171,6 +176,16 @@
 @keyframes spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+/* tilted 3D halo that orbits around the logo mark */
+@keyframes ring3d {
+  from {
+    transform: rotateX(62deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(62deg) rotateZ(360deg);
   }
 }
 
