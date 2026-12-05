@@ -82,6 +82,63 @@
   .section-eyebrow {
     @apply inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-accent-soft uppercase;
   }
+  /* a little gradient dot before each eyebrow for life */
+  .section-eyebrow::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #6B3FE4, #C2136F);
+    box-shadow: 0 0 0 3px rgba(107, 63, 228, 0.12);
+  }
+
+  /* 3D rotating ring around the brand logo mark — a tilted halo that orbits. */
+  .logo-ring {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    border-radius: 9999px;
+    perspective: 220px;
+    transform-style: preserve-3d;
+  }
+  .logo-ring::before,
+  .logo-ring::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 9999px;
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px));
+    animation: ring3d 4.5s linear infinite;
+    z-index: 0;
+  }
+  .logo-ring::before {
+    background: conic-gradient(from 0deg, #6B3FE4, #C2136F, #38E8D8, #6B3FE4);
+  }
+  /* a bright highlight segment, half a turn out of phase, to read as 3D depth */
+  .logo-ring::after {
+    background: conic-gradient(from 90deg, transparent 0deg, #FF2D9B 40deg, transparent 90deg);
+    animation-delay: -2.25s;
+    filter: drop-shadow(0 0 4px rgba(255, 45, 155, 0.6));
+  }
+  .logo-ring > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Gradient icon tiles — vibrant chips for section icons. */
+  .tile-violet {
+    background: linear-gradient(135deg, #7C3FEC, #5428E0);
+    color: #fff;
+  }
+  .tile-fuchsia {
+    background: linear-gradient(135deg, #9A2BE0, #C2136F);
+    color: #fff;
+  }
+  .tile-cyan {
+    background: linear-gradient(135deg, #15C3B6, #38E8D8);
+    color: #06201e;
+  }
 
   /* Animated aurora backdrop — two blurred colour fields that drift. */
   .aurora {
@@ -113,6 +170,22 @@
     inset-inline-end: -6rem;
     background: radial-gradient(circle, rgba(56, 232, 216, 0.4), transparent 62%);
     animation: aurora-two 22s ease-in-out infinite;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* tilted 3D halo that orbits around the logo mark */
+@keyframes ring3d {
+  from {
+    transform: rotateX(62deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(62deg) rotateZ(360deg);
   }
 }
 

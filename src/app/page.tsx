@@ -2,6 +2,7 @@ import { ClientsStrip } from "@/components/ClientsStrip";
 import { Faq } from "@/components/Faq";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
+import { Intro } from "@/components/Intro";
 import { JsonLd } from "@/components/JsonLd";
 import { LeadForm } from "@/components/LeadForm";
 import { Navbar } from "@/components/Navbar";
@@ -62,6 +63,7 @@ export default async function HomePage() {
       <Navbar />
       <main id="content">
         <Hero />
+        <Intro />
         <ProofStrip />
         <ClientsStrip clients={clients} />
         <Portfolio projects={projects} summary />

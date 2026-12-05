@@ -76,8 +76,8 @@ export function StudioChat({ knowledge }: { readonly knowledge: Knowledge }) {
             className="group flex items-center gap-2.5 rounded-full border border-black/10 bg-obsidian/90 py-2 pe-2 ps-4 shadow-card backdrop-blur transition-transform hover:scale-[1.03]"
           >
             <span className="text-sm font-semibold text-ivory">שאלו אותנו</span>
-            <span className="grid h-10 w-10 place-items-center overflow-visible">
-              <img src="/logo-mark.png" alt="" aria-hidden className="h-10 w-10 object-contain" />
+            <span className="logo-ring h-10 w-10">
+              <img src="/logo-mark.png" alt="" aria-hidden className="h-[34px] w-[34px] object-contain" />
             </span>
           </button>
         </div>

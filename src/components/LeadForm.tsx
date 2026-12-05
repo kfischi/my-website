@@ -22,6 +22,8 @@ interface FormState {
   serviceType: ServiceType | "";
   budgetTier: BudgetTier | "";
   message: string;
+  /** Honeypot — real people never see or fill this; bots do. */
+  company: string;
 }
 
 const EMPTY: FormState = {
@@ -31,6 +33,7 @@ const EMPTY: FormState = {
   serviceType: "",
   budgetTier: "",
   message: "",
+  company: "",
 };
 
 const FIELD_CLASS =
@@ -100,6 +103,7 @@ export function LeadForm() {
           serviceType: form.serviceType,
           budgetTier: form.budgetTier || null,
           message: form.message,
+          company: form.company,
           sourcePage: "multibrawn-portfolio",
         }),
       });
@@ -122,9 +126,11 @@ export function LeadForm() {
   }
 
   return (
-    <section id="contact" className="scroll-mt-24 px-4 py-20 sm:py-28">
-      <div className="mx-auto max-w-5xl">
-        <div className="grid gap-10 rounded-3xl border border-accent/35 bg-obsidian-800 p-6 shadow-card sm:p-10 lg:grid-cols-[0.9fr_1.1fr]">
+    <section id="contact" className="relative scroll-mt-24 overflow-hidden px-4 py-20 sm:py-28">
+      {/* colourful glow behind the contact card */}
+      <div className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-[26rem] w-[44rem] max-w-[90%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(60%_60%_at_50%_50%,rgba(107,63,228,0.2),rgba(194,19,111,0.14)_45%,transparent_72%)] blur-2xl" aria-hidden />
+      <div className="relative z-10 mx-auto max-w-5xl rounded-3xl bg-accent-gradient p-[2px] shadow-card">
+        <div className="grid gap-10 rounded-[22px] bg-obsidian-800 p-6 sm:p-10 lg:grid-cols-[0.9fr_1.1fr]">
           <Reveal>
             <span className="section-eyebrow mb-4">דברו איתנו</span>
             <h2 className="text-balance font-serif text-3xl font-extrabold leading-tight sm:text-4xl">
@@ -259,6 +265,19 @@ export function LeadForm() {
                   aria-invalid={Boolean(errors.message)}
                 />
                 {errors.message && <p className="mt-1 text-xs text-accent-soft">{errors.message}</p>}
+              </div>
+
+              {/* Honeypot: off-screen, hidden from AT and keyboard. Bots fill it; people don't. */}
+              <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden" tabIndex={-1}>
+                <label htmlFor="company">אל תמלאו שדה זה</label>
+                <input
+                  id="company"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={form.company}
+                  onChange={(e) => update("company", e.target.value)}
+                />
               </div>
 
               <button

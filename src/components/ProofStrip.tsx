@@ -53,16 +53,18 @@ const PROOF: readonly ProofItem[] = [
   },
 ];
 
+const TILE_CLASSES = ["tile-violet", "tile-fuchsia", "tile-cyan", "tile-violet"] as const;
+
 export function ProofStrip() {
   return (
     <section className="px-4 py-16 sm:py-20">
       <div className="mx-auto max-w-6xl">
         <h2 className="sr-only">למה לעבוד עם Multi Studio</h2>
-        <div className="grid gap-px overflow-hidden rounded-2xl border border-accent/35 bg-accent/25 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-px overflow-hidden rounded-2xl border border-accent/35 bg-gradient-to-br from-accent/40 via-[#C2136F]/30 to-cyan/40 sm:grid-cols-2 lg:grid-cols-4">
           {PROOF.map((item, index) => (
             <Reveal key={item.title} delay={index * 0.08}>
               <div className="h-full bg-obsidian-800 p-6 transition-colors hover:bg-obsidian-700/70">
-                <span className="mb-4 inline-grid h-11 w-11 place-items-center rounded-xl bg-accent/12 text-accent">
+                <span className={`mb-4 inline-grid h-11 w-11 place-items-center rounded-xl shadow-glow ${TILE_CLASSES[index % TILE_CLASSES.length]}`}>
                   {item.icon}
                 </span>
                 <h3 className="text-base font-semibold text-ivory">{item.title}</h3>
